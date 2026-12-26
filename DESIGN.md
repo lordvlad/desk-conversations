@@ -204,7 +204,7 @@ sequenceDiagram
   participant S as Signaling (Trystero / relay)
   participant G as Guest browser
   H->>H: create room id + 128-bit secret
-  H->>G: QR: https://app/#join=<room>&k=<secret>
+  H->>G: QR: https://lordvlad.github.io/desk-conversations/#join=<room>&k=<secret>
   G->>G: name, color, mic permission (no install)
   G->>S: offer (encrypted with k)
   S->>H: offer
@@ -353,14 +353,14 @@ Same React/Mantine bundle, plus a `NativeBridge` that registers extra engines an
 
 ### 10.1 GitHub Pages specifics
 - **Deploy**: GitHub Actions workflow runs `bun install`, then `bun test`, then `bun run build`, then `actions/upload-pages-artifact` and `actions/deploy-pages`. Pushes to `main` deploy; PRs only build.
-- **Base path**: the site lives under `https://<user>.github.io/<repo>/` (or a custom domain). The build takes `BASE_PATH`, and all asset, worker, worklet and service-worker URLs are resolved relative to `import.meta.url` or the base. No absolute `/` paths.
+- **Base path**: the site lives at `https://lordvlad.github.io/desk-conversations/` (repo `lordvlad/desk-conversations`; Pages source = GitHub Actions, enabled). The build takes `BASE_PATH=/desk-conversations/`, and all asset, worker, worklet and service-worker URLs are resolved relative to `import.meta.url` or the base. No absolute `/` paths.
 - **Routing**: hash routing only (`#/live`, `#/settings`, `#join=…`), because Pages has no SPA fallback. A 404.html redirect hack isn't needed. Join secrets already live in the fragment.
 - **Cross-origin isolation without headers**: the app's service worker re-serves same-origin responses with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless` (the coi-serviceworker technique).
   - The first visit reloads once after the SW activates.
   - If isolation still fails (SW disabled, private mode quirks), the app runs in non-SAB fallback mode and shows it in Settings → Advanced → Diagnostics.
   - `credentialless` keeps cross-origin model CDN fetches and OAuth working; the OAuth redirect flow is used, not popups.
 - **Size limits**: Pages caps sites at 1 GB and files at 100 MB, so **ML models aren't hosted on Pages**. They're fetched on demand from the Hugging Face CDN (CORS-enabled, versioned URLs pinned in a manifest with SHA-256), then cached in the Cache API. Small models (Silero VAD ~2 MB) may be bundled for offline-first.
-- **OAuth redirect URIs**: register `https://<user>.github.io/<repo>/` (plus `http://localhost:3000/` for dev) in Entra ID and Google Cloud.
+- **OAuth redirect URIs**: register `https://lordvlad.github.io/desk-conversations/` (plus `http://localhost:3000/` for dev) in Entra ID and Google Cloud.
 - **Relay origin allowlist**: the relay's CORS allowlist defaults to the Pages origin.
 
 ```
