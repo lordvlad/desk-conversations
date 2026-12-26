@@ -148,6 +148,11 @@ export function createRegistrar(deps: RegistrarDeps): Registrar {
 
 let singleton: Registrar | undefined;
 
+/** The Capacitor app bundles every asset and gets cross-origin isolation from its WebView client, so no worker. */
+function nativeShell(): boolean {
+  return (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true;
+}
+
 function localhostNoSw(): boolean {
   const { hostname, search } = window.location;
   const local = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
@@ -158,7 +163,7 @@ function defaultRegistrar(): Registrar {
   singleton ??= createRegistrar({
     container: 'serviceWorker' in navigator ? navigator.serviceWorker : undefined,
     secureContext: window.isSecureContext,
-    disabled: localhostNoSw(),
+    disabled: nativeShell() || localhostNoSw(),
     swUrl: new URL('sw.js', document.baseURI).href,
     isIsolated: () => window.crossOriginIsolated,
     guard: createReloadGuard(safeSessionStorage()),

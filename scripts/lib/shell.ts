@@ -6,7 +6,8 @@ export const WEB = join(ROOT, 'apps', 'web');
 export const PUBLIC_DIR = join(WEB, 'public');
 export const INDEX_HTML = join(WEB, 'index.html');
 export const SW_ENTRY = join(WEB, 'src', 'sw.ts');
-export const DIST = join(ROOT, 'dist');
+/** `DIST_DIR` (relative to the repo root) redirects the build output, e.g. `dist-android` for the Capacitor app. */
+export const DIST = resolve(ROOT, process.env.DIST_DIR ?? 'dist');
 
 /** Directory (next to index.html) that holds standalone worker / worklet bundles. */
 export const WORKERS_DIR = 'workers';

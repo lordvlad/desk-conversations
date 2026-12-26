@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tischgespräche</string>
+    <string name="title_activity_main">Tischgespräche</string>
+
+    <string name="fgs_channel_name">Live-Untertitel</string>
+    <string name="fgs_channel_description">Wird angezeigt, solange Untertitel bei ausgeschaltetem Bildschirm weiterlaufen.</string>
+    <string name="fgs_title">Untertitel laufen</string>
+    <string name="fgs_text">Tischgespräche hört zu und schreibt Untertitel.</string>
+    <string name="fgs_action_stop">Stoppen</string>
+    <string name="fgs_title_playback">Anrufton wird erfasst</string>
+    <string name="fgs_text_playback">Tischgespräche erstellt Untertitel für Ton, der auf diesem Handy abgespielt wird.</string>
+</resources>

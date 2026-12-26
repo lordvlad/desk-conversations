@@ -1,0 +1,95 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def androidxCoreVersion = rootProject.ext.androidxCoreVersion
+def androidxActivityVersion = rootProject.ext.androidxActivityVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def grpcVersion = rootProject.ext.grpcVersion
+
+// Signing material comes from the environment (CI: decoded from the ANDROID_KEYSTORE_B64 secret). Without it the
+// release build stays unsigned and the workflow labels the artefact accordingly.
+def dcKeystore = System.getenv('DC_KEYSTORE_PATH')
+
+android {
+    namespace = "io.github.lordvlad.deskconversations"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.lordvlad.deskconversations"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode = (project.findProperty('dcVersionCode') ?: '1').toInteger()
+        versionName = project.findProperty('dcVersionName') ?: '0.1.0'
+        // de + en only: keeps AppCompat/Material translations for other languages out of the APK
+        resourceConfigurations += ['en', 'de']
+        ndk {
+            // real devices; x86_64 is only for the emulator and is added with -PdcAbis=arm64-v8a,x86_64
+            abiFilters.addAll((project.findProperty('dcAbis') ?: 'arm64-v8a').split(','))
+        }
+        aaptOptions {
+            // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (dcKeystore) {
+            release {
+                storeFile file(dcKeystore)
+                storePassword System.getenv('DC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('DC_KEY_ALIAS')
+                keyPassword System.getenv('DC_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // R8 would need keep rules for protobuf-java full runtime, gRPC and sherpa-onnx JNI; the APK size is
+            // dominated by native libraries anyway, so release builds are not minified.
+            minifyEnabled false
+            if (dcKeystore) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    packaging {
+        resources {
+            excludes += ['META-INF/INDEX.LIST', 'META-INF/DEPENDENCIES', 'META-INF/io.netty.versions.properties', 'google/**/*.proto', 'google/protobuf/*.proto']
+        }
+        jniLibs {
+            // sherpa-onnx ships libonnxruntime.so + JNI; keep them uncompressed-aligned for fast cold start
+            useLegacyPackaging = false
+        }
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.activity:activity:$androidxActivityVersion"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:${rootProject.ext.kotlinCoroutinesVersion}"
+    implementation project(':capacitor-android')
+
+    // GoogleStt: native gRPC streaming against speech.googleapis.com (Cloud Speech-to-Text v2)
+    implementation "io.grpc:grpc-okhttp:$grpcVersion"
+    implementation "io.grpc:grpc-stub:$grpcVersion"
+    implementation "io.grpc:grpc-protobuf:$grpcVersion"
+    implementation "com.google.api.grpc:proto-google-cloud-speech-v2:${rootProject.ext.speechV2Version}"
+
+    // SherpaOnnxEngine: JNI + onnxruntime + the Kotlin API (OnlineRecognizer, SpeakerEmbeddingExtractor, …)
+    implementation "com.github.k2-fsa.sherpa-onnx:sherpa-onnx:${rootProject.ext.sherpaOnnxVersion}"
+
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:${rootProject.ext.kotlinCoroutinesVersion}"
+    testImplementation "org.json:json:20250517"
+}
+
+apply from: 'capacitor.build.gradle'

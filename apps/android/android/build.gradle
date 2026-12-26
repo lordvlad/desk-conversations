@@ -1,0 +1,28 @@
+// Top-level build file. Plugin versions follow the Capacitor 9 template (AGP 9 has built-in Kotlin support).
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // sherpa-onnx publishes its Android AAR (JNI + onnxruntime) only through JitPack
+        maven {
+            url = 'https://jitpack.io'
+            content { includeGroup 'com.github.k2-fsa.sherpa-onnx' }
+        }
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
