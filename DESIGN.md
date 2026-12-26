@@ -179,7 +179,7 @@ type SttEvent =
 - **Embedder**: a WeSpeaker ResNet34 or ECAPA-TDNN ONNX model (~25 MB; a quantized ~7 MB variant on low-end devices). It computes a 192/256-d embedding per 1.5 s window with 0.75 s hop inside speech regions.
 - **Matching**: cosine similarity against enrolled centroids, with thresholds calibrated during enrollment (each person's self-similarity vs. cross-similarity).
   - ≥ τ_accept: assign to that speaker.
-  - Between τ_reject and τ_accept: assign but mark *uncertain* (dashed bubble border).
+  - Between τ_reject and τ_accept: assign but mark *uncertain* (dashed bubble border; threshold on the fused posterior, see §5.5).
   - < τ_reject for all: online agglomerative clustering creates "Speaker 3"; the user can name or merge it.
 - **Fusion with provider labels**: keep a label↔speaker co-occurrence matrix weighted by embedding confidence. Once a provider label maps to a speaker with >0.8 posterior, trust the label for low-latency attribution. Embeddings still override on strong disagreement.
 - **Interim bubbles** get a provisional speaker from the last VAD turn and are re-attributed when finalized. This is animated subtly; bubbles don't jump between sides.
@@ -197,7 +197,61 @@ type SttEvent =
 - A correction adds the segment's embeddings to that speaker's profile (bounded online centroid update), so accuracy improves during a session.
 - Merge or split speakers from the participants drawer.
 
-### 5.5 Join-by-QR guests
+### 5.5 Attribution certainty
+Every attribution is a **ranked distribution over candidates**, not a single label.
+
+```ts
+type Candidate = {
+  speakerId: string | 'new';       // 'new' = not any known/clustered speaker
+  p: number;                       // fused posterior, Σp = 1 over candidates
+  evidence: {
+    source?: 'exact';              // guest track / tab audio → p = 1, nothing else computed
+    profileCos?: number;           // mean cosine vs. enrolled centroid over the segment's windows
+    providerLabel?: string;        // provider diarization label seen for this segment
+    providerMapP?: number;         // P(speaker | providerLabel) from the co-occurrence matrix
+    clusterDist?: number;          // distance to online cluster centroid (unenrolled speakers)
+    continuity?: number;           // prior from previous turn and VAD gap length
+    windows: number;               // embedding windows the segment spans (short turns → few → wider uncertainty)
+  };
+};
+type Attribution = { candidates: Candidate[] /* sorted, top 4 kept */; top: string; p1: number; margin: number /* p1 − p2 */ };
+```
+
+- **Fusion**: a log-linear combination of the evidence terms. Each term is turned into a per-speaker log-likelihood:
+  - **Profile cosine**: calibrated per speaker from the enrollment self- and cross-similarity distributions (a Platt-style sigmoid fitted at enrollment).
+  - **Provider-label mapping**: uses that label's posterior from the co-occurrence matrix.
+  - **Turn-continuity prior**: carries over from the previous turn.
+  The sum is softmaxed over known speakers plus a `'new'` hypothesis with a fixed prior.
+  Short segments (≤2 windows) are tempered toward uniform, so they honestly report low certainty.
+- **Certainty states** (all thresholds user-tunable in Advanced):
+  - `p1 ≥ 0.8` and `margin ≥ 0.3`: confident, normal bubble.
+  - `0.55 ≤ p1 < 0.8` or `margin < 0.3`: **uncertain**, with a dashed border and the runner-up shown as a small avatar ("Ben?") for one-tap swap.
+  - `p1 < 0.55`: **low**, neutral gray bubble with a "?" speaker chip. The bubble isn't placed on anyone's side, to avoid confidently wrong attribution.
+- **Learning only from confident data**: online profile and cluster updates use segments with `p1 ≥ 0.9`, or segments manually corrected by the user. Low-certainty segments never update profiles, which prevents drift.
+- **Debug view** (Settings → Advanced → *Attribution debug*, or long-press a bubble → *Why this speaker?*):
+  - **Per-bubble inspector**: top-4 candidates with probability bars, the full evidence breakdown (each term's log-likelihood contribution), window count, and the thresholds in effect.
+  - **Overlay mode**: every bubble shows `Anna 0.82 · Ben 0.15 · new 0.03` under its text.
+  - **Session panel**: a live certainty timeline (p1 and margin per segment, threshold lines), the provider-label↔speaker co-occurrence matrix, the speaker-vs-speaker centroid cosine matrix (shows which pairs are confusable), and the rolling metrics behind the re-training trigger below.
+  - **Export**: a debug JSON with per-segment attributions and evidence, but no audio. It's used for tuning thresholds and attaching to bug reports.
+
+### 5.6 Re-training suggestion
+- **Rolling metric**: over finalized, non-`source`-attributed segments, the app tracks a sliding window of the last 20 segments or 5 minutes, whichever is smaller. It tracks:
+  - `lowRate`: the share of segments in the *uncertain* or *low* state;
+  - `confusedPairs`: speaker pairs that are repeatedly each other's runner-up with `margin < 0.2`;
+  - `corrections`: manual reassignments.
+- **Trigger** (any of these; the cooldown is 10 min after a dismissal):
+  1. `lowRate ≥ 0.4` in **two consecutive** evaluation windows. A single bad patch, like laughter or crosstalk, doesn't count.
+  2. The same pair in `confusedPairs` ≥5 times within the window, which suggests **targeted** re-training of just those people.
+  3. ≥3 manual corrections within 5 minutes.
+  4. An unenrolled cluster ("Speaker 3") accumulates ≥60 s of speech, which suggests enrolling that person.
+- **Cause check before suggesting**: if the noise floor or input level changed sharply at the time certainty dropped (e.g. phone moved, a fan was switched on), the app suggests *"Put the phone closer / reduce noise"* instead of, or in addition to, re-training.
+- **UX**: a non-modal banner, never a dialog that covers captions. For example: *"Unsicher, wer spricht: Anna ↔ Ben. Kurz nachtrainieren?"* with **Now**, **Later**, and **Not this session**.
+  - **Now** runs an **in-session quick round**. Captioning continues, and each affected person speaks ~6 s while their card is highlighted.
+  - Those segments are attributed `manual` with p = 1 and added to the profile with **recency weighting** (new embeddings weigh more), so it adapts to the current room, mic position and voice.
+  - Speakers not involved aren't asked.
+- **Effect tracking**: after a re-training round, the debug panel shows `lowRate` before and after. If it doesn't improve within 5 minutes, the next suggestion recommends join-by-QR for the confused people instead of another re-training.
+
+### 5.7 Join-by-QR guests
 ```mermaid
 sequenceDiagram
   participant H as Host
@@ -311,7 +365,9 @@ Participant  { id, name, color, avatar?, side, isMe, aliases[], profileId? }
 VoiceProfile { id, name, centroid: Float32Array, samples: Float32Array[] /* bounded */, tauAccept, createdAt, updatedAt }  // encrypted
 Source       { id, sessionId, kind: 'mic'|'tab'|'guest'|'playback', participantId?, label }
 Segment      { id, sessionId, sourceId, speakerId?, providerSpeaker?, attribution: 'source'|'profile'|'provider'|'cluster'|'manual',
-               attributionConfidence, text, words?: Word[], t0, t1, final, edited }
+               candidates: Candidate[], p1, margin, text, words?: Word[], t0, t1, final, edited }
+RetrainEvent { id, sessionId, at, trigger: 'lowRate'|'confusedPair'|'corrections'|'newCluster', speakerIds[], action: 'now'|'later'|'dismissed',
+               lowRateBefore, lowRateAfter? }
 SoundEvent   { id, sessionId, sourceId, category, label, confidence, t0, t1 }
 Credential   { id, engineId, kind: 'apiKey'|'oauth', ciphertext, iv, createdAt, expiresAt? }  // encrypted
 Preset       { id, name, appearance: AppearanceSettings }
@@ -395,7 +451,7 @@ relay/            Hono app: token mint, Google gRPC proxy (Bun only), room signa
 |---|---|---|
 | **P1 Core captioning** | PWA shell, audio bus, Web Speech engine, bubble UI, full appearance settings + presets, light/dark/HC, **de/en UI localization**, GitHub Pages deploy | Usable 1:1 captioning in Chrome/Edge/Safari, settings persist, UI follows browser language with override |
 | **P2 Cloud engines** | Deepgram, OpenAI, Azure (key + Entra OAuth), encrypted credential vault, engine picker with capability badges, reconnect/rollover | 2 h session without loss on each engine |
-| **P3 Speaker separation** | VAD, embedder, enrollment round, attribution fusion, correction loop, participants drawer | ≥90% turn attribution on a 3-person scripted test set |
+| **P3 Speaker separation** | VAD, embedder, enrollment round, attribution fusion with candidate distributions, certainty states, attribution debug view, re-training suggestion + in-session quick round, correction loop, participants drawer | ≥90% turn attribution on a 3-person scripted test set; on a set with a deliberately swapped mic position, the re-training suggestion fires and the quick round restores ≥85% |
 | **P4 Alerts & sources** | Name alert, YAMNet sound events, tab/system audio for remote calls (dual source) | Doorbell/alarm detected in test clips; remote+room split works |
 | **P5 QR guests** | Trystero signaling, WebRTC audio, per-guest sessions, dominance gating, guest transcript view (default on, host toggle), listener-only join | 4 guests on same Wi-Fi, <5% duplicate segments; toggling sharing off clears guest views within 1 s |
 | **P6 Relay + more engines** | Hono relay (Bun + Workers), AssemblyAI, Speechmatics, Gladia, Google (proxy), one-click deploy buttons | Each engine works from a static deploy + relay |
