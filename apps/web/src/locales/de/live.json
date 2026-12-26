@@ -1,0 +1,145 @@
+{
+  "title": {
+    "live": "Live – {{app}}",
+    "paused": "Pausiert – {{app}}"
+  },
+  "top": {
+    "stop": "Stopp",
+    "back": "Zurück",
+    "stopAria": "Untertitelung beenden und zurückgehen",
+    "backAria": "Zurück zum Start",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "pauseAria": "Untertitelung pausieren",
+    "resumeAria": "Untertitelung fortsetzen",
+    "engine": "Engine: {{name}}",
+    "latency": "~{{value}} s",
+    "latencyAria": "Verzögerung etwa {{value}} Sekunden",
+    "level": "Eingangspegel: {{name}}",
+    "statusLabel": "Status der Untertitelung"
+  },
+  "state": {
+    "idle": "Nicht aktiv",
+    "starting": "Startet …",
+    "live": "Live",
+    "reconnecting": "Verbindet neu …",
+    "paused": "Pausiert",
+    "stopping": "Wird beendet …",
+    "error": "Problem"
+  },
+  "stop": {
+    "title": "Untertitelung beenden?",
+    "bodySaved": "Die Sitzung wird beendet. Das Transkript wird in deinem Verlauf gespeichert.",
+    "bodyDiscarded": "Die Sitzung wird beendet. Das Transkript wird nicht gespeichert, weil der Verlauf aus ist.",
+    "confirm": "Beenden"
+  },
+  "banner": {
+    "dismiss": "Schließen",
+    "consent": {
+      "title": "Einwilligung zur Aufnahme",
+      "text": "Sag allen Anwesenden, dass dieses Gespräch mitgeschrieben wird, und hol ihre Einwilligung ein, wo das Gesetz es verlangt.",
+      "ok": "Verstanden"
+    },
+    "error": {
+      "back": "Zurück zum Start",
+      "titleFatal": "Untertitelung gestoppt",
+      "titleInfo": "Hinweis"
+    },
+    "ended": {
+      "text": "Diese Sitzung ist beendet. Das Transkript bleibt hier, bis du eine neue startest.",
+      "start": "Neue Sitzung starten"
+    }
+  },
+  "bottom": {
+    "label": "Steuerung",
+    "participants": "Sprechende",
+    "appearance": "Darstellung"
+  },
+  "panel": {
+    "title": "Darstellung",
+    "mode": "Anzeigemodus",
+    "modes": {
+      "bubbles": "Sprechblasen",
+      "script": "Skript",
+      "big": "Große Schrift"
+    },
+    "size": "Textgröße",
+    "sizeBig": "Schriftgröße",
+    "sizeValue": "{{value}} px",
+    "theme": "Farbschema",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System",
+      "hc-light": "Hoher Kontrast hell",
+      "hc-dark": "Hoher Kontrast dunkel"
+    },
+    "loading": "Optionen werden geladen …"
+  },
+  "empty": {
+    "start": "Untertitelung starten",
+    "back": "Zurück zum Start",
+    "idle": {
+      "title": "Keine Sitzung aktiv",
+      "text": "Starte die Untertitelung, um live mitzulesen, was gesagt wird."
+    },
+    "starting": {
+      "title": "Gleich geht’s los …",
+      "text": "Mikrofon und Spracherkennung werden gestartet."
+    },
+    "live": {
+      "title": "Warte auf Sprache …",
+      "text": "Sobald jemand spricht, erscheinen die Worte hier."
+    },
+    "paused": {
+      "title": "Pausiert",
+      "text": "Die Untertitelung ist pausiert. Tippe auf „Weiter“, um fortzufahren."
+    },
+    "stopping": {
+      "title": "Wird beendet …",
+      "text": "Die Sitzung wird abgeschlossen."
+    },
+    "error": {
+      "title": "Untertitelung konnte nicht starten",
+      "text": "Details stehen in der Meldung oben."
+    }
+  },
+  "jump": {
+    "live": "Zum Live-Text",
+    "new_one": "{{count}} neu · Zum Live-Text",
+    "new_other": "{{count}} neue · Zum Live-Text"
+  },
+  "transcript": {
+    "label": "Live-Transkript",
+    "hint": "Drücke die Eingabetaste, um die neueste Nachricht auszuwählen, und wechsle mit den Pfeiltasten zwischen den Nachrichten. Auf einer Nachricht öffnet die Eingabetaste die Aktionen."
+  },
+  "big": {
+    "label": "Große Untertitel"
+  },
+  "speaker": {
+    "unknown": "Unbekannte Person"
+  },
+  "sound": {
+    "prefix": "Geräusch:"
+  },
+  "timestamp": {
+    "at": "um"
+  },
+  "menu": {
+    "title": "Aktionen für die Nachricht",
+    "copy": "Text kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren nicht möglich",
+    "assign": "Person zuweisen …"
+  },
+  "assign": {
+    "title": "Person zuweisen",
+    "done": "Zugewiesen: {{name}}"
+  },
+  "session": {
+    "title": "Gespräch {{date}}"
+  },
+  "source": {
+    "mic": "Mikrofon"
+  }
+}

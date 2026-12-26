@@ -1,0 +1,484 @@
+/*
+ * Transcript rendering (bubbles / script / big caption).
+ * Everything visual is driven by --dc-* variables and html[data-dc-*] attributes (see appearance/cssVars.ts), so the
+ * React tree never re-renders when an appearance setting changes.
+ */
+
+:root {
+  --dc-unknown-bg: #dee2e6;
+  --dc-unknown-fg: #1a1b1e;
+  --dc-turn-gap: calc(var(--dc-font-size) * 0.7);
+  --dc-row-gap: calc(var(--dc-font-size) * 0.2);
+}
+:root[data-dc-theme='dark'] {
+  --dc-unknown-bg: #3b3f45;
+  --dc-unknown-fg: #f1f3f5;
+}
+:root[data-dc-theme='hc-light'] {
+  --dc-unknown-bg: #ffffff;
+  --dc-unknown-fg: #000000;
+}
+:root[data-dc-theme='hc-dark'] {
+  --dc-unknown-bg: #000000;
+  --dc-unknown-fg: #ffffff;
+}
+
+/* ───────── container ───────── */
+.dc-transcript {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--dc-font-family);
+  font-size: var(--dc-font-size);
+  line-height: var(--dc-line-height);
+  letter-spacing: var(--dc-letter-spacing);
+  font-weight: var(--dc-font-weight);
+  color: var(--dc-fg);
+}
+.dc-transcript[data-interactive='true'] {
+  touch-action: pan-y;
+}
+.dc-transcript[data-interactive='true'] .dc-transcript-scroll {
+  /* the scroll container itself must allow only vertical panning, otherwise the browser takes over the pinch */
+  touch-action: pan-y;
+}
+@media (pointer: coarse) {
+  /* long-press opens our menu; suppress the native selection callout. "Copy text" is in the menu. */
+  .dc-transcript[data-interactive='true'] .dc-bubble,
+  .dc-transcript[data-interactive='true'] .dc-seg {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.dc-transcript-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px max(12px, env(safe-area-inset-right)) 16px max(12px, env(safe-area-inset-left));
+}
+.dc-transcript-scroll:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: -3px;
+}
+.dc-transcript-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--dc-turn-gap);
+}
+.dc-transcript[data-mode='script'] .dc-transcript-inner {
+  gap: calc(var(--dc-font-size) * 0.45);
+}
+
+/* ───────── turns & rows (bubble mode) ───────── */
+.dc-turn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dc-row-gap);
+  min-width: 0;
+}
+.dc-turn[data-continued='true'] {
+  margin-top: calc(var(--dc-row-gap) - var(--dc-turn-gap));
+}
+.dc-turn-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  max-width: var(--dc-bubble-max-width);
+}
+.dc-turn[data-side='left'] .dc-turn-head,
+.dc-turn:not([data-side]) .dc-turn-head {
+  align-self: flex-start;
+}
+.dc-turn[data-side='right'] .dc-turn-head {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+.dc-turn[data-side='center'] .dc-turn-head {
+  align-self: center;
+  justify-content: center;
+}
+
+.dc-row {
+  display: flex;
+  min-width: 0;
+  /* offscreen bubbles are skipped by the browser; the estimate is replaced by the real height once rendered */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto
+    calc(var(--dc-font-size) * var(--dc-line-height) * 1.6 + var(--dc-bubble-padding) * 2);
+}
+.dc-turn[data-side='right'] .dc-row {
+  justify-content: flex-end;
+}
+.dc-turn[data-side='center'] .dc-row {
+  justify-content: center;
+}
+
+.dc-bubble {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: var(--dc-bubble-max-width);
+  padding: var(--dc-bubble-padding);
+  border: var(--dc-bubble-border-width) solid var(--dc-turn-bg);
+  border-radius: var(--dc-bubble-radius);
+  background: var(--dc-turn-bg);
+  color: var(--dc-turn-fg);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.dc-bubble:focus-visible,
+.dc-seg:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--dc-bg);
+}
+.dc-bubble-main {
+  min-width: 0;
+}
+.dc-deco {
+  font-size: 0.6em;
+  line-height: 1.3;
+}
+.dc-deco-header {
+  margin-bottom: 0.3em;
+}
+.dc-deco-footer {
+  margin-top: 0.3em;
+}
+
+/* bubble styles (cssVars.ts maps `square` to radius 0 and `outline` to a border width) */
+html[data-dc-bubble='outline'] .dc-bubble {
+  background: transparent;
+  color: var(--dc-fg);
+}
+html[data-dc-bubble='borderless'] .dc-bubble {
+  background: transparent;
+  color: var(--dc-fg);
+  border-color: transparent;
+}
+/* speaker colour mode: neutral bubble with a 6px bar in the speaker colour (right-hand speakers: bar on the right) */
+html[data-dc-colormode='accent-bar'] .dc-bubble {
+  background: var(--dc-surface);
+  color: var(--dc-fg);
+  border-left: 6px solid var(--dc-turn-bg);
+}
+html[data-dc-colormode='accent-bar'] .dc-turn[data-side='right'] .dc-bubble {
+  border-left: var(--dc-bubble-border-width) solid var(--dc-turn-bg);
+  border-right: 6px solid var(--dc-turn-bg);
+}
+html[data-dc-colormode='accent-bar'][data-dc-bubble='borderless'] .dc-bubble,
+html[data-dc-colormode='accent-bar'][data-dc-bubble='outline'] .dc-bubble {
+  background: transparent;
+}
+html[data-dc-colormode='accent-bar'][data-dc-bubble='borderless'] .dc-bubble {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+/* unknown speakers must stay distinguishable even when the neutral grey meets a high-contrast theme */
+html[data-dc-theme^='hc-'] .dc-turn[data-unknown='true'] .dc-bubble {
+  box-shadow: inset 0 0 0 2px var(--dc-fg);
+}
+
+/* ───────── speaker label & timestamps ───────── */
+.dc-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 100%;
+  margin-bottom: 0.2em;
+  padding: 0.12em 0.7em;
+  border: 1px solid color-mix(in srgb, var(--dc-turn-fg) 35%, transparent);
+  border-radius: 999px;
+  background: var(--dc-turn-bg);
+  color: var(--dc-turn-fg);
+  font-size: max(13px, calc(var(--dc-font-size) * 0.6));
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.dc-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-dc-names='off'] .dc-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dc-ts {
+  font-size: max(12px, calc(var(--dc-font-size) * 0.55));
+  font-style: normal;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--dc-muted);
+  white-space: nowrap;
+}
+.dc-turn-head .dc-ts {
+  margin-bottom: 0.2em;
+}
+html:not([data-dc-timestamps='turn']) .dc-ts-turn,
+html:not([data-dc-timestamps='bubble']) .dc-ts-bubble,
+html[data-dc-timestamps='off'] .dc-ts-sound {
+  display: none;
+}
+html[data-dc-timestamps='bubble'] .dc-bubble .dc-ts-bubble {
+  display: block;
+  margin-top: 0.25em;
+  text-align: end;
+  color: inherit;
+  opacity: 0.85;
+}
+html[data-dc-timestamps='bubble'] .dc-seg .dc-ts-bubble {
+  display: inline;
+  margin-inline-end: 0.4em;
+}
+html[data-dc-theme^='hc-'] .dc-bubble .dc-ts-bubble {
+  opacity: 1;
+}
+
+/* ───────── text states ───────── */
+.dc-text {
+  min-width: 0;
+}
+html[data-dc-interim='italic'] .dc-bubble[data-final='false'] .dc-text,
+html[data-dc-interim='italic'] .dc-seg[data-final='false'] .dc-text,
+html[data-dc-interim='italic'] .dc-big-text[data-final='false'] {
+  font-style: italic;
+}
+html[data-dc-interim='dim'] .dc-bubble[data-final='false'] .dc-text,
+html[data-dc-interim='dim'] .dc-seg[data-final='false'] .dc-text,
+html[data-dc-interim='dim'] .dc-big-text[data-final='false'] {
+  opacity: 0.6;
+}
+html[data-dc-interim='dotted'] .dc-bubble[data-final='false'] .dc-text,
+html[data-dc-interim='dotted'] .dc-seg[data-final='false'] .dc-text,
+html[data-dc-interim='dotted'] .dc-big-text[data-final='false'] {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+/* "hidden until final": interim bubbles are not shown, a typing indicator is */
+html[data-dc-interim='hidden'] .dc-row[data-final='false'],
+html[data-dc-interim='hidden'] .dc-seg[data-final='false'] {
+  display: none;
+}
+html[data-dc-interim='hidden'] .dc-turn:not(:has(.dc-row[data-final='true'])),
+html[data-dc-interim='hidden'] .dc-script-turn:not(:has(.dc-seg[data-final='true'])) {
+  display: none;
+}
+.dc-typing {
+  display: none;
+  gap: 0.3em;
+  padding: 0.2em 0.4em;
+}
+html[data-dc-interim='hidden'] .dc-typing {
+  display: flex;
+}
+.dc-typing span {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--dc-muted);
+  animation: dc-typing 1.2s infinite ease-in-out;
+}
+.dc-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dc-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dc-typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+html[data-dc-lowconf='on'] .dc-lowconf {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+}
+
+/* ───────── script mode ───────── */
+.dc-script-turn {
+  margin: 0;
+  padding-inline: 2px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--dc-font-size) * var(--dc-line-height) * 1.6);
+}
+.dc-script-turn .dc-name {
+  margin: 0 0.45em 0 0;
+  vertical-align: 0.08em;
+}
+.dc-script-turn .dc-name::after {
+  content: ':';
+}
+.dc-script-turn .dc-ts-turn {
+  margin-inline-end: 0.4em;
+}
+.dc-script-turn .dc-seg {
+  border-radius: 4px;
+}
+
+/* ───────── sound events ───────── */
+.dc-sound-row {
+  display: flex;
+  justify-content: center;
+}
+.dc-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+  padding: 0.25em 0.9em;
+  border: 2px solid var(--dc-border);
+  border-radius: 999px;
+  background: var(--dc-surface);
+  color: var(--dc-fg);
+  font-size: max(14px, calc(var(--dc-font-size) * 0.7));
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+/* ───────── big caption ───────── */
+.dc-big {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.4em;
+  padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
+}
+.dc-big-head {
+  display: flex;
+  flex: none;
+}
+.dc-big-box {
+  flex: 0 1 auto;
+  min-height: 0;
+  height: calc(var(--dc-big-lines) * var(--dc-big-size) * var(--dc-line-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.dc-big-text {
+  flex: none;
+  margin: 0;
+  font-size: var(--dc-big-size);
+  line-height: var(--dc-line-height);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* ───────── chrome around the list ───────── */
+.dc-transcript-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+.dc-transcript-empty > * {
+  pointer-events: auto;
+}
+.dc-jump-wrap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.dc-jump {
+  pointer-events: auto;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+}
+.dc-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 68px;
+  z-index: 5;
+  max-width: 90%;
+  transform: translateX(-50%);
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  background: var(--dc-fg);
+  color: var(--dc-bg);
+  font: 600 16px/1.3 system-ui, sans-serif;
+  pointer-events: none;
+}
+.dc-menu-anchor {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.dc-bubble-menu .mantine-Menu-item {
+  min-height: 44px;
+  font-size: 16px;
+}
+.dc-dot {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid var(--dc-fg);
+  border-radius: 50%;
+}
+.dc-dot-unknown {
+  background: var(--dc-unknown-bg);
+}
+
+/* new text fades in; only the newest rows are animated so opening a long transcript stays cheap */
+@keyframes dc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.dc-transcript[data-live='true'] .dc-transcript-inner > :nth-last-child(-n + 4) .dc-row:nth-last-child(-n + 3),
+.dc-transcript[data-live='true'] .dc-transcript-inner > :nth-last-child(-n + 4).dc-script-turn,
+.dc-transcript[data-live='true'] .dc-transcript-inner > :nth-last-child(-n + 4).dc-sound-row {
+  animation: dc-enter 160ms ease-out;
+}
+
+@media (forced-colors: active) {
+  .dc-bubble,
+  .dc-name,
+  .dc-sound {
+    border: 2px solid CanvasText;
+  }
+}

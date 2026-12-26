@@ -1,0 +1,145 @@
+{
+  "title": {
+    "live": "Live – {{app}}",
+    "paused": "Paused – {{app}}"
+  },
+  "top": {
+    "stop": "Stop",
+    "back": "Back",
+    "stopAria": "Stop captioning and go back",
+    "backAria": "Back to start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "pauseAria": "Pause captioning",
+    "resumeAria": "Resume captioning",
+    "engine": "Engine: {{name}}",
+    "latency": "~{{value}} s",
+    "latencyAria": "Delay about {{value}} seconds",
+    "level": "Input level: {{name}}",
+    "statusLabel": "Captioning status"
+  },
+  "state": {
+    "idle": "Not running",
+    "starting": "Starting…",
+    "live": "Live",
+    "reconnecting": "Reconnecting…",
+    "paused": "Paused",
+    "stopping": "Stopping…",
+    "error": "Problem"
+  },
+  "stop": {
+    "title": "Stop captioning?",
+    "bodySaved": "This ends the session. The transcript is saved to your history.",
+    "bodyDiscarded": "This ends the session. The transcript is not saved because history is off.",
+    "confirm": "Stop"
+  },
+  "banner": {
+    "dismiss": "Dismiss",
+    "consent": {
+      "title": "Recording consent",
+      "text": "Tell everyone here that this conversation is being transcribed, and get their consent where the law requires it.",
+      "ok": "Got it"
+    },
+    "error": {
+      "back": "Back to start",
+      "titleFatal": "Captioning stopped",
+      "titleInfo": "Notice"
+    },
+    "ended": {
+      "text": "This session has ended. The transcript stays here until you start a new one.",
+      "start": "Start new session"
+    }
+  },
+  "bottom": {
+    "label": "Live controls",
+    "participants": "Participants",
+    "appearance": "Appearance"
+  },
+  "panel": {
+    "title": "Appearance",
+    "mode": "Display mode",
+    "modes": {
+      "bubbles": "Bubbles",
+      "script": "Script",
+      "big": "Big caption"
+    },
+    "size": "Text size",
+    "sizeBig": "Caption size",
+    "sizeValue": "{{value}} px",
+    "theme": "Theme",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "hc-light": "High contrast light",
+      "hc-dark": "High contrast dark"
+    },
+    "loading": "Loading options…"
+  },
+  "empty": {
+    "start": "Start captioning",
+    "back": "Back to start",
+    "idle": {
+      "title": "No session running",
+      "text": "Start captioning to read what people say, live."
+    },
+    "starting": {
+      "title": "Getting ready…",
+      "text": "Starting the microphone and the speech engine."
+    },
+    "live": {
+      "title": "Waiting for speech…",
+      "text": "Words appear here as soon as someone speaks."
+    },
+    "paused": {
+      "title": "Paused",
+      "text": "Captioning is paused. Resume to continue."
+    },
+    "stopping": {
+      "title": "Stopping…",
+      "text": "Wrapping up the session."
+    },
+    "error": {
+      "title": "Captioning couldn't start",
+      "text": "See the message above for details."
+    }
+  },
+  "jump": {
+    "live": "Jump to live",
+    "new_one": "{{count}} new · Jump to live",
+    "new_other": "{{count}} new · Jump to live"
+  },
+  "transcript": {
+    "label": "Live transcript",
+    "hint": "Press Enter to select the newest message and use the arrow keys to move between messages. Press Enter on a message for actions."
+  },
+  "big": {
+    "label": "Big caption"
+  },
+  "speaker": {
+    "unknown": "Unknown speaker"
+  },
+  "sound": {
+    "prefix": "Sound:"
+  },
+  "timestamp": {
+    "at": "at"
+  },
+  "menu": {
+    "title": "Message actions",
+    "copy": "Copy text",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy",
+    "assign": "Assign to speaker…"
+  },
+  "assign": {
+    "title": "Assign to speaker",
+    "done": "Assigned to {{name}}"
+  },
+  "session": {
+    "title": "Conversation {{date}}"
+  },
+  "source": {
+    "mic": "Microphone"
+  }
+}
