@@ -1,0 +1,121 @@
+{
+  "title": "Hinweise",
+  "description": "Name gerufen, Geräusche, Blitz und Vibration",
+  "name": {
+    "title": "Name gerufen",
+    "intro": "Sagt jemand deinen Namen, blitzt der Bildschirm, das Handy vibriert und die Nachricht wird hervorgehoben. Das passiert schon, während der Satz noch gesprochen wird.",
+    "enabled": "Hinweis, wenn mein Name gerufen wird",
+    "nameLabel": "Mein Name",
+    "namePlaceholder": "z. B. Anna",
+    "aliasesLabel": "Spitznamen und andere Schreibweisen",
+    "aliasesPlaceholder": "Namen eingeben und Enter drücken",
+    "aliasesHint": "Kurzformen, Spitznamen, Doppelnamen. „Hans-Peter“ passt auch auf „Hanspeter“ und „Hans Peter“.",
+    "schemeLabel": "Wie Namen verglichen werden",
+    "scheme": {
+      "auto": "Automatisch (nach Sprechsprache)",
+      "double-metaphone": "Englisch (Double Metaphone)",
+      "cologne": "Deutsch (Kölner Phonetik)",
+      "fuzzy": "Nur ähnliche Schreibweise"
+    },
+    "schemeHint": "Der Klangvergleich erkennt Namen, die die Spracherkennung anders schreibt (Catherine / Katherine, Meier / Mayer).",
+    "sensitivityLabel": "Empfindlichkeit",
+    "sensitivity": {
+      "strict": "Streng – nur gleich geschrieben oder gleich klingend",
+      "balanced": "Ausgewogen – bei längeren Namen auch ein Buchstabe daneben",
+      "loose": "Locker – mehr Abweichungen, mehr Fehlalarme"
+    },
+    "flash": "Bildschirm blitzen lassen",
+    "vibrate": "Vibrieren",
+    "highlight": "Nachricht hervorheben",
+    "needName": "Gib deinen Namen ein, um das einzuschalten.",
+    "called": "Dein Name wurde gerufen",
+    "hit": "Name gerufen",
+    "hitAria": "In dieser Nachricht wurde dein Name gerufen",
+    "tryLabel": "Ausprobieren",
+    "tryHint": "Tippe einen Satz, um zu sehen, was als dein Name zählt.",
+    "tryMatch": "Zählt als dein Name: {{words}}",
+    "tryNoMatch": "Nichts in diesem Satz zählt als dein Name."
+  },
+  "flash": {
+    "title": "Blitz und Farbe",
+    "intro": "Höchstens 3 Blitze pro Sekunde, weiche Übergänge, nie länger als ein paar Sekunden.",
+    "modeLabel": "Art des Blitzes",
+    "mode": {
+      "auto": "Automatisch",
+      "flash": "Pulsierender Blitz",
+      "steady": "Ruhiger Rahmen (ohne Blitzen)"
+    },
+    "modeHint": "Automatisch zeigt einen ruhigen Rahmen, wenn dein Gerät reduzierte Bewegung wünscht.",
+    "colorLabel": "Farbe",
+    "test": "Hinweis testen",
+    "testLabel": "Das ist ein Testhinweis"
+  },
+  "sounds": {
+    "title": "Geräusche",
+    "intro": "Erkennt Geräusche ohne Sprache (Türklingel, Alarm, Lachen …) und zeigt sie im Gespräch an. Die Analyse läuft auf diesem Gerät; Audio wird nirgends hingeschickt.",
+    "enabled": "Geräusche erkennen",
+    "enabledHint": "Lädt einmalig das Geräuschmodell herunter (ca. 31 MB: Modell und Laufzeit) und speichert es für die Offline-Nutzung.",
+    "categoriesTitle": "Was erkannt werden soll",
+    "category": {
+      "doorbell": "Türklingel, Klopfen",
+      "alarm": "Alarm, Sirene, Rauchmelder",
+      "phone": "Telefonklingeln",
+      "baby": "Babyweinen",
+      "dog": "Hundebellen",
+      "laughter": "Lachen",
+      "applause": "Applaus",
+      "music": "Musik",
+      "distantSpeech": "Sprache im Nebenraum"
+    },
+    "categoryHint": {
+      "doorbell": "Erscheint als Chip im Gespräch.",
+      "alarm": "Dringend: kann blitzen und vibrieren.",
+      "phone": "Klingeltöne und Telefonklingeln.",
+      "baby": "Braucht einen Moment durchgehendes Weinen.",
+      "dog": "Bellen.",
+      "laughter": "Lachen und Kichern.",
+      "applause": "Applaus und Jubel.",
+      "music": "Standardmäßig aus: In Cafés und Geschäften schlägt sie ständig an.",
+      "distantSpeech": "Leise Stimmen, die die Spracherkennung meist nicht versteht. Standardmäßig aus."
+    },
+    "threshold": "Nötige Sicherheit: {{value}} %",
+    "thresholdAria": "Nötige Sicherheit für {{category}}",
+    "hold": "Ruhezeit, bevor dasselbe Geräusch wieder zählt: {{value}} s",
+    "holdAria": "Ruhezeit für {{category}}",
+    "flashUrgent": "Bei Alarm und Sirene blitzen",
+    "vibrateUrgent": "Bei Alarm und Sirene vibrieren",
+    "status": {
+      "idle": "Nicht aktiv",
+      "loadingRuntime": "Geräuschmotor wird geladen … {{percent}} %",
+      "loadingModel": "Geräuschmodell wird geladen … {{percent}} %",
+      "ready": "Hört auf Geräusche",
+      "error": "Geräuscherkennung nicht verfügbar: {{message}}"
+    }
+  },
+  "sound": {
+    "doorbell": "Türklingel",
+    "doorbell_knock": "Klopfen",
+    "alarm": "Alarm",
+    "alarm_smoke": "Rauchmelder",
+    "alarm_siren": "Sirene",
+    "phone": "Telefonklingeln",
+    "baby": "Babyweinen",
+    "dog": "Hundebellen",
+    "laughter": "Lachen",
+    "applause": "Applaus",
+    "music": "Musik",
+    "distantSpeech": "Sprache im Nebenraum"
+  },
+  "quick": {
+    "button": "Hinweise",
+    "title": "Hinweise",
+    "name": "Name gerufen",
+    "nameOff": "Lege deinen Namen unter Einstellungen → Hinweise fest",
+    "sounds": "Geräuscherkennung",
+    "settings": "Alle Hinweis-Einstellungen"
+  },
+  "banner": {
+    "soundError": "Die Geräuscherkennung konnte nicht starten: {{message}}",
+    "settings": "Hinweis-Einstellungen"
+  }
+}

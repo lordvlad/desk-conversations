@@ -1,0 +1,17 @@
+[
+  { "file": "Electronic_doorbell.ogg", "expect": "doorbell", "license": "CC0 1.0", "author": "drb400atx" },
+  { "file": "Sound_Effect_-_Door_Bell.ogg", "expect": "doorbell", "license": "CC0 1.0", "author": "Amada44" },
+  { "file": "Activated_fire_alarm_(sound).ogg", "expect": "alarm", "license": "CC BY-SA 3.0 au", "author": "Bidgee" },
+  { "file": "Smoke_alarm.ogg", "expect": "alarm", "license": "Public domain", "author": "cori" },
+  { "file": "Sirene.ogg", "expect": "alarm", "license": "CC BY-SA 3.0", "author": "GeoTrinity" },
+  { "file": "Beep_alarm_clock.ogg", "expect": "alarm", "license": "CC BY-SA 4.0", "author": "Jeuwre" },
+  { "file": "Laughter.ogg", "expect": "laughter", "license": "Public domain", "author": "ezwa" },
+  { "file": "Laughter(s).ogg", "expect": "laughter", "license": "CC0 1.0", "author": "sagetyrtle" },
+  { "file": "Giggle.ogg", "expect": "laughter", "license": "CC BY 3.0", "author": "Lomond" },
+  { "file": "Applause.ogg", "expect": "applause", "license": "CC BY-SA 3.0", "author": "Sven Manguard (edit)" },
+  { "file": "Barking_of_a_dog.ogg", "expect": "dog", "license": "CC BY-SA 3.0", "author": "Amada44" },
+  { "file": "Crying_newborn_baby.ogg", "expect": "baby", "license": "CC0 1.0", "author": "the_yura" },
+  { "file": "Doorbell-classic-dingdong.ogg", "expect": null, "license": "Public domain", "author": "", "note": "melodic two-tone chime: YAMNet scores it as Music/Bell, not Doorbell (model limit)" },
+  { "file": "Electronic_Alarmclocksound.ogg", "expect": null, "license": "CC BY-SA 3.0", "author": "", "note": "melodic electronic jingle: scored as Keyboard/Synthesizer (model limit)" },
+  { "file": "Laugh.wav", "expect": null, "license": "CC BY-SA 4.0", "author": "Abduhlamidala", "note": "8-bit 22 kHz synthetic-sounding clip: scored as Music (model limit)" }
+]

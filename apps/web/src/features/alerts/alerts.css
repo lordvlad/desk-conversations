@@ -1,0 +1,96 @@
+/* ───────── full-screen alert (name called, urgent sound) ───────── */
+.dc-alert-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+.dc-alert {
+  position: absolute;
+  inset: 0;
+}
+.dc-alert-wash {
+  position: absolute;
+  inset: 0;
+  background: var(--dc-alert-color);
+  opacity: 0;
+}
+/* soft sinusoidal fades: no hard on/off edges, ≤ 3 per second (the period is set from planFlash, 500 ms = 2 Hz) */
+.dc-alert[data-plan='flash'] .dc-alert-wash {
+  animation: dc-alert-pulse var(--dc-alert-period) ease-in-out var(--dc-alert-pulses) both;
+}
+@keyframes dc-alert-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.dc-alert[data-plan='steady'] .dc-alert-wash {
+  opacity: 0.18;
+}
+.dc-alert-frame {
+  position: absolute;
+  inset: 0;
+  border: 14px solid var(--dc-alert-color);
+  box-sizing: border-box;
+  animation: dc-alert-frame var(--dc-alert-duration) linear both;
+}
+@keyframes dc-alert-frame {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.dc-alert-label {
+  position: absolute;
+  top: calc(24px + env(safe-area-inset-top));
+  left: 50%;
+  max-width: min(90vw, 36em);
+  transform: translateX(-50%);
+  padding: 0.6em 1.1em;
+  border: 4px solid var(--dc-alert-color);
+  border-radius: 14px;
+  background: #111;
+  color: #fff;
+  font-size: clamp(20px, 4.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  animation: dc-alert-frame var(--dc-alert-duration) linear both;
+}
+
+/* ───────── name-called highlight in the transcript ───────── */
+.dc-name-hit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-inline-start: 0.6em;
+  padding: 0.05em 0.55em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.dc-bubble:has(.dc-name-hit) {
+  outline: 4px solid #ffb000;
+  outline-offset: 2px;
+}
+.dc-seg:has(.dc-name-hit) {
+  box-decoration-break: clone;
+  background: color-mix(in srgb, #ffb000 35%, transparent);
+  outline: 2px solid #ffb000;
+}
+
+/* ───────── alerts popover / settings ───────── */
+.dc-alerts-quick {
+  min-width: 260px;
+}

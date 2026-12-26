@@ -14,10 +14,13 @@ export const sha256Hex = (data: Uint8Array | string): string => createHash('sha2
 /** Normalises OS separators to `/` and drops a leading `./`. */
 const toPosix = (p: string): string => p.replace(/\\/g, '/').replace(/^\.\//, '');
 
-/** Everything in dist is precached except the worker itself and source maps. */
+/**
+ * Everything in dist is precached except the worker itself, source maps and `workers/ort/*` (the ~15 MB
+ * onnxruntime-web WASM runtime, fetched on first use and kept in the model cache instead).
+ */
 export const isPrecachable = (path: string): boolean => {
   const p = toPosix(path);
-  return p !== SW_FILE && !p.endsWith('.map');
+  return p !== SW_FILE && !p.endsWith('.map') && !p.startsWith('workers/ort/');
 };
 
 /** Relative (to the SW scope) precache list: sorted, de-duplicated, `index.html` first. */

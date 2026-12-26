@@ -1,0 +1,121 @@
+{
+  "title": "Alerts",
+  "description": "Name called, sounds, flash and vibration",
+  "name": {
+    "title": "Name called",
+    "intro": "When someone says your name, the screen flashes, the phone vibrates and the message is highlighted. It reacts while the sentence is still being spoken.",
+    "enabled": "Alert me when my name is called",
+    "nameLabel": "My name",
+    "namePlaceholder": "e.g. Anna",
+    "aliasesLabel": "Nicknames and other spellings",
+    "aliasesPlaceholder": "Type a name and press Enter",
+    "aliasesHint": "Short forms, nicknames, a double-barrelled name. “Hans-Peter” also matches “Hanspeter” and “Hans Peter”.",
+    "schemeLabel": "How names are compared",
+    "scheme": {
+      "auto": "Automatic (by speech language)",
+      "double-metaphone": "English (Double Metaphone)",
+      "cologne": "German (Kölner Phonetik)",
+      "fuzzy": "Spelling similarity only"
+    },
+    "schemeHint": "Sounds-alike matching catches names the engine spells differently (Catherine / Katherine, Meier / Mayer).",
+    "sensitivityLabel": "Sensitivity",
+    "sensitivity": {
+      "strict": "Strict – exact and sound-alike only",
+      "balanced": "Balanced – also one-letter slips in longer names",
+      "loose": "Loose – more slips, more false alarms"
+    },
+    "flash": "Flash the screen",
+    "vibrate": "Vibrate",
+    "highlight": "Highlight the message",
+    "needName": "Enter your name to turn this on.",
+    "called": "Your name was called",
+    "hit": "Name called",
+    "hitAria": "Your name was called in this message",
+    "tryLabel": "Try it",
+    "tryHint": "Type a sentence to see what would count as your name.",
+    "tryMatch": "Counts as your name: {{words}}",
+    "tryNoMatch": "Nothing in this sentence counts as your name."
+  },
+  "flash": {
+    "title": "Flash and colour",
+    "intro": "At most 3 flashes per second, soft fades, never longer than a few seconds.",
+    "modeLabel": "Flash style",
+    "mode": {
+      "auto": "Automatic",
+      "flash": "Pulsing flash",
+      "steady": "Steady frame (no flashing)"
+    },
+    "modeHint": "Automatic uses a steady frame when your device asks for reduced motion.",
+    "colorLabel": "Colour",
+    "test": "Test alert",
+    "testLabel": "This is a test alert"
+  },
+  "sounds": {
+    "title": "Sounds",
+    "intro": "Recognises non-speech sounds (doorbell, alarm, laughter …) and shows them in the transcript. Analysis runs on this device; audio is never sent anywhere.",
+    "enabled": "Detect sounds",
+    "enabledHint": "Downloads the sound model once (about 31 MB: model and runtime) and keeps it for offline use.",
+    "categoriesTitle": "What to detect",
+    "category": {
+      "doorbell": "Doorbell, knock",
+      "alarm": "Alarm, siren, smoke detector",
+      "phone": "Phone ringing",
+      "baby": "Baby crying",
+      "dog": "Dog barking",
+      "laughter": "Laughter",
+      "applause": "Applause",
+      "music": "Music",
+      "distantSpeech": "Speech in another room"
+    },
+    "categoryHint": {
+      "doorbell": "Shown as a chip in the transcript.",
+      "alarm": "Urgent: can flash and vibrate.",
+      "phone": "Ringtones and phone bells.",
+      "baby": "Needs a moment of continuous crying.",
+      "dog": "Barks.",
+      "laughter": "Laughter and giggling.",
+      "applause": "Applause and cheering.",
+      "music": "Off by default: it can fire constantly in cafés and shops.",
+      "distantSpeech": "Faint voices that the engine usually can’t transcribe. Off by default."
+    },
+    "threshold": "Confidence needed: {{value}} %",
+    "thresholdAria": "Confidence needed for {{category}}",
+    "hold": "Quiet time before the same sound counts again: {{value}} s",
+    "holdAria": "Quiet time for {{category}}",
+    "flashUrgent": "Flash for alarms and sirens",
+    "vibrateUrgent": "Vibrate for alarms and sirens",
+    "status": {
+      "idle": "Not running",
+      "loadingRuntime": "Loading sound engine… {{percent}} %",
+      "loadingModel": "Loading sound model… {{percent}} %",
+      "ready": "Listening for sounds",
+      "error": "Sound detection unavailable: {{message}}"
+    }
+  },
+  "sound": {
+    "doorbell": "Doorbell",
+    "doorbell_knock": "Knock",
+    "alarm": "Alarm",
+    "alarm_smoke": "Smoke alarm",
+    "alarm_siren": "Siren",
+    "phone": "Phone ringing",
+    "baby": "Baby crying",
+    "dog": "Dog barking",
+    "laughter": "Laughter",
+    "applause": "Applause",
+    "music": "Music",
+    "distantSpeech": "Speech in another room"
+  },
+  "quick": {
+    "button": "Alerts",
+    "title": "Alerts",
+    "name": "Name called",
+    "nameOff": "Set your name in Settings → Alerts",
+    "sounds": "Sound detection",
+    "settings": "All alert settings"
+  },
+  "banner": {
+    "soundError": "Sound detection could not start: {{message}}",
+    "settings": "Alert settings"
+  }
+}

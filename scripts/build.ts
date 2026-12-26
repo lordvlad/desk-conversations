@@ -27,6 +27,7 @@ import {
   WEB,
   WORKERS_DIR,
   buildServiceWorker,
+  copyOrtAssets,
   findWorkerEntries,
   kb,
   productionDefine,
@@ -97,6 +98,7 @@ if (workers.size > 0) {
     define: productionDefine,
   });
   if (!w.success) fail('worker bundles', w.logs);
+  await copyOrtAssets(DIST);
 }
 
 // 4. service worker

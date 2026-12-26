@@ -1,5 +1,7 @@
 /** Shared by scripts/dev.ts and scripts/build.ts: paths, worker discovery, service-worker/worker bundling, mime types. */
+import { cp, mkdir } from 'node:fs/promises';
 import { basename, extname, join, normalize, resolve, sep } from 'node:path';
+import { ORT_ASSET_FILES } from '../../packages/alerts/src/yamnet/ortAssets';
 
 export const ROOT = resolve(import.meta.dir, '..', '..');
 export const WEB = join(ROOT, 'apps', 'web');
@@ -34,6 +36,19 @@ export async function findWorkerEntries(): Promise<Map<string, string>> {
     entries.set(out, join(ROOT, rel));
   }
   return entries;
+}
+
+/** onnxruntime-web runtime files the workers load from `workers/ort/` (see packages/alerts/src/yamnet/ortAssets.ts). */
+export const ORT_DIST = join(ROOT, 'node_modules', 'onnxruntime-web', 'dist');
+export const ORT_WORKERS_SUBDIR = `${WORKERS_DIR}/ort`;
+export const ortAssetPath = (file: string): string | undefined =>
+  (ORT_ASSET_FILES as readonly string[]).includes(file) ? join(ORT_DIST, file) : undefined;
+
+/** Copies the ORT runtime files to `<outDir>/workers/ort/` (production build). */
+export async function copyOrtAssets(outDir: string): Promise<void> {
+  const dest = join(outDir, ORT_WORKERS_SUBDIR);
+  await mkdir(dest, { recursive: true });
+  for (const file of ORT_ASSET_FILES) await cp(join(ORT_DIST, file), join(dest, file));
 }
 
 async function bundleToText(entry: string, opts: { dev: boolean; define?: Record<string, string> }): Promise<string> {

@@ -31,6 +31,12 @@ describe('buildPrecacheManifest', () => {
     ]);
   });
 
+  test('the onnxruntime-web runtime under workers/ort/ is not precached (it is fetched on demand)', () => {
+    expect(
+      buildPrecacheManifest(['index.html', 'workers/yamnet.worker.js', 'workers/ort/ort-wasm-simd-threaded.wasm', 'workers/ort/x.mjs']),
+    ).toEqual(['index.html', 'workers/yamnet.worker.js']);
+  });
+
   test('only the root sw.js is excluded, separators are normalised, duplicates collapse', () => {
     expect(buildPrecacheManifest(['./index.html', 'icons\\a.png', 'icons/a.png', 'vendor/sw.js'])).toEqual([
       'index.html',
