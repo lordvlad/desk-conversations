@@ -38,7 +38,8 @@ export type HostToGuest =
   | { t: 'ended' };
 
 export const NAME_MAX = 40;
-const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+/** `#rrggbb`, or `palette:N` (N-th colour of the host's speaker palette, like roster participants) */
+const COLOR_RE = /^(#[0-9a-fA-F]{6}|palette:\d{1,2})$/;
 
 export function sanitizeName(name: unknown, fallback = 'Guest'): string {
   if (typeof name !== 'string') return fallback;

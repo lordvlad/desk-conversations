@@ -1,0 +1,166 @@
+{
+  "title": "Guests",
+  "bottom": {
+    "button": "Guests",
+    "buttonCount": "Guests ({{count}})",
+    "aria": "Invite guests and manage who is connected"
+  },
+  "home": {
+    "invite": "Invite guests by QR",
+    "inviteHint": "Starts captioning, then shows a QR code that guests scan with their phone."
+  },
+  "panel": {
+    "title": "Invite guests",
+    "close": "Close",
+    "intro": "Guests scan the QR code with their phone camera. Each phone becomes its own microphone, so every voice is transcribed and attributed exactly.",
+    "starting": "Opening the room…",
+    "needSession": "Start captioning first, then invite guests.",
+    "qrLabel": "QR code for joining this conversation",
+    "link": "Join link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "share": "Share link",
+    "secretNote": "The link contains the room secret. Only share it with people in the room. It stops working when you end the session.",
+    "retry": "Try again"
+  },
+  "signaling": {
+    "title": "Connection setup",
+    "nostr": "Nostr relays",
+    "torrent": "BitTorrent trackers",
+    "relay": "Your relay",
+    "connecting": "connecting",
+    "ready": "ready",
+    "failed": "unavailable",
+    "allFailed": "Couldn't reach any signaling service, so guests can't find this device. Check the internet connection, or set up a relay in Settings → Advanced.",
+    "sameWifi": "Guests on the same Wi-Fi connect most reliably. Cellular networks may need a TURN server (Settings → Advanced).",
+    "noneConfigured": "Guests can't find this device: public signaling is off and no relay is set. Turn public signaling on, or set a relay, in Settings → Advanced."
+  },
+  "sharing": {
+    "label": "Guests see",
+    "whole": "Whole session",
+    "fromJoin": "From their join",
+    "nothing": "Nothing",
+    "wholeHint": "Guests read the transcript from the start of the session.",
+    "fromJoinHint": "Guests only see what is said after they joined.",
+    "nothingHint": "Guests see \"Host paused transcript sharing\". Their view is cleared right away. You can switch it back on at any time."
+  },
+  "list": {
+    "title": "Guests ({{count}})",
+    "empty": "Nobody has joined yet.",
+    "status": {
+      "pending": "Waiting for approval",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "denied": "Declined"
+    },
+    "mic": {
+      "mic": "Microphone on",
+      "muted": "Microphone muted",
+      "listener": "Listener only"
+    },
+    "micProblem": {
+      "trackInput": "Voice not transcribed: this engine can't take guest audio",
+      "maxSessions": "Voice not transcribed: engine session limit reached",
+      "engine": "Voice not transcribed: the engine couldn't start"
+    },
+    "via": "via {{transport}}"
+  },
+  "actions": {
+    "approve": "Allow",
+    "deny": "Decline",
+    "remove": "Remove",
+    "forget": "Dismiss"
+  },
+  "engine": {
+    "noTrackInput": "{{engine}} can't take guest microphones. Guests can still join and read, but their voices won't be transcribed. Pick another engine in Settings → Engines.",
+    "limit": "{{engine}} runs at most {{max}} parallel sessions. Further guests can read, but their voices won't be transcribed.",
+    "cost": "{{count}} sources × {{price}}/min = {{total}}/min",
+    "costUnknown": "{{count}} sources, one engine session each"
+  },
+  "request": {
+    "title": "{{name}} wants to join",
+    "withMic": "with microphone",
+    "listener": "listening only",
+    "allow": "Allow",
+    "deny": "Decline"
+  },
+  "transport": {
+    "nostr": "Nostr",
+    "torrent": "BitTorrent",
+    "relay": "relay"
+  },
+  "advanced": {
+    "title": "Guests (join by QR)",
+    "publicSignaling": "Use public signaling servers",
+    "publicSignalingHint": "Guests find this device through public Nostr relays and BitTorrent trackers. Only encrypted offers pass through them. Turn this off to use your relay only.",
+    "turnTitle": "TURN servers",
+    "turnHint": "Needed when guests are on cellular data or a different network. The credentials are included in the QR code, so use short-lived ones.",
+    "turnUrls": "Server URLs",
+    "turnUrlsPlaceholder": "turn:turn.example.org:3478, turns:turn.example.org:5349",
+    "turnUsername": "Username",
+    "turnCredential": "Credential",
+    "turnAdd": "Add TURN server",
+    "turnRemove": "Remove TURN server {{n}}",
+    "relayNote": "Relay: {{url}}",
+    "relayNone": "No relay set. Set one in the field above to use it as a fallback."
+  },
+  "join": {
+    "title": "Join the conversation",
+    "invalid": "This invitation link is incomplete. Ask the host to show the QR code again.",
+    "intro": "You are joining a live captioned conversation.",
+    "name": "Your name",
+    "namePlaceholder": "Anna",
+    "color": "Your colour",
+    "withMic": "Join with microphone",
+    "listenOnly": "Join to read only",
+    "micHint": "Your phone's microphone is sent to the host's device and turned into captions there. Nothing is stored on your phone.",
+    "listenHint": "Without a microphone you only read the captions.",
+    "micDenied": "The microphone is blocked. Allow it in your browser, or join to read only.",
+    "micUnavailable": "This device has no usable microphone. You can join to read only.",
+    "needsHttps": "Microphone access needs a secure connection. You can join to read only."
+  },
+  "state": {
+    "connecting": "Connecting…",
+    "waiting": "Waiting for the host to let you in…",
+    "live": "Connected",
+    "reconnecting": "Connection lost. Reconnecting (attempt {{n}})…",
+    "failed": "Couldn't connect to the host.",
+    "failedHint": "Being on the same Wi-Fi network as the host usually fixes this. If the host set up a TURN server, it needs to be reachable too.",
+    "timeoutHint": "The host didn't answer in time. Make sure the host's screen is on and the app is open.",
+    "retry": "Try again",
+    "denied": "The host didn't let you in.",
+    "kicked": "The host removed you from the conversation.",
+    "ended": "The session has ended.",
+    "via": "via {{transport}}"
+  },
+  "view": {
+    "paused": "Host paused transcript sharing",
+    "pausedHint": "The captions will come back when the host turns sharing on again.",
+    "empty": "Waiting for the first words…",
+    "saved": "The host saves this transcript on their device.",
+    "notSaved": "The host does not save this transcript.",
+    "mute": "Mute microphone",
+    "unmute": "Unmute microphone",
+    "muted": "Microphone muted",
+    "listening": "Reading only",
+    "micRejected": {
+      "trackInput": "The host's speech engine can't take your microphone. You can still read.",
+      "maxSessions": "The host's speech engine has no free slot for your microphone. You can still read.",
+      "engine": "The host couldn't start transcribing your microphone. You can still read."
+    },
+    "appearance": "Text appearance",
+    "leave": "Leave",
+    "leaveTitle": "Leave the conversation?",
+    "leaveBody": "Your microphone stops. Nothing stays on your phone unless you save a copy.",
+    "leaveConfirm": "Leave",
+    "cancel": "Stay"
+  },
+  "ended": {
+    "title": "The session has ended",
+    "body": "Nothing is stored on your phone unless you choose to save a copy.",
+    "saveCopy": "Save a copy",
+    "saveFailed": "Couldn't save: {{message}}",
+    "close": "Close",
+    "noCopy": "Nothing to save."
+  }
+}

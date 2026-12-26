@@ -23,3 +23,8 @@ export type EngineCardExtraDef = RegistryItem & {
 };
 export const engineCardExtras = createRegistry<EngineCardExtraDef>();
 export const registerEngineCardExtra = engineCardExtras.register;
+
+export type AdvancedBlockDef = RegistryItem & { component: ComponentType };
+/** Extra blocks in Settings → Advanced (between Vocabulary and Diagnostics): relay URL, TURN servers, … */
+export const advancedBlocks = createRegistry<AdvancedBlockDef>();
+export const registerAdvancedBlock = advancedBlocks.register;

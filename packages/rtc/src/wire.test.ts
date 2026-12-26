@@ -10,7 +10,9 @@ describe('guest input is untrusted', () => {
     expect([...sanitizeName('😀'.repeat(100))].length).toBe(NAME_MAX);
   });
 
-  test('colours must be #rrggbb', () => {
+  test('colours must be #rrggbb or palette:N', () => {
+    expect(sanitizeColor('palette:3')).toBe('palette:3');
+    expect(sanitizeColor('palette:123')).toBe('#0072b2');
     expect(sanitizeColor('#AABBCC')).toBe('#aabbcc');
     expect(sanitizeColor('red; background:url(x)')).toBe('#0072b2');
   });

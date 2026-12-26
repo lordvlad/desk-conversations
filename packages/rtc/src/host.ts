@@ -94,6 +94,7 @@ export class HostRoom {
   private sync: GuestTranscriptSync;
   private vads = new Map<string, VoiceActivity>();
   private closed = false;
+  private offOps: () => void;
   private heartbeat: ReturnType<typeof setInterval>;
   private readonly hostId = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
 
@@ -115,6 +116,10 @@ export class HostRoom {
     }));
     this.sync = new GuestTranscriptSync(deps.transcript, (id, msg) => this.sendTo(id, msg), deps.sharing);
     this.heartbeat = setInterval(() => this.reap(), 4000);
+    // roster edits on the host replace the whole participant list: put the guests back
+    this.offOps = deps.transcript.getState().subscribeOps((op, origin) => {
+      if (op.op === 'participants' && origin === 'local' && !this.closed) this.updateParticipants();
+    });
   }
 
   /** Opens every transport; resolves once at least one is ready (rejects when none is). */
@@ -354,6 +359,7 @@ export class HostRoom {
       this.sendTo(rec.guestId, { t: 'mic', accepted: true });
     } catch (e) {
       const sid = g.handle?.id;
+      await g.handle?.stop().catch(() => undefined);
       g.handle = undefined;
       if (sid) this.unobserve(sid);
       this.patch(rec.guestId, { micProblem: (e as { code?: string }).code === 'tooManySources' ? 'maxSessions' : 'engine', sourceId: undefined });
@@ -443,6 +449,7 @@ export class HostRoom {
     if (this.closed) return;
     this.closed = true;
     clearInterval(this.heartbeat);
+    this.offOps();
     for (const g of this.guests.values()) g.link?.send(encode({ t: 'ended' }));
     this.sync.dispose();
     for (const g of [...this.guests.values()]) {

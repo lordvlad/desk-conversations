@@ -13,3 +13,4 @@ export * from './trysteroTransport';
 export * from './connect';
 export * from './host';
 export * from './guest';
+export * from './qr';
