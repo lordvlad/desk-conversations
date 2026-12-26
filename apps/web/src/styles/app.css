@@ -1,0 +1,121 @@
+/* Theme tokens. Resolved theme is set on <html data-dc-theme>; appearance overrides arrive as inline --dc-* custom properties. */
+:root {
+  --dc-bg: #ffffff;
+  --dc-fg: #1a1b1e;
+  --dc-muted: #5c5f66;
+  --dc-surface: #f1f3f5;
+  --dc-border: #ced4da;
+  --dc-accent: #1c7ed6;
+  --dc-focus: #1c7ed6;
+  --dc-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --dc-font-size: 22px;
+  --dc-line-height: 1.4;
+  --dc-letter-spacing: 0em;
+  --dc-font-weight: 400;
+  --dc-bubble-padding: 12px;
+  --dc-bubble-max-width: 80%;
+  --dc-bubble-radius: 16px;
+  --dc-bubble-border-width: 0px;
+  --dc-bg-opacity: 0.6;
+  --dc-bg-layer: none;
+  --dc-safe-top: env(safe-area-inset-top, 0px);
+  --dc-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-dc-theme='dark'] {
+  --dc-bg: #141517;
+  --dc-fg: #f1f3f5;
+  --dc-muted: #adb5bd;
+  --dc-surface: #1f2023;
+  --dc-border: #373a40;
+  --dc-accent: #74c0fc;
+  --dc-focus: #74c0fc;
+}
+/* WCAG AAA (≥ 7:1) high-contrast variants */
+:root[data-dc-theme='hc-light'] {
+  --dc-bg: #ffffff;
+  --dc-fg: #000000;
+  --dc-muted: #1a1a1a;
+  --dc-surface: #ffffff;
+  --dc-border: #000000;
+  --dc-accent: #002f8a;
+  --dc-focus: #002f8a;
+}
+:root[data-dc-theme='hc-dark'] {
+  --dc-bg: #000000;
+  --dc-fg: #ffffff;
+  --dc-muted: #e6e6e6;
+  --dc-surface: #000000;
+  --dc-border: #ffffff;
+  --dc-accent: #ffd60a;
+  --dc-focus: #ffd60a;
+}
+
+/* Make Mantine follow the app tokens */
+:root[data-dc-theme] {
+  --mantine-color-body: var(--dc-bg);
+  --mantine-color-text: var(--dc-fg);
+  --mantine-color-dimmed: var(--dc-muted);
+  --mantine-color-default: var(--dc-surface);
+  --mantine-color-default-border: var(--dc-border);
+  --mantine-color-default-color: var(--dc-fg);
+}
+:root[data-dc-theme='hc-light'] .mantine-Button-root[data-variant='filled'],
+:root[data-dc-theme='hc-dark'] .mantine-Button-root[data-variant='filled'] {
+  --button-bg: var(--dc-accent);
+  --button-color: var(--dc-bg);
+  border: 2px solid var(--dc-fg);
+}
+:root[data-dc-theme^='hc-'] :focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--dc-bg);
+  color: var(--dc-fg);
+  -webkit-text-size-adjust: 100%;
+}
+.dc-app {
+  position: relative;
+  min-height: 100%;
+  height: 100%;
+  isolation: isolate;
+  background: var(--dc-bg);
+  color: var(--dc-fg);
+}
+/* optional gradient / image layer (Appearance → Background) */
+.dc-app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--dc-bg-layer);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--dc-bg-opacity);
+}
+.dc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

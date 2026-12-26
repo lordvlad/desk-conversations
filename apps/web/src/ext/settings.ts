@@ -1,0 +1,25 @@
+import type { ComponentType, ReactNode } from 'react';
+import type { SttEngine } from '@dc/engines';
+import { createRegistry, type RegistryItem } from './registry';
+
+export type SettingsSectionDef = RegistryItem & {
+  /** i18n key `ns:key` for the section title (shown in nav + header) */
+  titleKey: string;
+  /** i18n key for a one-line description (optional) */
+  descriptionKey?: string;
+  icon?: ReactNode;
+  component: ComponentType;
+};
+
+/** Settings → sections (`/settings/<id>`). Built-ins use orders 10,20,30…; later phases pick gaps (e.g. Alerts = 25). */
+export const settingsSections = createRegistry<SettingsSectionDef>();
+export const registerSettingsSection = settingsSections.register;
+
+export type EngineCardExtraDef = RegistryItem & {
+  /** extra controls rendered inside an engine card (credential editor, test button, model manager…) */
+  component: ComponentType<{ engine: SttEngine }>;
+  /** only render for these engine ids (default: all) */
+  engineIds?: string[];
+};
+export const engineCardExtras = createRegistry<EngineCardExtraDef>();
+export const registerEngineCardExtra = engineCardExtras.register;

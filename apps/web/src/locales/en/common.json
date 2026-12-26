@@ -1,0 +1,40 @@
+{
+  "appName": "Desk Conversations",
+  "back": "Back",
+  "close": "Close",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "done": "Done",
+  "yes": "Yes",
+  "no": "No",
+  "on": "On",
+  "off": "Off",
+  "copy": "Copy",
+  "reset": "Reset",
+  "export": "Export",
+  "import": "Import",
+  "loading": "Loading…",
+  "notFound": "This page doesn't exist.",
+  "goHome": "Go to start",
+  "nav": {
+    "home": "Start",
+    "live": "Live",
+    "participants": "Participants",
+    "settings": "Settings",
+    "history": "History"
+  },
+  "update": {
+    "available": "A new version was installed.",
+    "reload": "Reload"
+  },
+  "recovery": {
+    "title": "Unsaved session found",
+    "text": "The app closed unexpectedly during a session.",
+    "export": "Export",
+    "keep": "Save to history",
+    "discard": "Discard"
+  }
+}

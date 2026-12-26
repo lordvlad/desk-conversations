@@ -1,0 +1,21 @@
+{
+  "audio": {
+    "not-allowed": "Microphone access was denied. Allow it in your browser's site settings and try again.",
+    "not-found": "No microphone was found.",
+    "no-audio-track": "No audio was shared. Pick a tab and enable \"Share tab audio\".",
+    "unsupported": "This browser can't capture audio."
+  },
+  "engine": {
+    "unsupported": "This browser has no speech recognition. Use Chrome, Edge or Safari.",
+    "not-allowed": "Speech recognition was blocked. Check the microphone permission.",
+    "service-not-allowed": "The speech service isn't available. Check your connection and browser settings.",
+    "audio-capture": "No audio could be captured from the microphone.",
+    "language-not-supported": "This speech language isn't supported by the engine.",
+    "language-not-installed": "The on-device language pack isn't installed.",
+    "network": "Network problem — trying to reconnect.",
+    "unknown": "The speech engine stopped: {{message}}",
+    "unknownEngine": "The selected engine isn't available.",
+    "tooManySources": "This engine can't process another audio source at the same time."
+  },
+  "generic": "Something went wrong: {{message}}"
+}

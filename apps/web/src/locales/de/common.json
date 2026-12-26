@@ -1,0 +1,40 @@
+{
+  "appName": "Desk Conversations",
+  "back": "Zurück",
+  "close": "Schließen",
+  "cancel": "Abbrechen",
+  "save": "Speichern",
+  "delete": "Löschen",
+  "edit": "Bearbeiten",
+  "add": "Hinzufügen",
+  "done": "Fertig",
+  "yes": "Ja",
+  "no": "Nein",
+  "on": "An",
+  "off": "Aus",
+  "copy": "Kopieren",
+  "reset": "Zurücksetzen",
+  "export": "Exportieren",
+  "import": "Importieren",
+  "loading": "Lädt…",
+  "notFound": "Diese Seite gibt es nicht.",
+  "goHome": "Zum Start",
+  "nav": {
+    "home": "Start",
+    "live": "Live",
+    "participants": "Sprechende",
+    "settings": "Einstellungen",
+    "history": "Verlauf"
+  },
+  "update": {
+    "available": "Eine neue Version wurde installiert.",
+    "reload": "Neu laden"
+  },
+  "recovery": {
+    "title": "Nicht gespeicherte Sitzung gefunden",
+    "text": "Die App wurde während einer Sitzung unerwartet beendet.",
+    "export": "Exportieren",
+    "keep": "Im Verlauf speichern",
+    "discard": "Verwerfen"
+  }
+}

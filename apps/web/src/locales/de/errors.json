@@ -1,0 +1,21 @@
+{
+  "audio": {
+    "not-allowed": "Der Mikrofonzugriff wurde verweigert. Erlaube ihn in den Website-Einstellungen deines Browsers und versuche es erneut.",
+    "not-found": "Es wurde kein Mikrofon gefunden.",
+    "no-audio-track": "Es wurde kein Ton geteilt. Wähle einen Tab und aktiviere „Tab-Audio teilen“.",
+    "unsupported": "Dieser Browser kann keinen Ton aufnehmen."
+  },
+  "engine": {
+    "unsupported": "Dieser Browser hat keine Spracherkennung. Nutze Chrome, Edge oder Safari.",
+    "not-allowed": "Die Spracherkennung wurde blockiert. Prüfe die Mikrofonberechtigung.",
+    "service-not-allowed": "Der Sprachdienst ist nicht verfügbar. Prüfe deine Verbindung und die Browsereinstellungen.",
+    "audio-capture": "Vom Mikrofon konnte kein Ton aufgenommen werden.",
+    "language-not-supported": "Diese Sprache wird von der Engine nicht unterstützt.",
+    "language-not-installed": "Das Sprachpaket für die Erkennung auf dem Gerät ist nicht installiert.",
+    "network": "Netzwerkproblem – die Verbindung wird neu aufgebaut.",
+    "unknown": "Die Spracherkennung wurde beendet: {{message}}",
+    "unknownEngine": "Die gewählte Engine ist nicht verfügbar.",
+    "tooManySources": "Diese Engine kann keine weitere Tonquelle gleichzeitig verarbeiten."
+  },
+  "generic": "Etwas ist schiefgelaufen: {{message}}"
+}
