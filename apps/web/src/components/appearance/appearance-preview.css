@@ -1,0 +1,211 @@
+/*
+ * Appearance preview. Mirrors the real transcript's use of the --dc-* variables and the data-dc-* attributes on <html>
+ * (see appearance/cssVars.ts); nothing here depends on React state.
+ */
+.dc-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+  background: var(--dc-bg);
+  color: var(--dc-fg);
+}
+/* optional gradient / image layer, same recipe as .dc-app::before */
+.dc-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--dc-bg-layer);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--dc-bg-opacity);
+}
+.dc-preview-body {
+  max-height: min(34vh, 320px);
+  /* clipped, not scrollable: the preview is an image, big text sizes simply show the first lines */
+  overflow: hidden;
+  padding: 12px;
+  font-family: var(--dc-font-family);
+  font-size: var(--dc-font-size);
+  line-height: var(--dc-line-height);
+  letter-spacing: var(--dc-letter-spacing);
+  font-weight: var(--dc-font-weight);
+  overflow-wrap: anywhere;
+}
+
+/* ───── bubbles (default) ───── */
+.dc-pv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+.dc-pv-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.dc-pv-turn[data-side='right'] {
+  align-items: flex-end;
+}
+.dc-pv-head {
+  display: flex;
+  gap: 0.5em;
+  align-items: baseline;
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--dc-muted);
+}
+:root[data-dc-names='off'] .dc-pv-name {
+  display: none;
+}
+.dc-pv-name::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-end: 0.4em;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+  background: var(--pv-bg);
+  border: 1px solid var(--dc-fg);
+}
+.dc-pv-bubble {
+  box-sizing: border-box;
+  max-width: var(--dc-bubble-max-width);
+  padding: var(--dc-bubble-padding);
+  border-radius: var(--dc-bubble-radius);
+  border: var(--dc-bubble-border-width) solid var(--pv-bg);
+  background: var(--pv-bg);
+  color: var(--pv-fg);
+}
+:root[data-dc-bubble='outline'] .dc-pv-bubble {
+  background: transparent;
+  color: var(--dc-fg);
+}
+:root[data-dc-bubble='borderless'] .dc-pv-bubble {
+  background: transparent;
+  color: var(--dc-fg);
+  border-color: transparent;
+  padding-inline: 0;
+}
+/* accent-bar mode: neutral surface + a bar in the speaker colour (a second, non-colour cue is the name above) */
+:root[data-dc-colormode='accent-bar'] .dc-pv-bubble {
+  background: var(--dc-surface);
+  color: var(--dc-fg);
+  border-inline-start: 6px solid var(--pv-bg);
+}
+:root[data-dc-colormode='accent-bar'] .dc-pv-turn[data-side='right'] .dc-pv-bubble {
+  border-inline-start: var(--dc-bubble-border-width) solid var(--pv-bg);
+  border-inline-end: 6px solid var(--pv-bg);
+}
+:root[data-dc-colormode='accent-bar'][data-dc-bubble='outline'] .dc-pv-bubble {
+  background: transparent;
+}
+:root[data-dc-colormode='accent-bar'][data-dc-bubble='borderless'] .dc-pv-bubble {
+  background: transparent;
+  border-color: transparent;
+  border-inline-start: 6px solid var(--pv-bg);
+  padding-inline-start: var(--dc-bubble-padding);
+}
+:root[data-dc-colormode='accent-bar'][data-dc-bubble='borderless'] .dc-pv-turn[data-side='right'] .dc-pv-bubble {
+  border-inline-start-color: transparent;
+  border-inline-end: 6px solid var(--pv-bg);
+}
+
+/* interim text */
+:root[data-dc-interim='italic'] .dc-pv-interim .dc-pv-text {
+  font-style: italic;
+}
+:root[data-dc-interim='dim'] .dc-pv-interim {
+  opacity: 0.6;
+}
+:root[data-dc-interim='dotted'] .dc-pv-interim .dc-pv-text {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+:root[data-dc-interim='hidden'] .dc-pv-interim {
+  display: none;
+}
+.dc-pv-interim-hidden-note {
+  display: none;
+  color: var(--dc-muted);
+}
+:root[data-dc-interim='hidden'] .dc-pv-interim-hidden-note {
+  display: block;
+}
+
+/* low-confidence words */
+:root[data-dc-lowconf='on'] .dc-pv-lowconf {
+  text-decoration: underline wavy;
+  text-underline-offset: 0.2em;
+}
+
+/* timestamps */
+.dc-pv-time {
+  display: none;
+  font-size: 0.65em;
+  font-weight: 400;
+  opacity: 0.85;
+}
+:root[data-dc-timestamps='turn'] .dc-pv-time-turn {
+  display: inline;
+}
+:root[data-dc-timestamps='bubble'] .dc-pv-time-bubble {
+  display: block;
+}
+
+/* ───── script mode: `Name: text` lines ───── */
+:root[data-dc-mode='script'] .dc-pv-list {
+  gap: 0.35em;
+}
+:root[data-dc-mode='script'] .dc-pv-turn,
+:root[data-dc-mode='script'] .dc-pv-turn[data-side='right'] {
+  align-items: stretch;
+  gap: 0;
+}
+:root[data-dc-mode='script'] .dc-pv-head {
+  font-size: 1em;
+  color: var(--dc-fg);
+}
+:root[data-dc-mode='script'] .dc-pv-name::after {
+  content: ':';
+}
+:root[data-dc-mode='script'][data-dc-colormode][data-dc-bubble] .dc-pv-turn .dc-pv-bubble {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dc-fg);
+}
+
+/* ───── big caption ───── */
+.dc-pv-big {
+  display: none;
+}
+:root[data-dc-mode='big'] .dc-pv-list {
+  display: none;
+}
+:root[data-dc-mode='big'] .dc-pv-big {
+  display: block;
+}
+.dc-pv-big-text {
+  margin: 0;
+  /* the real big caption fills the screen; the preview shows it at a third of the size so it fits the panel */
+  font-size: calc(var(--dc-big-size) * 0.33);
+  line-height: 1.15;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: var(--dc-big-lines);
+  line-clamp: var(--dc-big-lines);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dc-pv-big-note {
+  margin-top: 6px;
+  color: var(--dc-muted);
+}

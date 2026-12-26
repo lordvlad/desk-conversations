@@ -1,0 +1,101 @@
+{
+  "title": "Einstellungen",
+  "navLabel": "Bereiche der Einstellungen",
+  "backToList": "Zurück zu allen Einstellungen",
+  "empty": "Es gibt keine Einstellungsbereiche.",
+  "loading": "Lädt…",
+  "sections": {
+    "general": { "title": "Allgemein", "description": "Sprache, Bildschirm und Hinweise" },
+    "engines": { "title": "Engines & Schlüssel", "description": "Wähle, wie Sprache in Text umgewandelt wird" },
+    "appearance": { "title": "Darstellung", "description": "Design, Textgröße, Sprechblasen, Vorlagen" },
+    "privacy": { "title": "Datenschutz & Speicher", "description": "Verlauf, gespeicherte Daten, wohin Audio geht" },
+    "advanced": { "title": "Erweitert", "description": "Mikrofon, Wortschatz, Diagnose" }
+  },
+  "general": {
+    "uiLanguage": {
+      "label": "App-Sprache",
+      "hint": "Ändert die Sprache von Menüs und Schaltflächen sofort. Eine laufende Sitzung bleibt unverändert.",
+      "auto": "Automatisch (wie der Browser)",
+      "autoHint": "Folgt deinem Browser: {{language}}."
+    },
+    "speechLanguage": {
+      "label": "Standard-Sprechsprache",
+      "hint": "Die Sprache, in der in neuen Sitzungen gesprochen wird. Du kannst sie für jede Sitzung ändern.",
+      "followUi": "Wie die App-Sprache ({{language}})",
+      "nothingFound": "Keine Sprache gefunden",
+      "note": "App-Sprache und Sprechsprache sind voneinander unabhängig."
+    },
+    "keepAwake": {
+      "label": "Bildschirm beim Mitschreiben anlassen",
+      "hint": "Verhindert, dass sich der Bildschirm während einer Sitzung ausschaltet."
+    },
+    "consent": {
+      "label": "Hinweis zur Einwilligung",
+      "hint": "Zeigt zu Beginn einer Sitzung eine Erinnerung, allen Anwesenden zu sagen, dass Sprache in Text umgewandelt wird."
+    }
+  },
+  "privacy": {
+    "history": {
+      "label": "Texte im Verlauf speichern",
+      "hint": "Die Texte bleiben auf diesem Gerät. Ist die Option aus, liegen Sitzungen nur im Arbeitsspeicher sowie in einem Wiederherstellungspuffer, der beim normalen Beenden gelöscht wird.",
+      "on": "An: Beendete Sitzungen werden auf diesem Gerät gespeichert und erscheinen im Verlauf.",
+      "off": "Aus: Nach dem Ende einer Sitzung wird nichts gespeichert."
+    },
+    "storage": {
+      "title": "Speicher",
+      "unsupported": "Dieser Browser kann den Speicherverbrauch nicht anzeigen.",
+      "usage": "{{used}} belegt von etwa {{quota}}",
+      "persisted": "Dauerhafter Speicher ist an: Der Browser löscht deine Daten nicht, wenn der Platz knapp wird.",
+      "notPersisted": "Dauerhafter Speicher ist aus: Der Browser kann App-Daten löschen, wenn der Platz knapp wird.",
+      "persist": "Dauerhaften Speicher anfordern",
+      "persistGranted": "Dauerhafter Speicher wurde gewährt.",
+      "persistDenied": "Der Browser hat dauerhaften Speicher abgelehnt. Die App zu installieren oder öfter zu nutzen kann helfen."
+    },
+    "delete": {
+      "title": "Daten löschen",
+      "hint": "Diese Aktionen lassen sich nicht rückgängig machen.",
+      "history": "Gesamten Verlauf löschen",
+      "historyConfirm": "Alle gespeicherten Sitzungen und ihre Texte auf diesem Gerät werden gelöscht. Vorlagen, Kontakte und Schlüssel bleiben erhalten.",
+      "historyDone": "Verlauf gelöscht.",
+      "secrets": "Gespeicherte Schlüssel und Stimmprofile löschen",
+      "secretsConfirm": "Alle gespeicherten API-Schlüssel, Anmeldungen und Stimmprofile auf diesem Gerät werden gelöscht. Du musst Schlüssel neu eingeben und Stimmen neu einlernen.",
+      "secretsDone": "Gespeicherte Schlüssel und Stimmprofile gelöscht.",
+      "failed": "Das Löschen ist fehlgeschlagen. Versuche es noch einmal."
+    },
+    "audio": {
+      "title": "Wohin dein Audio geht",
+      "current": "Gewählte Engine: {{engine}}.",
+      "local": "Audio geht nur an die gewählte Engine und sonst nirgendwohin.",
+      "noTelemetry": "Die App sammelt keine Telemetrie und keine Nutzungsdaten.",
+      "voiceprints": "Stimmprofile liegen verschlüsselt auf diesem Gerät und werden nie hochgeladen.",
+      "keys": "API-Schlüssel liegen verschlüsselt auf diesem Gerät und gehen nur an den jeweiligen Anbieter."
+    }
+  },
+  "advanced": {
+    "audio": {
+      "title": "Mikrofon",
+      "device": "Eingabegerät",
+      "defaultDevice": "Standard-Mikrofon",
+      "unnamedDevice": "Mikrofon {{n}}",
+      "missingDevice": "Gespeichertes Mikrofon (nicht verbunden)",
+      "listFailed": "Die Mikrofone konnten nicht aufgelistet werden.",
+      "refresh": "Geräteliste aktualisieren",
+      "labelsHidden": "Gerätenamen erscheinen, sobald du den Mikrofonzugriff einmal erlaubt hast, zum Beispiel beim Start einer Sitzung.",
+      "processingHint": "Diese Optionen steuern, wie der Browser das Mikrofon verarbeitet. Die Voreinstellung passt zu einem Mikrofon auf dem Tisch.",
+      "echoCancellation": "Echounterdrückung",
+      "echoCancellationHint": "Aus ist für ein Raummikrofon besser: Sie kann leisere oder überlappende Stimmen verschlucken.",
+      "noiseSuppression": "Rauschunterdrückung",
+      "noiseSuppressionHint": "Aus erhält entfernte Stimmen und die Details, mit denen sich Sprechende unterscheiden lassen.",
+      "autoGainControl": "Automatische Verstärkung",
+      "autoGainControlHint": "Hebt leise Stimmen vom anderen Tischende an."
+    },
+    "vocabulary": {
+      "title": "Eigener Wortschatz",
+      "label": "Namen und Fachwörter",
+      "hint": "Eins pro Zeile, höchstens {{max}}. Engines, die das unterstützen, erkennen Namen und Fachbegriffe damit zuverlässiger.",
+      "placeholder": "Anna\nKubernetes",
+      "count_one": "{{count}} Begriff",
+      "count_other": "{{count}} Begriffe"
+    }
+  }
+}

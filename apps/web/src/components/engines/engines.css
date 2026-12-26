@@ -1,0 +1,20 @@
+.dc-engine-card {
+  background: var(--dc-surface);
+  border-color: var(--dc-border);
+}
+.dc-engine-card:has(input[type='radio']:checked) {
+  border-color: var(--dc-accent);
+  box-shadow: 0 0 0 2px var(--dc-accent);
+}
+.dc-engine-card[data-unavailable] {
+  background: transparent;
+  border-style: dashed;
+}
+.dc-engine-card[data-unavailable] .mantine-Radio-label {
+  opacity: 0.75;
+}
+.dc-engine-privacy-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--dc-accent);
+}

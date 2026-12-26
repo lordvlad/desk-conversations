@@ -1,0 +1,116 @@
+{
+  "title": "Diagnostics",
+  "intro": "Technical details for troubleshooting. Nothing here is sent anywhere unless you copy it yourself.",
+  "yes": "Yes",
+  "no": "No",
+  "unknown": "Unknown",
+  "loading": "Loading…",
+  "refresh": "Refresh",
+  "isolation": {
+    "title": "Cross-origin isolation",
+    "modeShared": "Audio uses fast shared memory (SharedArrayBuffer).",
+    "modeFallback": "The app is running in fallback mode: audio is passed between parts of the app by copying (postMessage). Captioning works the same; it just needs a little more processing power.",
+    "crossOriginIsolated": "Cross-origin isolated",
+    "sharedArrayBuffer": "SharedArrayBuffer available",
+    "swControlled": "Controlled by service worker",
+    "swVersion": "Service worker version",
+    "transport": "Audio transport",
+    "transportMode": {
+      "shared": "Shared memory (SharedArrayBuffer)",
+      "postMessage": "postMessage copies (fallback)"
+    },
+    "state": {
+      "isolated": {
+        "title": "Isolation is active",
+        "text": "The app's service worker added the security headers that unlock shared memory."
+      },
+      "reloading": {
+        "title": "Preparing isolation",
+        "text": "The page reloads once after the first visit so the service worker can take over. If this message stays, reload the page."
+      },
+      "no-service-worker": {
+        "title": "No service worker",
+        "text": "Service workers are unavailable or switched off in this browser, so isolation can't be enabled. This also affects offline use."
+      },
+      "sw-registration-failed": {
+        "title": "Service worker failed to start",
+        "text": "The browser refused to register the service worker. Private browsing or blocked site data are common causes."
+      },
+      "not-isolated-after-reload": {
+        "title": "Still not isolated after a reload",
+        "text": "The service worker is installed but the browser didn't enable isolation, for example in some private windows or embedded views."
+      },
+      "insecure-context": {
+        "title": "Not a secure connection",
+        "text": "Isolation, the microphone and service workers need HTTPS (or localhost). Open the app over a secure address."
+      }
+    }
+  },
+  "env": {
+    "title": "This device and browser",
+    "browser": "Browser",
+    "os": "Operating system",
+    "platform": "App platform",
+    "mobile": "Mobile device",
+    "secureContext": "Secure context (HTTPS)",
+    "audioWorklet": "AudioWorklet",
+    "webgpu": "WebGPU",
+    "memory": "Device memory",
+    "memoryValue": "{{gb}} GB (rounded by the browser)",
+    "cores": "CPU cores",
+    "getUserMedia": "Microphone access (getUserMedia)",
+    "getDisplayMedia": "Tab / screen audio (getDisplayMedia)",
+    "speech": {
+      "supported": "Speech recognition supported",
+      "onDevice": "On-device speech recognition",
+      "trackInput": "Speech recognition from a given audio track",
+      "phrases": "Vocabulary hints for speech recognition"
+    }
+  },
+  "engines": {
+    "title": "Engine capabilities",
+    "none": "No engines are registered.",
+    "error": "Couldn't read capabilities: {{message}}",
+    "languagesDynamic": "Depends on service",
+    "languagesCount_one": "{{count}} language",
+    "languagesCount_other": "{{count}} languages",
+    "col": {
+      "engine": "Engine",
+      "streaming": "Streaming",
+      "interim": "Partial text",
+      "diarization": "Speaker labels",
+      "trackInput": "Track input",
+      "sessions": "Max. sessions",
+      "offline": "Offline",
+      "platforms": "Platforms",
+      "languages": "Languages"
+    },
+    "diarization": {
+      "none": "None",
+      "streaming": "Live",
+      "chunked": "After the fact"
+    }
+  },
+  "storage": {
+    "title": "Storage",
+    "unsupported": "This browser can't report storage usage.",
+    "usage": "{{used}} used of about {{quota}}",
+    "persisted": "Persistent storage is on.",
+    "notPersisted": "Persistent storage is off.",
+    "persistedUnknown": "Persistent storage status is unknown."
+  },
+  "models": {
+    "title": "Downloaded models",
+    "none": "No speech or analysis models are downloaded.",
+    "unavailable": "The model cache isn't available in this browser.",
+    "col": { "model": "Model", "version": "Version", "size": "Size" }
+  },
+  "copy": {
+    "title": "Report a problem",
+    "hint": "Copies the facts above as JSON, without transcripts, keys, names or vocabulary. Attach it to a bug report.",
+    "button": "Copy diagnostics (JSON)",
+    "done": "Diagnostics copied to the clipboard.",
+    "failed": "Copying isn't allowed here. Select the text below and copy it manually.",
+    "fallbackLabel": "Diagnostics (JSON)"
+  }
+}

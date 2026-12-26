@@ -1,0 +1,77 @@
+{
+  "picker": {
+    "label": "Spracherkennung",
+    "intro": "Eine Engine wandelt Sprache in Text um. Wähle eine aus; die Einstellungen werden pro Engine gespeichert.",
+    "selectedMissing": "Die gewählte Engine „{{id}}“ gibt es in dieser Version oder auf diesem Gerät nicht. Wähle eine andere.",
+    "empty": "Es sind keine Engines installiert."
+  },
+  "privacy": {
+    "label": "Wohin das Audio geht",
+    "generic": "Audio geht an den Anbieter dieser Engine. Details stehen in dessen Datenschutzerklärung."
+  },
+  "unavailable": "Nicht verfügbar",
+  "badges": {
+    "label": "Eigenschaften",
+    "offline": "Funktioniert offline",
+    "speakerLabels": "Sprechererkennung",
+    "needsKey": "API-Schlüssel nötig",
+    "needsOAuth": "Anmeldung nötig",
+    "needsRelay": "Relay-Server nötig",
+    "appOnly": "Nur in der App",
+    "interim": "Live-Zwischentext",
+    "guests": "Gäste möglich",
+    "noGuests": "Keine Gäste",
+    "wordTimestamps": "Wortzeiten",
+    "sessionLimit": "Sitzungslimit {{minutes}} Min."
+  },
+  "reasons": {
+    "platform": "{{engine}} ist auf dieser Plattform nicht verfügbar.",
+    "unsupported": "Dieser Browser unterstützt {{engine}} nicht. Probiere Chrome, Edge oder Safari.",
+    "insecure-context": "{{engine}} braucht eine sichere Verbindung (HTTPS).",
+    "no-track-input": "{{engine}} kann auf diesem Gerät nur das Standard-Mikrofon hören und deshalb weder Gäste noch Tab-Audio mitschreiben.",
+    "too-many-sessions": "{{engine}} kann nicht so viele Audioquellen gleichzeitig verarbeiten.",
+    "no-webgpu": "{{engine}} braucht WebGPU, das dieses Gerät nicht hat.",
+    "low-memory": "{{engine}} braucht mehr Arbeitsspeicher, als dieses Gerät hat."
+  },
+  "languages": {
+    "dynamic": "Sprachen: abhängig vom Browser oder Dienst",
+    "listAll_one": "Sprache: {{list}}",
+    "listAll_other": "Sprachen: {{list}}",
+    "listSome": "{{count}} Sprachen, zum Beispiel {{list}}",
+    "currentUnsupported": "Deine Sprechsprache ({{language}}) wird nicht unterstützt."
+  },
+  "config": {
+    "toggle": "Engine-Einstellungen",
+    "reset": "Auf Standard zurücksetzen"
+  },
+  "form": {
+    "secretNote": "Geheime Werte liegen verschlüsselt im Schlüsselspeicher, nicht in diesen Einstellungen."
+  },
+  "webspeech": {
+    "label": "Spracherkennung des Browsers",
+    "description": "Kostenlose Spracherkennung, die in Chrome, Edge und Safari eingebaut ist. Nichts zu installieren und kein Schlüssel nötig.",
+    "privacy": "Audio geht an den Sprachdienst deines Browsers (bei Chrome und Edge ist das Google bzw. Microsoft), solange die Erkennung auf dem Gerät aus ist.",
+    "config": {
+      "processLocally": "Auf diesem Gerät erkennen",
+      "processLocallyHint": "Hält das Audio auf deinem Gerät. Braucht ein heruntergeladenes Sprachpaket und einen aktuellen Desktop-Chrome.",
+      "useTrackInput": "Geteilte Audioquellen nutzen",
+      "useTrackInputHint": "Erlaubt der Engine, Tab-Audio und Gäste-Spuren zu hören, wo der Browser das unterstützt."
+    },
+    "local": {
+      "title": "Sprachpaket auf dem Gerät",
+      "language": "Sprechsprache {{language}}",
+      "checking": "wird geprüft…",
+      "state": {
+        "available": "installiert",
+        "downloadable": "nicht installiert",
+        "downloading": "wird heruntergeladen…",
+        "unavailable": "für diese Sprache nicht verfügbar",
+        "unsupported": "von diesem Browser nicht unterstützt"
+      },
+      "install": "Sprachpaket herunterladen",
+      "installing": "Lädt herunter…",
+      "hint": "Der Browser lädt das Paket im Hintergrund herunter; das kann eine Minute dauern.",
+      "failed": "Das Sprachpaket konnte nicht installiert werden. Prüfe deine Verbindung und versuche es noch einmal."
+    }
+  }
+}

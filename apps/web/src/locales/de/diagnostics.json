@@ -1,0 +1,116 @@
+{
+  "title": "Diagnose",
+  "intro": "Technische Angaben zur Fehlersuche. Nichts davon wird irgendwohin gesendet, solange du es nicht selbst kopierst.",
+  "yes": "Ja",
+  "no": "Nein",
+  "unknown": "Unbekannt",
+  "loading": "Lädt…",
+  "refresh": "Aktualisieren",
+  "isolation": {
+    "title": "Cross-Origin-Isolation",
+    "modeShared": "Audio nutzt schnellen gemeinsamen Speicher (SharedArrayBuffer).",
+    "modeFallback": "Die App läuft im Ausweichmodus: Audio wird zwischen den Teilen der App kopiert (postMessage). Das Mitschreiben funktioniert genauso, braucht nur etwas mehr Rechenleistung.",
+    "crossOriginIsolated": "Cross-Origin-isoliert",
+    "sharedArrayBuffer": "SharedArrayBuffer verfügbar",
+    "swControlled": "Vom Service Worker gesteuert",
+    "swVersion": "Version des Service Workers",
+    "transport": "Audio-Übertragung",
+    "transportMode": {
+      "shared": "Gemeinsamer Speicher (SharedArrayBuffer)",
+      "postMessage": "postMessage-Kopien (Ausweichmodus)"
+    },
+    "state": {
+      "isolated": {
+        "title": "Isolation ist aktiv",
+        "text": "Der Service Worker der App hat die Sicherheits-Header ergänzt, die gemeinsamen Speicher freischalten."
+      },
+      "reloading": {
+        "title": "Isolation wird vorbereitet",
+        "text": "Die Seite lädt nach dem ersten Besuch einmal neu, damit der Service Worker übernehmen kann. Bleibt diese Meldung stehen, lade die Seite neu."
+      },
+      "no-service-worker": {
+        "title": "Kein Service Worker",
+        "text": "Service Worker sind in diesem Browser nicht verfügbar oder ausgeschaltet, daher lässt sich die Isolation nicht aktivieren. Das betrifft auch die Offline-Nutzung."
+      },
+      "sw-registration-failed": {
+        "title": "Service Worker konnte nicht starten",
+        "text": "Der Browser hat die Registrierung des Service Workers abgelehnt. Häufige Ursachen sind privates Surfen oder blockierte Website-Daten."
+      },
+      "not-isolated-after-reload": {
+        "title": "Auch nach dem Neuladen nicht isoliert",
+        "text": "Der Service Worker ist installiert, aber der Browser hat die Isolation nicht aktiviert, zum Beispiel in manchen privaten Fenstern oder eingebetteten Ansichten."
+      },
+      "insecure-context": {
+        "title": "Keine sichere Verbindung",
+        "text": "Isolation, Mikrofon und Service Worker brauchen HTTPS (oder localhost). Öffne die App über eine sichere Adresse."
+      }
+    }
+  },
+  "env": {
+    "title": "Dieses Gerät und dieser Browser",
+    "browser": "Browser",
+    "os": "Betriebssystem",
+    "platform": "App-Plattform",
+    "mobile": "Mobilgerät",
+    "secureContext": "Sicherer Kontext (HTTPS)",
+    "audioWorklet": "AudioWorklet",
+    "webgpu": "WebGPU",
+    "memory": "Gerätespeicher",
+    "memoryValue": "{{gb}} GB (vom Browser gerundet)",
+    "cores": "CPU-Kerne",
+    "getUserMedia": "Mikrofonzugriff (getUserMedia)",
+    "getDisplayMedia": "Tab-/Bildschirm-Audio (getDisplayMedia)",
+    "speech": {
+      "supported": "Spracherkennung unterstützt",
+      "onDevice": "Spracherkennung auf dem Gerät",
+      "trackInput": "Spracherkennung von einer vorgegebenen Audiospur",
+      "phrases": "Wortschatz-Hinweise für die Spracherkennung"
+    }
+  },
+  "engines": {
+    "title": "Eigenschaften der Engines",
+    "none": "Es sind keine Engines registriert.",
+    "error": "Eigenschaften konnten nicht gelesen werden: {{message}}",
+    "languagesDynamic": "Abhängig vom Dienst",
+    "languagesCount_one": "{{count}} Sprache",
+    "languagesCount_other": "{{count}} Sprachen",
+    "col": {
+      "engine": "Engine",
+      "streaming": "Streaming",
+      "interim": "Zwischentext",
+      "diarization": "Sprechererkennung",
+      "trackInput": "Spur-Eingang",
+      "sessions": "Max. Sitzungen",
+      "offline": "Offline",
+      "platforms": "Plattformen",
+      "languages": "Sprachen"
+    },
+    "diarization": {
+      "none": "Keine",
+      "streaming": "Live",
+      "chunked": "Nachträglich"
+    }
+  },
+  "storage": {
+    "title": "Speicher",
+    "unsupported": "Dieser Browser kann den Speicherverbrauch nicht anzeigen.",
+    "usage": "{{used}} belegt von etwa {{quota}}",
+    "persisted": "Dauerhafter Speicher ist an.",
+    "notPersisted": "Dauerhafter Speicher ist aus.",
+    "persistedUnknown": "Der Status des dauerhaften Speichers ist unbekannt."
+  },
+  "models": {
+    "title": "Heruntergeladene Modelle",
+    "none": "Es sind keine Sprach- oder Analysemodelle heruntergeladen.",
+    "unavailable": "Der Modell-Cache ist in diesem Browser nicht verfügbar.",
+    "col": { "model": "Modell", "version": "Version", "size": "Größe" }
+  },
+  "copy": {
+    "title": "Ein Problem melden",
+    "hint": "Kopiert die obigen Angaben als JSON, ohne Texte, Schlüssel, Namen oder Wortschatz. Häng sie an eine Fehlermeldung an.",
+    "button": "Diagnose kopieren (JSON)",
+    "done": "Diagnose in die Zwischenablage kopiert.",
+    "failed": "Kopieren ist hier nicht erlaubt. Markiere den Text unten und kopiere ihn von Hand.",
+    "fallbackLabel": "Diagnose (JSON)"
+  }
+}

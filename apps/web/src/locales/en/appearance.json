@@ -1,0 +1,223 @@
+{
+  "preview": {
+    "title": "Preview",
+    "alt": "Preview of how captions will look with your settings",
+    "anna": "Anna",
+    "ben": "Ben",
+    "line1": "Hi! Shall we start with the schedule?",
+    "line2a": "The meeting is on",
+    "lowConfidence": "Wednesday",
+    "line2b": "at ten.",
+    "line3": "Sounds good to me.",
+    "interim": "I just need a moment to find the…",
+    "interimHidden": "Partial text stays hidden until it is final.",
+    "bigLine1": "The meeting is on Wednesday at ten.",
+    "bigLine2": "Sounds good to me.",
+    "bigLine3": "I just need a moment to find the notes.",
+    "scaled": "Big caption is shown smaller here."
+  },
+  "groups": {
+    "look": "Theme & display",
+    "text": "Text",
+    "bubbles": "Bubbles",
+    "speakers": "Speaker colors",
+    "background": "Background",
+    "transcript": "Transcript behavior",
+    "theme": "Theme",
+    "textSize": "Text size",
+    "font": "Font",
+    "mode": "Display mode",
+    "textDetails": "Spacing & weight"
+  },
+  "theme": {
+    "label": "Theme",
+    "hint": "System follows your device's light, dark and high-contrast settings.",
+    "options": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "hc-light": "High contrast, light",
+      "hc-dark": "High contrast, dark"
+    }
+  },
+  "mode": {
+    "label": "Display mode",
+    "options": { "bubbles": "Bubbles", "script": "Script", "big": "Big caption" },
+    "hint": {
+      "bubbles": "Chat bubbles with a color and side for each speaker.",
+      "script": "Dense \"Name: text\" lines, good for lectures.",
+      "big": "Only the last few lines in huge type, good for glancing at a phone on the table."
+    },
+    "bigLines": "Big caption: lines",
+    "bigSize": "Big caption: text size"
+  },
+  "text": {
+    "size": "Text size",
+    "sizeHint": "From small to very large. You can also pinch to zoom in the live view.",
+    "lineHeight": "Line height",
+    "letterSpacing": "Letter spacing",
+    "weight": "Font weight"
+  },
+  "font": {
+    "family": {
+      "label": "Font",
+      "system": "System font",
+      "atkinson": "Atkinson Hyperlegible",
+      "inter": "Inter",
+      "lexend": "Lexend",
+      "opendyslexic": "OpenDyslexic",
+      "mono": "Monospace",
+      "custom-google": "Google Font…",
+      "custom-local": "Font file from this device…"
+    },
+    "google": {
+      "label": "Google Font name",
+      "hint": "The exact name from fonts.google.com, for example Merriweather.",
+      "privacy": "This contacts Google Fonts to download the font, so Google sees your IP address. The font is only loaded when you use it."
+    },
+    "local": {
+      "label": "Font file",
+      "hint": "TTF, OTF, WOFF or WOFF2, up to {{max}}. The file stays on this device.",
+      "placeholder": "Choose a font file",
+      "current": "Using: {{name}}",
+      "missing": "The stored font file is missing. Choose it again.",
+      "none": "No font file chosen yet.",
+      "remove": "Remove font"
+    },
+    "fileError": {
+      "empty": "That file is empty.",
+      "too-large": "That file is too large (maximum {{max}}).",
+      "wrong-type": "That isn't a supported font file. Use TTF, OTF, WOFF or WOFF2.",
+      "store": "The font couldn't be saved on this device."
+    }
+  },
+  "bubble": {
+    "style": {
+      "label": "Bubble style",
+      "options": { "rounded": "Rounded", "square": "Square", "borderless": "Borderless", "outline": "Outline" }
+    },
+    "padding": "Padding",
+    "maxWidth": "Maximum width",
+    "radius": "Corner radius",
+    "radiusSquare": "Square bubbles have no rounded corners."
+  },
+  "speakers": {
+    "palette": {
+      "label": "Color palette",
+      "hint": "The default palette is safe for common types of color blindness.",
+      "options": { "okabe-ito": "Color-blind safe (default)", "bright": "Bright", "pastel": "Pastel" }
+    },
+    "mode": {
+      "label": "How colors are used",
+      "options": { "fill": "Filled bubble", "accent-bar": "Accent bar" },
+      "hint": {
+        "fill": "The whole bubble is in the speaker's color.",
+        "accent-bar": "A neutral bubble with a colored bar at its edge."
+      }
+    },
+    "showNames": "Show speaker names",
+    "showNamesHint": "Names are shown at the start of each turn, so color is never the only cue."
+  },
+  "background": {
+    "type": { "label": "Background type", "solid": "Solid", "gradient": "Gradient", "image": "Image" },
+    "color": "Background color",
+    "baseColor": "Color behind the gradient or image",
+    "themeDefault": "Theme default",
+    "useThemeDefault": "Use theme color",
+    "gradient": { "from": "From", "to": "To", "angle": "Angle" },
+    "image": {
+      "label": "Background image",
+      "hint": "PNG, JPEG, WebP, GIF or AVIF, up to {{max}}. The image stays on this device.",
+      "placeholder": "Choose an image",
+      "current": "Using: {{name}}",
+      "missing": "The stored image is missing. Choose it again.",
+      "none": "No image chosen yet.",
+      "remove": "Remove image",
+      "error": {
+        "empty": "That file is empty.",
+        "too-large": "That file is too large (maximum {{max}}).",
+        "wrong-type": "That isn't a supported image. Use PNG, JPEG, WebP, GIF or AVIF.",
+        "store": "The image couldn't be saved on this device."
+      }
+    },
+    "opacity": "Layer opacity",
+    "opacityHint": "How strongly the gradient or image covers the background color. Lower it if text is hard to read."
+  },
+  "transcript": {
+    "interim": {
+      "label": "Partial text (not final yet)",
+      "options": { "italic": "Italic", "dim": "Faded", "dotted": "Dotted underline", "hidden": "Hidden until final" },
+      "hint": {
+        "italic": "Text that may still change is shown in italics.",
+        "dim": "Text that may still change is shown fainter.",
+        "dotted": "Text that may still change gets a dotted underline.",
+        "hidden": "Text appears only once it is final. It arrives later but never changes."
+      }
+    },
+    "lowConfidence": "Underline uncertain words",
+    "lowConfidenceHint": "A wavy line marks words the engine wasn't sure about, if the engine reports it.",
+    "timestamps": {
+      "label": "Timestamps",
+      "options": { "off": "Off", "turn": "Per turn", "bubble": "Per bubble" }
+    },
+    "autoScroll": {
+      "label": "Auto-scroll",
+      "options": { "always": "Always", "pause-on-scroll": "Pause when scrolled up" },
+      "hint": {
+        "always": "The view always jumps to the newest text.",
+        "pause-on-scroll": "Scrolling up pauses it. A \"jump to live\" button brings you back."
+      }
+    }
+  },
+  "presets": {
+    "default": "Default",
+    "highContrast": "High contrast",
+    "dyslexia": "Dyslexia-friendly",
+    "lectureBig": "Lecture",
+    "label": "Preset",
+    "custom": "Custom",
+    "builtin": "Built-in",
+    "mine": "My presets",
+    "modified": "Changed",
+    "reset": "Reset to defaults",
+    "resetConfirm": "All appearance settings will go back to the defaults. Your saved presets are kept.",
+    "resetDone": "Appearance reset to defaults.",
+    "saveAs": "Save as preset…",
+    "nameLabel": "Preset name",
+    "nameError": {
+      "empty": "Enter a name.",
+      "too-long": "That name is too long.",
+      "duplicate": "A preset with this name already exists."
+    },
+    "update": "Update preset",
+    "delete": "Delete preset",
+    "deleteConfirm": "Delete the preset \"{{name}}\"? This can't be undone.",
+    "export": "Export",
+    "exportCurrent": "Export current settings",
+    "exportAll": "Export all my presets",
+    "exported_one": "Exported {{count}} preset.",
+    "exported_other": "Exported {{count}} presets.",
+    "applied": "Preset \"{{name}}\" applied.",
+    "saved": "Preset \"{{name}}\" saved.",
+    "updated": "Preset \"{{name}}\" updated.",
+    "deleted": "Preset \"{{name}}\" deleted.",
+    "loadFailed": "Your saved presets couldn't be loaded.",
+    "failed": "That didn't work. Try again.",
+    "import": {
+      "button": "Import",
+      "done_one": "Imported {{count}} preset.",
+      "done_other": "Imported {{count}} presets.",
+      "error": {
+        "invalid-json": "That file isn't valid JSON.",
+        "wrong-format": "That file isn't a Desk Conversations preset file.",
+        "unsupported-version": "That preset file is from a newer version of the app.",
+        "empty": "That preset file contains no presets."
+      },
+      "file": {
+        "empty": "That file is empty.",
+        "too-large": "That file is too large for a preset file.",
+        "wrong-type": "That isn't a preset file."
+      }
+    }
+  }
+}

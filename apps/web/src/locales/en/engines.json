@@ -1,0 +1,77 @@
+{
+  "picker": {
+    "label": "Speech engine",
+    "intro": "An engine turns speech into text. Pick one; settings are saved per engine.",
+    "selectedMissing": "The selected engine \"{{id}}\" isn't available in this version or on this device. Pick another one.",
+    "empty": "No engines are installed."
+  },
+  "privacy": {
+    "label": "Where audio goes",
+    "generic": "Audio is sent to the provider of this engine. See their privacy policy."
+  },
+  "unavailable": "Not available",
+  "badges": {
+    "label": "Capabilities",
+    "offline": "Works offline",
+    "speakerLabels": "Speaker labels",
+    "needsKey": "Needs API key",
+    "needsOAuth": "Needs sign-in",
+    "needsRelay": "Needs relay server",
+    "appOnly": "App only",
+    "interim": "Live partial text",
+    "guests": "Guests supported",
+    "noGuests": "No guests",
+    "wordTimestamps": "Word timing",
+    "sessionLimit": "Session limit {{minutes}} min"
+  },
+  "reasons": {
+    "platform": "{{engine}} isn't available on this platform.",
+    "unsupported": "This browser doesn't support {{engine}}. Try Chrome, Edge or Safari.",
+    "insecure-context": "{{engine}} needs a secure (HTTPS) connection.",
+    "no-track-input": "{{engine}} can only listen to the default microphone on this device, so it can't transcribe guests or tab audio.",
+    "too-many-sessions": "{{engine}} can't process that many audio sources at the same time.",
+    "no-webgpu": "{{engine}} needs WebGPU, which this device doesn't have.",
+    "low-memory": "{{engine}} needs more memory than this device has."
+  },
+  "languages": {
+    "dynamic": "Languages: depends on the browser or service",
+    "listAll_one": "Language: {{list}}",
+    "listAll_other": "Languages: {{list}}",
+    "listSome": "{{count}} languages, for example {{list}}",
+    "currentUnsupported": "Your speech language ({{language}}) isn't supported."
+  },
+  "config": {
+    "toggle": "Engine settings",
+    "reset": "Reset to defaults"
+  },
+  "form": {
+    "secretNote": "Secrets are kept encrypted in the credential vault, not in these settings."
+  },
+  "webspeech": {
+    "label": "Browser speech recognition",
+    "description": "Free speech recognition built into Chrome, Edge and Safari. Nothing to install and no key needed.",
+    "privacy": "Audio is sent to your browser's speech service (for Chrome and Edge this is Google or Microsoft) unless on-device recognition is on.",
+    "config": {
+      "processLocally": "Recognize on this device",
+      "processLocallyHint": "Keeps audio on your device. Needs a downloaded language pack and a recent desktop Chrome.",
+      "useTrackInput": "Use shared audio sources",
+      "useTrackInputHint": "Lets the engine listen to tab audio and guest tracks where the browser supports it."
+    },
+    "local": {
+      "title": "On-device language pack",
+      "language": "Speech language {{language}}",
+      "checking": "checking…",
+      "state": {
+        "available": "installed",
+        "downloadable": "not installed",
+        "downloading": "downloading…",
+        "unavailable": "not available for this language",
+        "unsupported": "not supported by this browser"
+      },
+      "install": "Download language pack",
+      "installing": "Downloading…",
+      "hint": "The browser downloads the pack in the background; it can take a minute.",
+      "failed": "The language pack couldn't be installed. Check your connection and try again."
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "preview": {
+    "title": "Vorschau",
+    "alt": "Vorschau, wie Untertitel mit deinen Einstellungen aussehen",
+    "anna": "Anna",
+    "ben": "Ben",
+    "line1": "Hallo! Sollen wir mit dem Zeitplan anfangen?",
+    "line2a": "Das Treffen ist am",
+    "lowConfidence": "Mittwoch",
+    "line2b": "um zehn.",
+    "line3": "Klingt gut für mich.",
+    "interim": "Ich muss kurz die Notizen suchen…",
+    "interimHidden": "Zwischentext bleibt verborgen, bis er endgültig ist.",
+    "bigLine1": "Das Treffen ist am Mittwoch um zehn.",
+    "bigLine2": "Klingt gut für mich.",
+    "bigLine3": "Ich muss kurz die Notizen suchen.",
+    "scaled": "Große Untertitel werden hier verkleinert gezeigt."
+  },
+  "groups": {
+    "look": "Design & Anzeige",
+    "text": "Text",
+    "bubbles": "Sprechblasen",
+    "speakers": "Farben der Sprechenden",
+    "background": "Hintergrund",
+    "transcript": "Verhalten des Verlaufs",
+    "theme": "Design",
+    "textSize": "Textgröße",
+    "font": "Schrift",
+    "mode": "Anzeigemodus",
+    "textDetails": "Abstände & Strichstärke"
+  },
+  "theme": {
+    "label": "Design",
+    "hint": "„System“ folgt den Einstellungen deines Geräts für hell, dunkel und hohen Kontrast.",
+    "options": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System",
+      "hc-light": "Hoher Kontrast, hell",
+      "hc-dark": "Hoher Kontrast, dunkel"
+    }
+  },
+  "mode": {
+    "label": "Anzeigemodus",
+    "options": { "bubbles": "Sprechblasen", "script": "Skript", "big": "Große Untertitel" },
+    "hint": {
+      "bubbles": "Chat-Blasen mit eigener Farbe und Seite für jede sprechende Person.",
+      "script": "Dichte Zeilen im Format „Name: Text“, gut für Vorträge.",
+      "big": "Nur die letzten Zeilen in riesiger Schrift, gut für den schnellen Blick auf ein Handy auf dem Tisch."
+    },
+    "bigLines": "Große Untertitel: Zeilen",
+    "bigSize": "Große Untertitel: Textgröße"
+  },
+  "text": {
+    "size": "Textgröße",
+    "sizeHint": "Von klein bis sehr groß. In der Live-Ansicht kannst du auch mit zwei Fingern zoomen.",
+    "lineHeight": "Zeilenhöhe",
+    "letterSpacing": "Buchstabenabstand",
+    "weight": "Schriftstärke"
+  },
+  "font": {
+    "family": {
+      "label": "Schrift",
+      "system": "Systemschrift",
+      "atkinson": "Atkinson Hyperlegible",
+      "inter": "Inter",
+      "lexend": "Lexend",
+      "opendyslexic": "OpenDyslexic",
+      "mono": "Festbreitenschrift",
+      "custom-google": "Google-Schrift…",
+      "custom-local": "Schriftdatei von diesem Gerät…"
+    },
+    "google": {
+      "label": "Name der Google-Schrift",
+      "hint": "Der genaue Name von fonts.google.com, zum Beispiel Merriweather.",
+      "privacy": "Dafür wird Google Fonts kontaktiert, um die Schrift herunterzuladen; Google sieht dabei deine IP-Adresse. Die Schrift wird nur geladen, wenn du sie verwendest."
+    },
+    "local": {
+      "label": "Schriftdatei",
+      "hint": "TTF, OTF, WOFF oder WOFF2, bis zu {{max}}. Die Datei bleibt auf diesem Gerät.",
+      "placeholder": "Schriftdatei auswählen",
+      "current": "Verwendet: {{name}}",
+      "missing": "Die gespeicherte Schriftdatei fehlt. Wähle sie noch einmal aus.",
+      "none": "Noch keine Schriftdatei gewählt.",
+      "remove": "Schrift entfernen"
+    },
+    "fileError": {
+      "empty": "Diese Datei ist leer.",
+      "too-large": "Diese Datei ist zu groß (höchstens {{max}}).",
+      "wrong-type": "Das ist keine unterstützte Schriftdatei. Nutze TTF, OTF, WOFF oder WOFF2.",
+      "store": "Die Schrift konnte nicht auf diesem Gerät gespeichert werden."
+    }
+  },
+  "bubble": {
+    "style": {
+      "label": "Stil der Sprechblasen",
+      "options": { "rounded": "Abgerundet", "square": "Eckig", "borderless": "Ohne Rahmen", "outline": "Nur Rahmen" }
+    },
+    "padding": "Innenabstand",
+    "maxWidth": "Maximale Breite",
+    "radius": "Eckenradius",
+    "radiusSquare": "Eckige Blasen haben keine runden Ecken."
+  },
+  "speakers": {
+    "palette": {
+      "label": "Farbpalette",
+      "hint": "Die Standardpalette ist für die häufigsten Formen der Farbsehschwäche geeignet.",
+      "options": { "okabe-ito": "Farbsehschwäche-tauglich (Standard)", "bright": "Leuchtend", "pastel": "Pastell" }
+    },
+    "mode": {
+      "label": "Wie Farben verwendet werden",
+      "options": { "fill": "Gefüllte Blase", "accent-bar": "Farbbalken" },
+      "hint": {
+        "fill": "Die ganze Blase hat die Farbe der sprechenden Person.",
+        "accent-bar": "Eine neutrale Blase mit einem farbigen Balken am Rand."
+      }
+    },
+    "showNames": "Namen anzeigen",
+    "showNamesHint": "Namen stehen am Anfang jedes Redebeitrags, sodass die Farbe nie das einzige Merkmal ist."
+  },
+  "background": {
+    "type": { "label": "Art des Hintergrunds", "solid": "Einfarbig", "gradient": "Farbverlauf", "image": "Bild" },
+    "color": "Hintergrundfarbe",
+    "baseColor": "Farbe hinter Verlauf oder Bild",
+    "themeDefault": "Standard des Designs",
+    "useThemeDefault": "Farbe des Designs verwenden",
+    "gradient": { "from": "Von", "to": "Nach", "angle": "Winkel" },
+    "image": {
+      "label": "Hintergrundbild",
+      "hint": "PNG, JPEG, WebP, GIF oder AVIF, bis zu {{max}}. Das Bild bleibt auf diesem Gerät.",
+      "placeholder": "Bild auswählen",
+      "current": "Verwendet: {{name}}",
+      "missing": "Das gespeicherte Bild fehlt. Wähle es noch einmal aus.",
+      "none": "Noch kein Bild gewählt.",
+      "remove": "Bild entfernen",
+      "error": {
+        "empty": "Diese Datei ist leer.",
+        "too-large": "Diese Datei ist zu groß (höchstens {{max}}).",
+        "wrong-type": "Das ist kein unterstütztes Bild. Nutze PNG, JPEG, WebP, GIF oder AVIF.",
+        "store": "Das Bild konnte nicht auf diesem Gerät gespeichert werden."
+      }
+    },
+    "opacity": "Deckkraft der Ebene",
+    "opacityHint": "Wie stark Verlauf oder Bild die Hintergrundfarbe überdecken. Verringere den Wert, wenn der Text schwer lesbar ist."
+  },
+  "transcript": {
+    "interim": {
+      "label": "Zwischentext (noch nicht endgültig)",
+      "options": { "italic": "Kursiv", "dim": "Abgeschwächt", "dotted": "Gepunktet unterstrichen", "hidden": "Verborgen bis zum Ende" },
+      "hint": {
+        "italic": "Text, der sich noch ändern kann, wird kursiv gezeigt.",
+        "dim": "Text, der sich noch ändern kann, wird blasser gezeigt.",
+        "dotted": "Text, der sich noch ändern kann, wird gepunktet unterstrichen.",
+        "hidden": "Text erscheint erst, wenn er endgültig ist. Er kommt später, ändert sich aber nie."
+      }
+    },
+    "lowConfidence": "Unsichere Wörter unterstreichen",
+    "lowConfidenceHint": "Eine Wellenlinie markiert Wörter, bei denen sich die Engine unsicher war, sofern sie das meldet.",
+    "timestamps": {
+      "label": "Zeitstempel",
+      "options": { "off": "Aus", "turn": "Pro Beitrag", "bubble": "Pro Blase" }
+    },
+    "autoScroll": {
+      "label": "Automatisch scrollen",
+      "options": { "always": "Immer", "pause-on-scroll": "Pause beim Hochscrollen" },
+      "hint": {
+        "always": "Die Ansicht springt immer zum neuesten Text.",
+        "pause-on-scroll": "Hochscrollen hält sie an. Mit „Zurück zu live“ geht es wieder nach unten."
+      }
+    }
+  },
+  "presets": {
+    "default": "Standard",
+    "highContrast": "Hoher Kontrast",
+    "dyslexia": "Legasthenie-freundlich",
+    "lectureBig": "Vortrag",
+    "label": "Vorlage",
+    "custom": "Eigene Einstellungen",
+    "builtin": "Eingebaut",
+    "mine": "Meine Vorlagen",
+    "modified": "Geändert",
+    "reset": "Auf Standard zurücksetzen",
+    "resetConfirm": "Alle Darstellungs-Einstellungen gehen auf den Standard zurück. Deine gespeicherten Vorlagen bleiben erhalten.",
+    "resetDone": "Darstellung auf Standard zurückgesetzt.",
+    "saveAs": "Als Vorlage speichern…",
+    "nameLabel": "Name der Vorlage",
+    "nameError": {
+      "empty": "Gib einen Namen ein.",
+      "too-long": "Der Name ist zu lang.",
+      "duplicate": "Eine Vorlage mit diesem Namen gibt es schon."
+    },
+    "update": "Vorlage aktualisieren",
+    "delete": "Vorlage löschen",
+    "deleteConfirm": "Vorlage „{{name}}“ löschen? Das lässt sich nicht rückgängig machen.",
+    "export": "Exportieren",
+    "exportCurrent": "Aktuelle Einstellungen exportieren",
+    "exportAll": "Alle meine Vorlagen exportieren",
+    "exported_one": "{{count}} Vorlage exportiert.",
+    "exported_other": "{{count}} Vorlagen exportiert.",
+    "applied": "Vorlage „{{name}}“ angewendet.",
+    "saved": "Vorlage „{{name}}“ gespeichert.",
+    "updated": "Vorlage „{{name}}“ aktualisiert.",
+    "deleted": "Vorlage „{{name}}“ gelöscht.",
+    "loadFailed": "Deine gespeicherten Vorlagen konnten nicht geladen werden.",
+    "failed": "Das hat nicht geklappt. Versuche es noch einmal.",
+    "import": {
+      "button": "Importieren",
+      "done_one": "{{count}} Vorlage importiert.",
+      "done_other": "{{count}} Vorlagen importiert.",
+      "error": {
+        "invalid-json": "Diese Datei ist kein gültiges JSON.",
+        "wrong-format": "Das ist keine Vorlagen-Datei von Desk Conversations.",
+        "unsupported-version": "Diese Vorlagen-Datei stammt aus einer neueren Version der App.",
+        "empty": "Diese Vorlagen-Datei enthält keine Vorlagen."
+      },
+      "file": {
+        "empty": "Diese Datei ist leer.",
+        "too-large": "Diese Datei ist für eine Vorlagen-Datei zu groß.",
+        "wrong-type": "Das ist keine Vorlagen-Datei."
+      }
+    }
+  }
+}

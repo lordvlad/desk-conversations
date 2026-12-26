@@ -1,0 +1,101 @@
+{
+  "title": "Settings",
+  "navLabel": "Settings sections",
+  "backToList": "Back to all settings",
+  "empty": "There are no settings sections.",
+  "loading": "Loading…",
+  "sections": {
+    "general": { "title": "General", "description": "Language, screen and reminders" },
+    "engines": { "title": "Engines & keys", "description": "Choose how speech is turned into text" },
+    "appearance": { "title": "Appearance", "description": "Theme, text size, bubbles, presets" },
+    "privacy": { "title": "Privacy & storage", "description": "History, stored data, where audio goes" },
+    "advanced": { "title": "Advanced", "description": "Microphone, vocabulary, diagnostics" }
+  },
+  "general": {
+    "uiLanguage": {
+      "label": "App language",
+      "hint": "Changes the language of menus and buttons right away. It does not change a running session.",
+      "auto": "Automatic (follow browser)",
+      "autoHint": "Following your browser: {{language}}."
+    },
+    "speechLanguage": {
+      "label": "Default speech language",
+      "hint": "The language people speak in new sessions. You can still change it per session.",
+      "followUi": "Same as app language ({{language}})",
+      "nothingFound": "No language found",
+      "note": "The app language and the speech language are independent."
+    },
+    "keepAwake": {
+      "label": "Keep screen on while captioning",
+      "hint": "Stops the screen from turning off during a session."
+    },
+    "consent": {
+      "label": "Recording consent reminder",
+      "hint": "Shows a reminder at the start of a session to tell everyone that speech is being transcribed."
+    }
+  },
+  "privacy": {
+    "history": {
+      "label": "Save transcripts to history",
+      "hint": "Transcripts stay on this device. When this is off, sessions are kept only in memory plus a crash-recovery buffer that is wiped when you leave the app normally.",
+      "on": "On: finished sessions are saved on this device and appear in History.",
+      "off": "Off: nothing is saved after a session ends."
+    },
+    "storage": {
+      "title": "Storage",
+      "unsupported": "This browser can't report storage usage.",
+      "usage": "{{used}} used of about {{quota}} available",
+      "persisted": "Persistent storage is on: the browser won't delete your data when space runs low.",
+      "notPersisted": "Persistent storage is off: the browser may delete app data when space runs low.",
+      "persist": "Request persistent storage",
+      "persistGranted": "Persistent storage was granted.",
+      "persistDenied": "The browser declined persistent storage. Installing the app or using it more often can help."
+    },
+    "delete": {
+      "title": "Delete data",
+      "hint": "These actions can't be undone.",
+      "history": "Delete all history",
+      "historyConfirm": "All saved sessions and their transcripts on this device will be deleted. Presets, contacts and keys are kept.",
+      "historyDone": "History deleted.",
+      "secrets": "Delete stored keys and voiceprints",
+      "secretsConfirm": "All saved API keys, sign-ins and voiceprints on this device will be deleted. You will need to enter keys and enroll voices again.",
+      "secretsDone": "Stored keys and voiceprints deleted.",
+      "failed": "Deleting failed. Try again."
+    },
+    "audio": {
+      "title": "Where your audio goes",
+      "current": "Selected engine: {{engine}}.",
+      "local": "Audio is sent only to the engine you selected, never anywhere else.",
+      "noTelemetry": "The app collects no telemetry or analytics.",
+      "voiceprints": "Voiceprints are stored encrypted on this device and are never uploaded.",
+      "keys": "API keys are stored encrypted on this device and sent only to their own provider."
+    }
+  },
+  "advanced": {
+    "audio": {
+      "title": "Microphone",
+      "device": "Input device",
+      "defaultDevice": "Default microphone",
+      "unnamedDevice": "Microphone {{n}}",
+      "missingDevice": "Saved microphone (not connected)",
+      "listFailed": "Couldn't list microphones.",
+      "refresh": "Refresh device list",
+      "labelsHidden": "Device names appear after you have allowed microphone access once, for example by starting a session.",
+      "processingHint": "These options change how the browser processes the microphone. The defaults suit a microphone lying on a table.",
+      "echoCancellation": "Echo cancellation",
+      "echoCancellationHint": "Off is better for a room microphone: it can mute quieter or overlapping voices.",
+      "noiseSuppression": "Noise suppression",
+      "noiseSuppressionHint": "Off keeps distant voices and the detail needed to tell speakers apart.",
+      "autoGainControl": "Automatic gain",
+      "autoGainControlHint": "Lifts quiet voices from across the table."
+    },
+    "vocabulary": {
+      "title": "Custom vocabulary",
+      "label": "Names and special words",
+      "hint": "One per line, up to {{max}}. Engines that support it use these to recognize names and jargon more reliably.",
+      "placeholder": "Anna\nKubernetes",
+      "count_one": "{{count}} term",
+      "count_other": "{{count}} terms"
+    }
+  }
+}

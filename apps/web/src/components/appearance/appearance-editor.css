@@ -1,0 +1,68 @@
+.dc-ae {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dc-ae-main {
+  min-width: 0;
+}
+/* the preview stays in view while the controls scroll */
+.dc-ae-side {
+  position: sticky;
+  top: var(--dc-sticky-top, 0px);
+  z-index: 5;
+  padding-block: 8px;
+  background: var(--dc-bg);
+}
+.dc-ae-side .dc-preview-body {
+  max-height: 24vh;
+}
+@media (min-width: 62em) {
+  .dc-ae[data-full] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    align-items: start;
+  }
+  .dc-ae[data-full] .dc-ae-side {
+    order: 2;
+    top: calc(var(--dc-sticky-top, 0px) + 8px);
+    padding-block: 0;
+    background: transparent;
+  }
+  .dc-ae-side .dc-preview-body {
+    max-height: 60vh;
+  }
+}
+
+.dc-ae-control {
+  min-height: 52px;
+}
+
+/* ≥ 44 px touch targets on segmented controls and slider thumbs */
+.dc-seg .mantine-SegmentedControl-label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 8px;
+}
+.dc-slider {
+  padding-block: 10px;
+}
+
+.dc-swatches {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+.dc-swatch {
+  width: 11px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.dc-palette-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
