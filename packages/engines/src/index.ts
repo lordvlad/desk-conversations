@@ -7,3 +7,4 @@ export * from './replay';
 export * from './resilient';
 export * from './vocabulary';
 export * from './webspeech';
+export * from './local';

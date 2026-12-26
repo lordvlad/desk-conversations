@@ -24,6 +24,7 @@
     "@fontsource-variable/lexend": "^6.0.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/opendyslexic": "^6.0.0",
+    "@huggingface/transformers": "4.3.2",
     "@mantine/core": "^8",
     "@mantine/hooks": "^8",
     "@tabler/icons-react": "^3.62.0",
