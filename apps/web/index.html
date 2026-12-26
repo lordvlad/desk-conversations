@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Desk Conversations</title>
+    <meta name="description" content="Live captions for deaf and hard-of-hearing people: speech around you as readable, speaker-attributed chat bubbles." />
+    <!-- Base path the app was built for; scripts/build.ts rewrites it from BASE_PATH. Read via appBasePath(). -->
+    <meta name="dc-base" content="/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Desk Conversations" />
+    <!-- The bundler rewrites these to hashed, relative URLs; build.ts moves the manifest to ./manifest.webmanifest. -->
+    <link rel="manifest" href="./public/manifest.webmanifest" />
+    <link rel="icon" href="./public/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./public/icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Desk Conversations needs JavaScript to turn speech into live captions.</noscript>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
