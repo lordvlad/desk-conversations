@@ -1,0 +1,250 @@
+/*
+ * PCM capture worklet (DESIGN.md §2 layer 2, §6).
+ *
+ * Self-contained ES module (no imports). It is imported as TEXT by `worklet-source.ts`, turned into a Blob
+ * URL and loaded with `audioWorklet.addModule()`. Everything it needs is defined here; `src/ring.ts`
+ * mirrors the ring layout below for the reader side.
+ *
+ * Pipeline per 128-sample render quantum:
+ *   input channels -> mono mix -> Resampler (any rate -> 16 kHz) -> 20 ms frames (320 samples)
+ *   -> per frame: rms/peak, then either
+ *        shared mode      : RingWriter writes the frame into the SharedArrayBuffer ring and a data-less
+ *                           `{type:'frame', startSample, rms, peak}` tick is posted;
+ *        postMessage mode : `{type:'frame', startSample, rms, peak, data: Float32Array}` is posted and the
+ *                           data buffer is transferred.
+ *
+ * Processor options (`processorOptions`): `{ sab?: SharedArrayBuffer, capacity: number, inputRate?: number,
+ * startCursor?: number }`. `inputRate` defaults to the worklet global `sampleRate`; `startCursor` is a test
+ * hook that makes the ring writer start at a large cursor (32-bit wrap tests).
+ *
+ * Shared ring layout (little-endian typed arrays over one SharedArrayBuffer):
+ *   Int32[0]  write cursor, low 32 bits (cursor >>> 0 stored as Int32)
+ *   Int32[1]  write cursor, high bits (floor(cursor / 2^32))
+ *   Int32[2]  sequence counter: odd while the writer updates [0]/[1], even otherwise (seqlock)
+ *   Int32[3]  reserved (0)
+ *   Float32[4 ..]  `capacity` samples; sample with absolute index i lives at data[i % capacity]
+ * The writer stores the data first and publishes the cursor afterwards with Atomics (release semantics), so
+ * a reader that observes cursor >= n sees all samples < n. The cursor is monotonic (total samples written).
+ * A fresh reader decodes [0]/[1] under the seqlock; a running reader extends its last-seen cursor by the
+ * unsigned 32-bit delta of [0] (handles the 32-bit wrap without touching the high word).
+ */
+
+export const TARGET_RATE = 16000;
+export const FRAME_SAMPLES = 320;
+export const RING_HEADER_INT32 = 4;
+export const DEFAULT_CAPACITY = TARGET_RATE * 30;
+export const PROCESSOR_NAME = 'dc-pcm-processor';
+
+const TWO_32 = 4294967296;
+
+const ZERO_CROSSINGS = 12;
+const CUTOFF = 0.95;
+const TABLE_RES = 256;
+
+/**
+ * Streaming windowed-sinc resampler (mono, any input rate -> `outRate`). Blackman-windowed sinc low-pass
+ * with ZERO_CROSSINGS lobes per side and cutoff = 0.95 x the lower Nyquist, evaluated from a precomputed,
+ * linearly interpolated kernel table. Input history is carried across `process` calls, so any chunking of
+ * the input yields the same output. Equal rates are a plain copy.
+ */
+export class Resampler {
+  constructor(inRate, outRate = TARGET_RATE) {
+    if (!(inRate > 0) || !(outRate > 0)) throw new RangeError('sample rates must be positive');
+    this.inRate = inRate;
+    this.outRate = outRate;
+    this.passthrough = inRate === outRate;
+    this.step = inRate / outRate;
+    this.out = new Float32Array(1024);
+    this.outIndex = 0;
+    if (this.passthrough) {
+      this.half = 0;
+      this.H = 0;
+      this.table = null;
+      this.buf = null;
+      return;
+    }
+    // cutoff as a fraction of the input Nyquist
+    const fc = CUTOFF * Math.min(1, outRate / inRate);
+    this.fc = fc;
+    this.half = ZERO_CROSSINGS / fc; // kernel half width in input samples
+    this.H = Math.ceil(this.half);
+    const n = Math.ceil(2 * this.half * TABLE_RES) + 2;
+    const table = new Float32Array(n);
+    for (let j = 0; j < n; j++) {
+      const x = -this.half + j / TABLE_RES;
+      const u = x / this.half;
+      if (u <= -1 || u >= 1) continue;
+      const px = Math.PI * fc * x;
+      const sinc = x === 0 ? 1 : Math.sin(px) / px;
+      const w = 0.42 + 0.5 * Math.cos(Math.PI * u) + 0.08 * Math.cos(2 * Math.PI * u);
+      table[j] = fc * sinc * w;
+    }
+    this.table = table;
+    // buf[0] has absolute input index `base`; the stream is zero before index 0.
+    this.buf = new Float32Array(2 * this.H + 1024);
+    this.base = -this.H;
+    this.len = this.H;
+  }
+
+  /**
+   * Feed mono input, get the newly available output samples. The returned array is a view of an internal
+   * buffer that is only valid until the next call.
+   */
+  process(input) {
+    const n = input.length;
+    const maxOut = Math.ceil(n / this.step) + 2;
+    if (this.out.length < maxOut) this.out = new Float32Array(Math.max(maxOut, this.out.length * 2));
+    const out = this.out;
+    if (this.passthrough) {
+      out.set(input);
+      this.outIndex += n;
+      return out.subarray(0, n);
+    }
+    if (this.buf.length < this.len + n) {
+      const grown = new Float32Array(Math.max(this.len + n, this.buf.length * 2));
+      grown.set(this.buf.subarray(0, this.len));
+      this.buf = grown;
+    }
+    const buf = this.buf;
+    buf.set(input, this.len);
+    this.len += n;
+
+    const { table, half, H, step } = this;
+    const end = this.base + this.len;
+    let count = 0;
+    for (;;) {
+      const t = this.outIndex * step;
+      const i0 = Math.floor(t);
+      if (i0 + H >= end) break;
+      let acc = 0;
+      for (let k = i0 - H + 1; k <= i0 + H; k++) {
+        const x = k - t;
+        if (x <= -half || x >= half) continue;
+        const pos = (x + half) * TABLE_RES;
+        const j = pos | 0;
+        const a = table[j];
+        acc += buf[k - this.base] * (a + (table[j + 1] - a) * (pos - j));
+      }
+      out[count++] = acc;
+      this.outIndex++;
+    }
+    // drop history no later output can reference
+    const drop = Math.floor(this.outIndex * step) - H + 1 - this.base;
+    if (drop > 0) {
+      buf.copyWithin(0, drop, this.len);
+      this.len -= drop;
+      this.base += drop;
+    }
+    return out.subarray(0, count);
+  }
+}
+
+/**
+ * Single-producer writer for the shared ring (layout in the header comment). `startCursor` positions the
+ * writer at an arbitrary monotonic cursor (used by tests to exercise the 32-bit wrap).
+ */
+export class RingWriter {
+  constructor(sab, capacity, startCursor = 0) {
+    this.capacity = capacity;
+    this.header = new Int32Array(sab, 0, RING_HEADER_INT32);
+    this.data = new Float32Array(sab, RING_HEADER_INT32 * 4, capacity);
+    this.cursor = startCursor;
+    this.publish();
+  }
+
+  write(frame) {
+    const n = frame.length;
+    const cap = this.capacity;
+    const pos = this.cursor % cap;
+    const first = Math.min(n, cap - pos);
+    this.data.set(first === n ? frame : frame.subarray(0, first), pos);
+    if (first < n) this.data.set(frame.subarray(first), 0);
+    this.cursor += n;
+    this.publish();
+  }
+
+  publish() {
+    const h = this.header;
+    Atomics.add(h, 2, 1); // odd: update in progress
+    Atomics.store(h, 1, Math.floor(this.cursor / TWO_32));
+    Atomics.store(h, 0, this.cursor >>> 0);
+    Atomics.add(h, 2, 1); // even: consistent (release)
+  }
+}
+
+const Base = typeof AudioWorkletProcessor === 'function' ? AudioWorkletProcessor : class {};
+
+export class PcmProcessor extends Base {
+  constructor(options) {
+    super();
+    const o = (options && options.processorOptions) || {};
+    const rate = o.inputRate || sampleRate;
+    this.resampler = new Resampler(rate, TARGET_RATE);
+    this.writer = o.sab ? new RingWriter(o.sab, o.capacity || DEFAULT_CAPACITY, o.startCursor || 0) : null;
+    this.frame = new Float32Array(FRAME_SAMPLES);
+    this.fill = 0;
+    this.startSample = 0;
+    this.mono = new Float32Array(128);
+  }
+
+  process(inputs) {
+    const channels = inputs[0];
+    const first = channels && channels[0];
+    const n = first ? first.length : 128;
+    let mono;
+    if (channels && channels.length === 1) {
+      mono = first;
+    } else {
+      if (this.mono.length < n) this.mono = new Float32Array(n);
+      mono = this.mono.subarray(0, n);
+      const c = channels ? channels.length : 0;
+      if (c === 0) {
+        mono.fill(0);
+      } else {
+        mono.set(channels[0]);
+        for (let ch = 1; ch < c; ch++) {
+          const src = channels[ch];
+          for (let i = 0; i < n; i++) mono[i] += src[i];
+        }
+        if (c > 1) for (let i = 0; i < n; i++) mono[i] /= c;
+      }
+    }
+    const out = this.resampler.process(mono);
+    let i = 0;
+    while (i < out.length) {
+      const take = Math.min(FRAME_SAMPLES - this.fill, out.length - i);
+      this.frame.set(out.subarray(i, i + take), this.fill);
+      this.fill += take;
+      i += take;
+      if (this.fill === FRAME_SAMPLES) {
+        this.emitFrame();
+        this.fill = 0;
+      }
+    }
+    return true;
+  }
+
+  emitFrame() {
+    const frame = this.frame;
+    let sum = 0;
+    let peak = 0;
+    for (let i = 0; i < FRAME_SAMPLES; i++) {
+      const v = frame[i];
+      sum += v * v;
+      const a = v < 0 ? -v : v;
+      if (a > peak) peak = a;
+    }
+    const rms = Math.sqrt(sum / FRAME_SAMPLES);
+    const startSample = this.startSample;
+    this.startSample += FRAME_SAMPLES;
+    if (this.writer) {
+      this.writer.write(frame);
+      this.port.postMessage({ type: 'frame', startSample, rms, peak });
+    } else {
+      const data = new Float32Array(frame);
+      this.port.postMessage({ type: 'frame', startSample, rms, peak, data }, [data.buffer]);
+    }
+  }
+}
+
+if (typeof registerProcessor === 'function') registerProcessor(PROCESSOR_NAME, PcmProcessor);
