@@ -1,0 +1,24 @@
+{
+  "title": "Export",
+  "aria": "Export “{{title}}”",
+  "format": "File format",
+  "missing": "The conversation could not be found.",
+  "failed": "Export failed: {{message}}",
+  "formats": {
+    "txt": "Plain text (.txt)",
+    "md": "Markdown (.md)",
+    "srt": "Subtitles (.srt)",
+    "vtt": "WebVTT subtitles (.vtt)",
+    "json": "JSON (.json)"
+  },
+  "labels": {
+    "title": "Conversation",
+    "date": "Date",
+    "language": "Language",
+    "engine": "Engine",
+    "participants": "Participants",
+    "unknownSpeaker": "Unknown speaker",
+    "sound": "Sound",
+    "duration": "Duration"
+  }
+}

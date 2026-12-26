@@ -1,0 +1,76 @@
+.dc-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  border: 2px solid var(--dc-border);
+}
+.dc-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dc-swatch {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.dc-swatch__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dc-border);
+}
+.dc-swatch[aria-checked='true'] {
+  border-color: var(--dc-fg);
+}
+.dc-swatch:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+.dc-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  gap: 4px;
+}
+.dc-emoji-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  line-height: 1;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: var(--dc-surface);
+  cursor: pointer;
+}
+.dc-emoji-btn[aria-pressed='true'] {
+  border-color: var(--dc-fg);
+}
+.dc-emoji-btn:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+.dc-people-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

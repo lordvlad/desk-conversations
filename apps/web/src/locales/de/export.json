@@ -1,0 +1,24 @@
+{
+  "title": "Exportieren",
+  "aria": "„{{title}}“ exportieren",
+  "format": "Dateiformat",
+  "missing": "Das Gespräch wurde nicht gefunden.",
+  "failed": "Export fehlgeschlagen: {{message}}",
+  "formats": {
+    "txt": "Nur Text (.txt)",
+    "md": "Markdown (.md)",
+    "srt": "Untertitel (.srt)",
+    "vtt": "WebVTT-Untertitel (.vtt)",
+    "json": "JSON (.json)"
+  },
+  "labels": {
+    "title": "Gespräch",
+    "date": "Datum",
+    "language": "Sprache",
+    "engine": "Engine",
+    "participants": "Teilnehmende",
+    "unknownSpeaker": "Unbekannte Person",
+    "sound": "Geräusch",
+    "duration": "Dauer"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Participants",
+  "backToLive": "Back to captions",
+  "intro": "Names and colours show who said what. Changes are saved right away.",
+  "liveHint": "A conversation is running. Changes appear in the captions immediately.",
+  "loading": "Loading participants",
+  "defaults": {
+    "me": "Me",
+    "partner": "Conversation partner"
+  },
+  "newName": "Person {{n}}",
+  "add": "Add participant",
+  "lastOne": "You need at least one participant.",
+  "saveFailed": "Couldn't save: {{message}}",
+  "closeError": "Dismiss message",
+  "enrolled": "Voice enrolled",
+  "recent_one": "{{count}} recent caption",
+  "recent_other": "{{count}} recent captions",
+  "fields": {
+    "name": "Name",
+    "avatar": "Avatar",
+    "avatarPick": "Choose avatar",
+    "avatarCustom": "Or type your own",
+    "avatarNone": "No avatar (use initials)",
+    "color": "Colour",
+    "colorPalette": "Palette colour {{n}}",
+    "colorCustom": "Custom colour",
+    "side": "Position in the captions",
+    "me": "This is me",
+    "meHint": "Shown on the right by default. Only one person can be me.",
+    "aliases": "Also called",
+    "aliasesHint": "Nicknames and other spellings. They help the engine recognise this name.",
+    "aliasesPlaceholder": "Type a name, press Enter"
+  },
+  "sides": {
+    "left": "Left",
+    "center": "Centre",
+    "right": "Right"
+  },
+  "actions": {
+    "merge": "Merge into…",
+    "mergeAria": "Merge {{name}} into another participant",
+    "mergeInto": "Merge into",
+    "mergeConfirm": "Merge",
+    "delete": "Delete",
+    "deleteAria": "Delete {{name}}"
+  },
+  "confirm": {
+    "deleteTitle": "Delete {{name}}?",
+    "deleteText": "{{name}} is removed from your list. Saved conversations keep their text but lose this name.",
+    "mergeTitle": "Merge {{from}} into {{into}}?",
+    "mergeText": "Captions by {{from}} in the current conversation move to {{into}}. The name {{from}} becomes an alias of {{into}}, and {{from}} is removed."
+  }
+}

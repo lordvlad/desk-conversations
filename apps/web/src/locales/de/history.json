@@ -1,0 +1,55 @@
+{
+  "title": "Verlauf",
+  "backHome": "Zurück zum Start",
+  "backList": "Alle Gespräche",
+  "loading": "Wird geladen …",
+  "loadFailed": "Der Verlauf konnte nicht gelesen werden: {{message}}",
+  "dismiss": "Meldung schließen",
+  "count_one": "{{count}} gespeichertes Gespräch",
+  "count_other": "{{count}} gespeicherte Gespräche",
+  "search": {
+    "label": "Gespräche durchsuchen",
+    "placeholder": "Titel und Untertitel durchsuchen",
+    "clear": "Suche leeren",
+    "searching": "Suche läuft …",
+    "results_one": "{{count}} Gespräch gefunden",
+    "results_other": "{{count}} Gespräche gefunden",
+    "none": "Nichts gefunden für „{{query}}“."
+  },
+  "empty": {
+    "title": "Noch keine gespeicherten Gespräche",
+    "text": "Beendete Gespräche erscheinen hier.",
+    "textOff": "Schalte oben den Verlauf ein, um Gespräche auf diesem Gerät zu behalten."
+  },
+  "off": {
+    "title": "Verlauf ist aus",
+    "text": "Gespräche werden nicht gespeichert. Sobald eines endet, sind die Untertitel weg. Schalte den Verlauf ein, um Gespräche auf diesem Gerät zu behalten (nichts wird hochgeladen) und später zu durchsuchen, zu lesen und zu exportieren.",
+    "stored": "Früher gespeicherte Gespräche siehst du weiterhin unten.",
+    "switch": "Gespräche auf diesem Gerät speichern",
+    "privacy": "Datenschutz-Einstellungen öffnen"
+  },
+  "item": {
+    "open": "„{{title}}“ öffnen",
+    "participants_one": "{{count}} Person",
+    "participants_other": "{{count}} Personen",
+    "segments_one": "{{count}} Untertitel",
+    "segments_other": "{{count}} Untertitel",
+    "matches_one": "{{count}} Treffer",
+    "matches_other": "{{count}} Treffer"
+  },
+  "rename": {
+    "field": "Titel des Gesprächs",
+    "aria": "„{{title}}“ umbenennen",
+    "title": "Umbenennen"
+  },
+  "delete": {
+    "aria": "„{{title}}“ löschen",
+    "title": "Löschen",
+    "confirmTitle": "Dieses Gespräch löschen?",
+    "confirmText": "„{{title}}“ und alle Untertitel werden von diesem Gerät entfernt. Das lässt sich nicht rückgängig machen."
+  },
+  "detail": {
+    "missing": "Dieses Gespräch gibt es nicht mehr.",
+    "empty": "Dieses Gespräch enthält keine Untertitel."
+  }
+}

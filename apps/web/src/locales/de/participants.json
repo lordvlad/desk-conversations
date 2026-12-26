@@ -1,0 +1,54 @@
+{
+  "title": "Teilnehmende",
+  "backToLive": "Zurück zu den Untertiteln",
+  "intro": "Namen und Farben zeigen, wer was gesagt hat. Änderungen werden sofort gespeichert.",
+  "liveHint": "Ein Gespräch läuft. Änderungen erscheinen sofort in den Untertiteln.",
+  "loading": "Teilnehmende werden geladen",
+  "defaults": {
+    "me": "Ich",
+    "partner": "Gesprächspartner*in"
+  },
+  "newName": "Person {{n}}",
+  "add": "Person hinzufügen",
+  "lastOne": "Es muss mindestens eine Person übrig bleiben.",
+  "saveFailed": "Speichern fehlgeschlagen: {{message}}",
+  "closeError": "Meldung schließen",
+  "enrolled": "Stimme angelernt",
+  "recent_one": "{{count}} aktueller Untertitel",
+  "recent_other": "{{count}} aktuelle Untertitel",
+  "fields": {
+    "name": "Name",
+    "avatar": "Avatar",
+    "avatarPick": "Avatar wählen",
+    "avatarCustom": "Oder eigenes Zeichen eingeben",
+    "avatarNone": "Kein Avatar (Initialen)",
+    "color": "Farbe",
+    "colorPalette": "Palettenfarbe {{n}}",
+    "colorCustom": "Eigene Farbe",
+    "side": "Position in den Untertiteln",
+    "me": "Das bin ich",
+    "meHint": "Wird standardmäßig rechts angezeigt. Nur eine Person kann „ich“ sein.",
+    "aliases": "Auch genannt",
+    "aliasesHint": "Spitznamen und andere Schreibweisen. Sie helfen der Erkennung, diesen Namen richtig zu verstehen.",
+    "aliasesPlaceholder": "Namen eingeben, Enter drücken"
+  },
+  "sides": {
+    "left": "Links",
+    "center": "Mitte",
+    "right": "Rechts"
+  },
+  "actions": {
+    "merge": "Zusammenführen mit …",
+    "mergeAria": "{{name}} mit einer anderen Person zusammenführen",
+    "mergeInto": "Zusammenführen mit",
+    "mergeConfirm": "Zusammenführen",
+    "delete": "Löschen",
+    "deleteAria": "{{name}} löschen"
+  },
+  "confirm": {
+    "deleteTitle": "{{name}} löschen?",
+    "deleteText": "{{name}} wird aus deiner Liste entfernt. Gespeicherte Gespräche behalten ihren Text, verlieren aber diesen Namen.",
+    "mergeTitle": "{{from}} mit {{into}} zusammenführen?",
+    "mergeText": "Untertitel von {{from}} im aktuellen Gespräch gehen an {{into}}. Der Name {{from}} wird ein weiterer Name von {{into}}, und {{from}} wird entfernt."
+  }
+}

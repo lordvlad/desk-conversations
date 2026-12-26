@@ -1,0 +1,48 @@
+{
+  "tagline": "Live captions for the conversation around you.",
+  "start": "Start",
+  "starting": "Starting… allow the microphone if your browser asks.",
+  "hint": "Put the phone between you and the others, then tap Start.",
+  "continue": "Continue session",
+  "continueHint": "A conversation is running.",
+  "startFailed": "Couldn't start",
+  "dismiss": "Dismiss message",
+  "micLabel": "Microphone",
+  "defaultTitle": "Conversation {{date}}",
+  "language": {
+    "label": "Speech language",
+    "hint": "The language people speak in this conversation. Remembered for next time.",
+    "nothingFound": "No language found"
+  },
+  "summary": {
+    "engine": "Speech engine",
+    "appearance": "Appearance",
+    "customPreset": "Custom",
+    "participants": "Participants"
+  },
+  "trackNote": "{{engine}} can only listen to the default microphone on this device. For other audio sources, choose another engine in the settings.",
+  "unsupported": {
+    "title": "This browser can't caption speech",
+    "text": "The microphone isn't available here. Open the app over HTTPS in a current version of Chrome, Edge or Safari."
+  },
+  "compat": {
+    "title": "{{engine}} can't be used here",
+    "change": "Choose another engine",
+    "reasons": {
+      "platform": "This engine isn't available on this device.",
+      "no-track-input": "This engine can only listen to the default microphone here.",
+      "too-many-sessions": "This engine can't process this many audio sources at once."
+    }
+  },
+  "history": {
+    "title": "Recent conversations",
+    "all": "All"
+  },
+  "recovery": {
+    "details_one": "“{{title}}” · {{date}} · {{count}} caption",
+    "details_other": "“{{title}}” · {{date}} · {{count}} captions",
+    "failed": "Couldn't recover the session: {{message}}",
+    "discardTitle": "Discard this session?",
+    "discardText": "The captions of the interrupted session are deleted for good."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "tagline": "Live-Untertitel für das Gespräch um dich herum.",
+  "start": "Start",
+  "starting": "Wird gestartet … erlaube das Mikrofon, falls dein Browser fragt.",
+  "hint": "Leg das Handy zwischen dich und die anderen und tippe auf Start.",
+  "continue": "Sitzung fortsetzen",
+  "continueHint": "Ein Gespräch läuft gerade.",
+  "startFailed": "Start nicht möglich",
+  "dismiss": "Meldung schließen",
+  "micLabel": "Mikrofon",
+  "defaultTitle": "Gespräch {{date}}",
+  "language": {
+    "label": "Sprechsprache",
+    "hint": "Die Sprache, in der in diesem Gespräch gesprochen wird. Wird für das nächste Mal gemerkt.",
+    "nothingFound": "Keine Sprache gefunden"
+  },
+  "summary": {
+    "engine": "Spracherkennung",
+    "appearance": "Darstellung",
+    "customPreset": "Eigene",
+    "participants": "Teilnehmende"
+  },
+  "trackNote": "{{engine}} kann auf diesem Gerät nur das Standard-Mikrofon hören. Für andere Audioquellen wähle in den Einstellungen eine andere Engine.",
+  "unsupported": {
+    "title": "Dieser Browser kann keine Untertitel erzeugen",
+    "text": "Das Mikrofon ist hier nicht verfügbar. Öffne die App über HTTPS in einer aktuellen Version von Chrome, Edge oder Safari."
+  },
+  "compat": {
+    "title": "{{engine}} ist hier nicht nutzbar",
+    "change": "Andere Engine wählen",
+    "reasons": {
+      "platform": "Diese Engine ist auf diesem Gerät nicht verfügbar.",
+      "no-track-input": "Diese Engine kann hier nur das Standard-Mikrofon hören.",
+      "too-many-sessions": "Diese Engine kann nicht so viele Audioquellen gleichzeitig verarbeiten."
+    }
+  },
+  "history": {
+    "title": "Letzte Gespräche",
+    "all": "Alle"
+  },
+  "recovery": {
+    "details_one": "„{{title}}“ · {{date}} · {{count}} Untertitel",
+    "details_other": "„{{title}}“ · {{date}} · {{count}} Untertitel",
+    "failed": "Die Sitzung konnte nicht wiederhergestellt werden: {{message}}",
+    "discardTitle": "Sitzung verwerfen?",
+    "discardText": "Die Untertitel der unterbrochenen Sitzung werden endgültig gelöscht."
+  }
+}

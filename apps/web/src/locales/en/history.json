@@ -1,0 +1,55 @@
+{
+  "title": "History",
+  "backHome": "Back to start",
+  "backList": "All conversations",
+  "loading": "Loading…",
+  "loadFailed": "Couldn't read your history: {{message}}",
+  "dismiss": "Dismiss message",
+  "count_one": "{{count}} saved conversation",
+  "count_other": "{{count}} saved conversations",
+  "search": {
+    "label": "Search conversations",
+    "placeholder": "Search titles and captions",
+    "clear": "Clear search",
+    "searching": "Searching…",
+    "results_one": "{{count}} conversation found",
+    "results_other": "{{count}} conversations found",
+    "none": "Nothing found for “{{query}}”."
+  },
+  "empty": {
+    "title": "No saved conversations yet",
+    "text": "Finished conversations appear here.",
+    "textOff": "Turn on history above to keep conversations on this device."
+  },
+  "off": {
+    "title": "History is off",
+    "text": "Conversations are not saved. When one ends, its captions are gone. Turn history on to keep conversations on this device (never uploaded) so you can search, read and export them later.",
+    "stored": "Conversations saved earlier are still listed below.",
+    "switch": "Save conversations on this device",
+    "privacy": "Open privacy settings"
+  },
+  "item": {
+    "open": "Open “{{title}}”",
+    "participants_one": "{{count}} person",
+    "participants_other": "{{count}} people",
+    "segments_one": "{{count}} caption",
+    "segments_other": "{{count}} captions",
+    "matches_one": "{{count}} match",
+    "matches_other": "{{count}} matches"
+  },
+  "rename": {
+    "field": "Conversation title",
+    "aria": "Rename “{{title}}”",
+    "title": "Rename"
+  },
+  "delete": {
+    "aria": "Delete “{{title}}”",
+    "title": "Delete",
+    "confirmTitle": "Delete this conversation?",
+    "confirmText": "“{{title}}” and all of its captions are removed from this device. This can't be undone."
+  },
+  "detail": {
+    "missing": "This conversation doesn't exist anymore.",
+    "empty": "This conversation has no captions."
+  }
+}
