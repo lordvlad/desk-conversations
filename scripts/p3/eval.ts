@@ -24,9 +24,12 @@ import { deserialize, serialize } from 'node:v8';
 import { sha256Hex } from '@dc/core';
 import {
   ANALYSIS_MODELS,
+  DEFAULT_REGION_CONFIG,
+  DEFAULT_WINDOW_CONFIG,
   QualityTracker,
   VAD_MODEL,
   buildProfileFromEmbeddings,
+  cosine,
   createFusionEngine,
   createRetrainMonitor,
   type CertaintyState,
@@ -63,6 +66,8 @@ let variant: EmbedderVariant = 'fp32';
 let outFile: string | undefined;
 let noReport = false;
 let useCache = true;
+/** the monitor stayed quiet after the swap: a user who sees bad captions starts the quick round this long after the swap */
+let manualRoundDelayMs = 20_000;
 let dumpFile: string | undefined;
 const regionOverrides: Partial<RegionConfig> = {};
 const windowOverrides: Partial<WindowConfig> = {};
@@ -76,6 +81,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--out') outFile = args[++i];
   else if (a === '--no-report') noReport = true;
   else if (a === '--no-cache') useCache = false;
+  else if (a === '--round-delay') manualRoundDelayMs = Number(args[++i]) * 1000;
   else if (a === '--cache-dir') cacheDir = args[++i] ?? cacheDir;
   else if (a === '--dump') dumpFile = args[++i];
   else if (a === '--close-silence-ms') regionOverrides.closeSilenceMs = Number(args[++i]);
@@ -86,7 +92,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--min-tail-ms') windowOverrides.minTailMs = Number(args[++i]);
   else if (a === '--models-dir') modelsDir = args[++i] ?? modelsDir;
   else {
-    console.error(`unknown argument ${a}\nusage: bun scripts/p3/eval.ts [--minutes N] [--scenario a,b] [--int8] [--out FILE] [--no-report] [--no-cache] [--cache-dir DIR] [--dump FILE]`);
+    console.error(`unknown argument ${a}\nusage: bun scripts/p3/eval.ts [--minutes N] [--scenario a,b] [--int8] [--out FILE] [--no-report] [--no-cache] [--cache-dir DIR] [--dump FILE] [--round-delay S]`);
     process.exit(0);
   }
 }
@@ -260,6 +266,8 @@ type SuggestionLog = { at: number; trigger: string; cause: string; speakerIds: s
 
 type RoundLog = {
   startMs: number;
+  /** `suggestion`: the monitor's suggestion was answered "Now"; `manual`: the monitor never suggested, the user started the round */
+  trigger: 'suggestion' | 'manual';
   requested: string[];
   done: string[];
   skipped: string[];
@@ -274,6 +282,8 @@ type RunResult = {
   round?: RoundLog;
   speakers: { id: string; kind: string; speechMs: number; segments: number }[];
   createdClusters: number;
+  /** highest rolling lowRate (≥ 10 finals in the window) before / after `swapAtMs` (swap scenarios) */
+  peakLowRate: { pre: number; post: number };
 };
 
 type QuickClips = Map<string, Rec[]>;
@@ -300,7 +310,40 @@ const truthOf = (utts: readonly Utterance[], t0: number, t1: number): { speaker:
   return { speaker: best!.speaker, index: best!.i };
 };
 
-function runQuickRound(fusion: FusionEngineApi, clips: QuickClips, ids: string[]): Omit<RoundLog, 'startMs'> {
+type WindowStats = { n: number; sameMean: number; otherMean: number; top1: number };
+
+/** embedding-level view: windows (full, ≥ 80 % speech, inside ONE utterance) from `fromMs` on vs the enrolled centroids */
+function windowStats(recs: readonly Rec[], truth: ScenarioTruth, enrolled: readonly EnrolledSpeaker[], fromMs: number): WindowStats {
+  let n = 0;
+  let same = 0;
+  let other = 0;
+  let otherN = 0;
+  let top1 = 0;
+  for (const { ev } of recs) {
+    if (ev.type !== 'window' || ev.window.short || ev.window.speechRatio < 0.8 || ev.window.t0 < fromMs) continue;
+    const u = truth.utterances.find((x) => ev.window.t0 >= x.t0 && ev.window.t1 <= x.t1);
+    if (!u) continue;
+    let best: string | undefined;
+    let bestCos = -Infinity;
+    for (const e of enrolled) {
+      const c = cosine(ev.window.emb, e.centroid);
+      if (c > bestCos) {
+        bestCos = c;
+        best = e.speakerId;
+      }
+      if (e.speakerId === u.speaker) same += c;
+      else {
+        other += c;
+        otherN++;
+      }
+    }
+    n++;
+    if (best === u.speaker) top1++;
+  }
+  return { n, sameMean: same / Math.max(1, n), otherMean: other / Math.max(1, otherN), top1: top1 / Math.max(1, n) };
+}
+
+function runQuickRound(fusion: FusionEngineApi, clips: QuickClips, ids: string[]): Omit<RoundLog, 'startMs' | 'trigger'> {
   let state: { active: boolean; current?: string } = { active: false };
   let finished: string[] = [];
   const windows: Record<string, number> = {};
@@ -365,6 +408,7 @@ function run(o: RunOpts): RunResult {
 
   const scored: Scored[] = [];
   const suggestions: SuggestionLog[] = [];
+  const peakLowRate = { pre: 0, post: 0 };
   let round: RoundLog | undefined;
 
   for (const e of o.events) {
@@ -400,28 +444,37 @@ function run(o: RunOpts): RunResult {
     const runnerUp = a.candidates.find((c, i) => i > 0 && c.speakerId !== 'new')?.speakerId;
     monitor.recordSegment({ id: e.segmentId, state: d.state, top: a.top, margin: a.margin, at: clock, ...(runnerUp ? { runnerUp } : {}) });
     for (const s of fusion.speakers()) if (s.kind === 'cluster') monitor.recordClusterSpeech(s.id, s.speechMs);
-    const sug: Suggestion | undefined = monitor.evaluate(clock);
-    if (!sug) continue;
-    const accept = o.round !== undefined && round === undefined && swapAt !== undefined && clock >= swapAt;
-    const entry: SuggestionLog = {
-      at: clock,
-      trigger: sug.trigger,
-      cause: sug.cause,
-      speakerIds: sug.speakerIds,
-      lowRate: sug.lowRate,
-      recommendQr: sug.recommendQr,
-      answer: accept ? 'now' : 'dismissed',
-    };
-    suggestions.push(entry);
-    if (!accept) {
-      monitor.answer(sug.id, 'dismissed', clock);
-      continue;
+    const m = monitor.metrics(clock);
+    if (m.windowSize >= 10) {
+      const k = swapAt !== undefined && clock >= swapAt ? 'post' : 'pre';
+      peakLowRate[k] = Math.max(peakLowRate[k], m.lowRate);
     }
-    monitor.answer(sug.id, 'now', clock);
-    const ids = sug.speakerIds.filter((id) => o.round!.has(id));
-    const r = runQuickRound(fusion, o.round!, ids);
-    monitor.roundFinished(clock, r.done);
-    round = { startMs: clock, ...r };
+    const sug: Suggestion | undefined = monitor.evaluate(clock);
+    const roundWanted = o.round !== undefined && round === undefined && swapAt !== undefined && clock >= swapAt;
+    if (sug) {
+      const accept = roundWanted;
+      suggestions.push({
+        at: clock,
+        trigger: sug.trigger,
+        cause: sug.cause,
+        speakerIds: sug.speakerIds,
+        lowRate: sug.lowRate,
+        recommendQr: sug.recommendQr,
+        answer: accept ? 'now' : 'dismissed',
+      });
+      monitor.answer(sug.id, accept ? 'now' : 'dismissed', clock);
+      if (accept) {
+        // "Now": the quick round asks exactly the people the suggestion names
+        const r = runQuickRound(fusion, o.round!, sug.speakerIds.filter((id) => o.round!.has(id)));
+        monitor.roundFinished(clock, r.done);
+        round = { startMs: clock, trigger: 'suggestion', ...r };
+      }
+    } else if (roundWanted && clock >= swapAt! + manualRoundDelayMs) {
+      // the monitor stayed quiet: the user notices the degraded captions and starts a round from the settings (everybody)
+      const r = runQuickRound(fusion, o.round!, [...o.round!.keys()]);
+      monitor.roundFinished(clock, r.done);
+      round = { startMs: clock, trigger: 'manual', ...r };
+    }
   }
   return {
     scored,
@@ -429,6 +482,7 @@ function run(o: RunOpts): RunResult {
     ...(round ? { round } : {}),
     speakers: fusion.speakers().map((s) => ({ id: s.id, kind: s.kind, speechMs: s.speechMs, segments: s.segments })),
     createdClusters: fusion.speakers().filter((s) => s.kind === 'cluster').length,
+    peakLowRate,
   };
 }
 
@@ -538,6 +592,10 @@ type SwapRow = {
   controlPre: Agg;
   controlPost: Agg;
   controlSuggestions: SuggestionLog[];
+  /** window-level view of the post-swap audio against the enrolled centroids (position A control / position B) */
+  windows: { control: WindowStats; swapped: WindowStats };
+  controlPeakLowRate: { pre: number; post: number };
+  swappedPeakLowRate: { pre: number; post: number };
   /** swapped, no quick round (every suggestion dismissed) */
   swappedPre: Agg;
   swappedPost: Agg;
@@ -650,6 +708,9 @@ for (const id of ids) {
         controlPre: aggOf(control.scored.filter(pre)),
         controlPost: aggOf(control.scored.filter(post)),
         controlSuggestions: control.suggestions,
+        windows: { control: windowStats(recsA, truth, enrolled, swapAt), swapped: windowStats(recsAB, truth, enrolled, swapAt) },
+        controlPeakLowRate: control.peakLowRate,
+        swappedPeakLowRate: swappedNoRound.peakLowRate,
         swappedPre: aggOf(swappedNoRound.scored.filter(pre)),
         swappedPost: aggOf(swappedNoRound.scored.filter(post)),
         ...(firstPost ? { suggestion: firstPost } : {}),
@@ -691,9 +752,16 @@ out(
     `Real Silero VAD + WeSpeaker ResNet34 (${variant}, onnxruntime-web ${analysis.provider} under Bun), real fusion engine, real retrain monitor and quick round; synthetic Piper-TTS dataset (see [speaker-eval.md](speaker-eval.md)).`,
 );
 out();
+const regionCfg = { ...DEFAULT_REGION_CONFIG, ...regionOverrides };
+const windowCfg = { ...DEFAULT_WINDOW_CONFIG, ...windowOverrides };
+const overridden = Object.keys(regionOverrides).length + Object.keys(windowOverrides).length > 0;
 out(
   `- scenarios: ${ids.join(', ')}${minutes !== undefined ? ` (first ${minutes} min of each)` : ''}\n` +
-    `- audio through VAD + embedder: ${(audioMsProcessed / 1000).toFixed(0)} s in ${(pipelineWallMs / 1000).toFixed(0)} s (${(audioMsProcessed / Math.max(1, pipelineWallMs)).toFixed(2)}× real time, includes enrollment clips), pipeline errors: ${pipelineErrors}\n` +
+    `- pipeline geometry${overridden ? ' (**overridden on the command line**)' : ' (library defaults)'}: ${windowCfg.windowMs} ms windows, ${windowCfg.hopMs} ms hop, regions close after ${regionCfg.closeSilenceMs} ms of silence, ≥ ${regionCfg.minSpeechMs} ms of speech to open, ` +
+    `regions / tails down to ${windowCfg.minWindowMs} / ${windowCfg.minTailMs} ms get a (short) window\n` +
+    (audioMsProcessed > 0
+      ? `- audio through VAD + embedder in this run: ${(audioMsProcessed / 1000).toFixed(0)} s in ${(pipelineWallMs / 1000).toFixed(0)} s (${(audioMsProcessed / Math.max(1, pipelineWallMs)).toFixed(2)}× real time on a shared 4-core machine, includes the enrollment clips), pipeline errors: ${pipelineErrors}\n`
+      : '- VAD + embedder output of every file came from the on-disk cache (no audio was analysed in this run)\n') +
     `- total run time: ${totalWallS.toFixed(0)} s`,
 );
 out();
@@ -777,7 +845,8 @@ if (conversationRows.length > 0) {
   for (const p of profiles) {
     const a = convProfileSum(p.id, (r) => THREE_PERSON_SET.includes(r.scenario));
     if (a.n === 0) continue;
-    passFail.push({ ok: acc(a) >= TARGET_TURN_ACC, line: `3-person scripted set turn accuracy [${p.id}]: ${pct(acc(a))} (target ≥ ${pct(TARGET_TURN_ACC, 0)}, ${a.n} finals)` });
+    passFail.push({ ok: acc(a) >= TARGET_TURN_ACC, line: `3-person scripted set turn accuracy, abstentions count as wrong [${p.id}]: ${pct(acc(a))} (target ≥ ${pct(TARGET_TURN_ACC, 0)}, ${a.n} finals)` });
+    passFail.push({ ok: answeredAcc(a) >= TARGET_TURN_ACC, line: `3-person scripted set turn accuracy of the answered turns [${p.id}]: ${pct(answeredAcc(a))} (target ≥ ${pct(TARGET_TURN_ACC, 0)}, abstained ${pct(ratio(a.abstained, a.n))})` });
   }
 
   out('## Unenrolled mode (nobody enrolled; clusters mapped to speakers by best assignment)');
@@ -806,27 +875,46 @@ if (swapRows.length > 0) {
   out('## Swapped-mic scenario (end to end)');
   out();
   out(
-    'The three people are enrolled in acoustic position A. At the swap time the room changes to position B (farther, filtered, reverberant, seats permuted). ' +
-      '*control* = the same conversation entirely in position A. *swapped* = A until the swap, then B. When the re-training suggestion fires after the swap it is answered "Now": ' +
-      'each suggested person reads their ~8–10 s clip (recorded in position B) through the same analysis pipeline while `QuickRoundController` forces the speaker (6 s of VAD speech each), ' +
-      'then the conversation continues and the *remainder* (segments that start after the round) is scored.',
+    'The three people are enrolled in acoustic position A. At the swap time (100 s) the room changes to position B (farther, filtered, reverberant, everybody in a different seat). ' +
+      '*control* = the same conversation entirely in position A; *swapped* = A until the swap, then B. ' +
+      'The `RetrainMonitor` sees every final; if it suggests re-training after the swap the suggestion is answered "Now" and the quick round asks the people it names. ' +
+      `If the monitor stays quiet, the round is started by the "user" ${manualRoundDelayMs / 1000} s after the swap for everybody (\`manual\`). ` +
+      'In the round each person reads their ~10 s clip (recorded in position B) through the same analysis pipeline while `QuickRoundController` forces the speaker (6 s of VAD speech each, the person stops when the target is reached). ' +
+      'Then the conversation continues and the *remainder* (segments that start after the round) is scored.',
   );
   out();
-  out('| scenario / profile | control pre-swap | control post-swap | swapped pre-swap | swapped post-swap (no round) |');
-  out('|---|---:|---:|---:|---:|');
-  for (const r of swapRows) out(`| ${r.scenario} / ${r.profile} | ${pct(acc(r.controlPre))} | ${pct(acc(r.controlPost))} | ${pct(acc(r.swappedPre))} | ${pct(acc(r.swappedPost))} |`);
+  out('| scenario / profile | control pre-swap | control post-swap | swapped pre-swap | swapped post-swap (no round) | confident share post-swap: control → swapped | peak rolling lowRate post-swap: control → swapped |');
+  out('|---|---:|---:|---:|---:|---|---|');
+  for (const r of swapRows) {
+    out(
+      `| ${r.scenario} / ${r.profile} | ${pct(acc(r.controlPre))} | ${pct(acc(r.controlPost))} | ${pct(acc(r.swappedPre))} | ${pct(acc(r.swappedPost))} | ` +
+        `${pct(ratio(r.controlPost.state.confident.n, r.controlPost.n), 0)} → ${pct(ratio(r.swappedPost.state.confident.n, r.swappedPost.n), 0)} | ${pct(r.controlPeakLowRate.post, 0)} → ${pct(r.swappedPeakLowRate.post, 0)} |`,
+    );
+  }
+  out();
+  out('### Embedding level: post-swap windows vs the enrolled centroids');
+  out();
+  out('Full, speech-dominated 1.5 s windows that lie inside one utterance, from the swap time on (engine-independent, so per scenario only).');
+  out();
+  out('| scenario | windows | mean cosine to own centroid: A → B | mean cosine to the other centroids: A → B | nearest-centroid accuracy: A → B |');
+  out('|---|---:|---|---|---|');
+  for (const r of swapRows.filter((x) => x.profile === profiles[0]!.id)) {
+    const { control: c, swapped: w } = r.windows;
+    out(`| ${r.scenario} | ${c.n} → ${w.n} | ${c.sameMean.toFixed(3)} → ${w.sameMean.toFixed(3)} | ${c.otherMean.toFixed(3)} → ${w.otherMean.toFixed(3)} | ${pct(c.top1)} → ${pct(w.top1)} |`);
+  }
   out();
   out('### Re-training suggestion and quick round');
   out();
-  out('| scenario / profile | suggestion (after swap) | cause | people asked | speech collected (s) | forced windows | degraded (swap → round) | after round, remainder | remainder without round | remainder control (A) |');
-  out('|---|---|---|---|---|---|---:|---:|---:|---:|');
+  out('| scenario / profile | monitor suggestion after the swap | round started | people asked | VAD speech collected (s) / forced windows | before the round (swap → round) | **after the round** (remainder) | same remainder, no round | same remainder, control (A) |');
+  out('|---|---|---|---|---|---:|---:|---:|---:|');
   for (const r of swapRows) {
     const s = r.suggestion;
     const rd = r.roundRun.round;
     out(
-      `| ${r.scenario} / ${r.profile} | ${s ? `${s.trigger}, +${((s.at - r.swapAtMs) / 1000).toFixed(1)} s (lowRate ${pct(s.lowRate, 0)}${s.recommendQr ? ', QR' : ''})` : '**did not fire**'} | ${s ? s.cause : '–'} | ` +
-        `${rd ? rd.requested.join(', ') + (rd.skipped.length ? ` (skipped: ${rd.skipped.join(', ')})` : '') : '–'} | ${rd ? Object.entries(rd.speechMs).map(([k, v]) => `${k.split('-').pop()}: ${(v / 1000).toFixed(1)}`).join(', ') : '–'} | ${rd ? Object.values(rd.windows).join('/') : '–'} | ` +
-        `${pct(acc(r.roundRun.degraded))} (n=${r.roundRun.degraded.n}) | ${pct(acc(r.roundRun.after))} (n=${r.roundRun.after.n}) | ${pct(acc(r.roundRun.afterNoRound))} | ${pct(acc(r.roundRun.afterControl))} |`,
+      `| ${r.scenario} / ${r.profile} | ${s ? `**${s.trigger}**, +${((s.at - r.swapAtMs) / 1000).toFixed(1)} s (lowRate ${pct(s.lowRate, 0)}, cause ${s.cause}${s.recommendQr ? ', QR' : ''})` : 'did not fire'} | ` +
+        `${rd ? `${rd.trigger}, +${((rd.startMs - r.swapAtMs) / 1000).toFixed(1)} s` : 'never'} | ${rd ? rd.requested.map((k) => k.split('-').pop()).join(', ') + (rd.skipped.length ? ` (skipped: ${rd.skipped.join(', ')})` : '') : '–'} | ` +
+        `${rd ? Object.entries(rd.speechMs).map(([k, v]) => `${(v / 1000).toFixed(1)}/${rd.windows[k]}`).join(', ') : '–'} | ` +
+        `${pct(acc(r.roundRun.degraded))} (n=${r.roundRun.degraded.n}) | **${pct(acc(r.roundRun.after))}** (n=${r.roundRun.after.n}) | ${pct(acc(r.roundRun.afterNoRound))} | ${pct(acc(r.roundRun.afterControl))} |`,
     );
   }
   out();
@@ -840,7 +928,6 @@ if (swapRows.length > 0) {
   out('### Pooled over both languages');
   out();
   out(TABLE_HEAD.replace('| |', '| phase / profile |'));
-  const pooledAfter: Record<string, number> = {};
   for (const p of profiles) {
     const rows = swapRows.filter((r) => r.profile === p.id);
     const sum = (f: (r: SwapRow) => Agg) => rows.reduce((a, r) => mergeAgg(a, f(r)), emptyAgg());
@@ -849,14 +936,21 @@ if (swapRows.length > 0) {
     out(summaryRow(`swapped, after the round / ${p.id}`, sum((r) => r.roundRun.after)));
     out(summaryRow(`swapped, same remainder without a round / ${p.id}`, sum((r) => r.roundRun.afterNoRound)));
     const a = sum((r) => r.roundRun.after);
-    pooledAfter[p.id] = acc(a);
     const fired = rows.filter((r) => r.roundRun.round).length;
+    const trig = rows.map((r) => r.roundRun.round?.trigger).filter((t) => t !== undefined);
+    const how = `${fired}/${rows.length} scenarios had a round (${trig.join(', ') || 'none'})`;
     passFail.push({
       ok: a.n > 0 ? acc(a) >= TARGET_AFTER_ROUND_ACC : false,
       line: a.n > 0
-        ? `after quick round, remainder [${p.id}]: ${pct(acc(a))} (target ≥ ${pct(TARGET_AFTER_ROUND_ACC, 0)}, ${a.n} finals, round ran in ${fired}/${rows.length} scenarios)`
-        : `after quick round [${p.id}]: no remainder to score (suggestion fired in ${fired}/${rows.length} scenarios)`,
+        ? `after quick round, remainder, abstentions count as wrong [${p.id}]: ${pct(acc(a))} (target ≥ ${pct(TARGET_AFTER_ROUND_ACC, 0)}, ${a.n} finals, ${how})`
+        : `after quick round [${p.id}]: no remainder to score (${how})`,
     });
+    if (a.n > 0) {
+      passFail.push({
+        ok: answeredAcc(a) >= TARGET_AFTER_ROUND_ACC,
+        line: `after quick round, remainder, accuracy of the answered turns [${p.id}]: ${pct(answeredAcc(a))} (target ≥ ${pct(TARGET_AFTER_ROUND_ACC, 0)}, abstained ${pct(ratio(a.abstained, a.n))})`,
+      });
+    }
   }
   out();
   results.swap = swapRows.map((r) => ({
@@ -867,6 +961,8 @@ if (swapRows.length > 0) {
     swappedPostSwap: acc(r.swappedPost),
     suggestionAfterMs: r.suggestion ? r.suggestion.at - r.swapAtMs : null,
     suggestion: r.suggestion ?? null,
+    windows: r.windows,
+    peakLowRate: { control: r.controlPeakLowRate, swapped: r.swappedPeakLowRate },
     degraded: acc(r.roundRun.degraded),
     afterRound: acc(r.roundRun.after),
     afterRoundFinals: r.roundRun.after.n,
