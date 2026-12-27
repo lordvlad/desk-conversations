@@ -1,0 +1,17 @@
+# Cloudflare Workers target of deskconv-relay. See WORKERS.md.
+name = "deskconv-relay"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of browser origins allowed to call the relay ("*" = any).
+ALLOWED_ORIGINS = "https://lordvlad.github.io"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomDO"
+
+# SQLite-backed Durable Objects are the only kind available on the Workers free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDO"]

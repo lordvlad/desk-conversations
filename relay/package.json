@@ -1,0 +1,18 @@
+{
+  "name": "@dc/relay",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "deskconv-relay: optional stateless Hono backend (token mint, room signaling, Google STT gRPC proxy)",
+  "scripts": {
+    "start": "bun src/bun.ts",
+    "dev": "bun --watch src/bun.ts",
+    "deploy:workers": "bunx wrangler deploy",
+    "dev:workers": "bunx wrangler dev"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.13.0",
+    "@grpc/proto-loader": "^0.8.0",
+    "hono": "^4.7.0"
+  }
+}

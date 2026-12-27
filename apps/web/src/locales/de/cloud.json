@@ -1,0 +1,35 @@
+{
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "key": {
+    "title": "API-Schlüssel",
+    "label": "API-Schlüssel",
+    "hint": "Füge deinen Schlüssel ein. Er bleibt verschlüsselt auf diesem Gerät und geht nur an den Anbieter (oder, wenn der Browser das blockiert, über dein Relay).",
+    "saved": "Ein Schlüssel ist gespeichert. Füge einen neuen ein, um ihn zu ersetzen.",
+    "save": "Schlüssel speichern",
+    "test": "Schlüssel testen",
+    "remove": "Schlüssel entfernen",
+    "okDirect": "Der Schlüssel funktioniert. Der Browser hat den Anbieter direkt erreicht ({{ms}} ms).",
+    "okRelay": "Der Schlüssel funktioniert. Der Browser konnte den Anbieter nicht direkt erreichen, darum lief es über dein Relay ({{ms}} ms)."
+  },
+  "google": {
+    "title": "Google-Anmeldung",
+    "needsRelay": "Im Browser läuft Google Speech-to-Text über deinen Relay-Server. Richte unter Einstellungen → Erweitert → Relay eines ein.",
+    "setupPopup": "Lege in der Google Cloud Console einen OAuth-Client vom Typ „Webanwendung“ an, aktiviere die Speech-to-Text-API für dein Projekt und trage die Client-ID oben ein. Autorisiere diesen JavaScript-Origin: die Adresse unten.",
+    "setupRedirect": "Lege in der Google Cloud Console einen OAuth-Client vom Typ „Webanwendung“ an, aktiviere die Speech-to-Text-API für dein Projekt und trage die Client-ID oben ein. Füge die Adresse unten als autorisierten Weiterleitungs-URI hinzu. Beim Anmelden verlässt du diese Seite kurz und kommst zurück.",
+    "redirectUri": "Adresse:",
+    "needsClientId": "Trage zuerst die OAuth-Client-ID in den Engine-Einstellungen ein.",
+    "signIn": "Mit Google anmelden",
+    "signedIn": "Angemeldet. Das Token gilt noch etwa {{minutes}} Minuten.",
+    "signOut": "Abmelden",
+    "renew": "Erneuern",
+    "errors": {
+      "client-id": "Trage zuerst die OAuth-Client-ID in den Engine-Einstellungen ein.",
+      "denied": "Die Anmeldung wurde abgebrochen oder der Zugriff verweigert.",
+      "popup-blocked": "Dein Browser hat das Anmeldefenster blockiert. Erlaube Pop-ups für diese Seite und versuche es noch einmal.",
+      "script-blocked": "Das Anmelde-Skript von Google konnte nicht geladen werden. Prüfe deine Verbindung oder deinen Inhaltsblocker.",
+      "scope": "Bei der Anmeldung wurde die Cloud-Platform-Berechtigung nicht erteilt, die diese Engine braucht.",
+      "failed": "Die Anmeldung ist fehlgeschlagen. Prüfe die Client-ID und die autorisierte Adresse in der Google Cloud Console."
+    }
+  }
+}

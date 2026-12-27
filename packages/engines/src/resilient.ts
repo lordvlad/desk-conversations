@@ -58,8 +58,12 @@ import { ReplayBuffer } from './replay';
 import type { SttEvent, SttSession } from './types';
 
 export type Link = {
-  /** Called with every live frame (valid only during the call) and with replayed audio chunks. */
-  send(pcm: Float32Array): void;
+  /**
+   * Called with every live frame (valid only during the call) and with replayed audio chunks. `startSample` is the
+   * absolute source-timeline index of `pcm[0]` (16 kHz samples), so adapters can map provider timestamps (relative to
+   * the start of their connection) onto the source timeline.
+   */
+  send(pcm: Float32Array, startSample: number): void;
   /** Ends the provider connection; resolve once it has flushed pending finals through `handlers.emit`. */
   close(): Promise<void>;
 };
@@ -263,14 +267,14 @@ class ResilientSession implements SttSession {
     for (const slot of [this.primary, this.next]) {
       if (slot?.ready && slot.role !== 'dead') {
         slot.sentEnd = end;
-        this.safeSend(slot, frame);
+        this.safeSend(slot, frame, start);
       }
     }
   }
 
-  private safeSend(slot: Slot, pcm: Float32Array): boolean {
+  private safeSend(slot: Slot, pcm: Float32Array, startSample: number): boolean {
     try {
-      slot.link!.send(pcm);
+      slot.link!.send(pcm, startSample);
       return true;
     } catch (e) {
       this.onSlotDown(slot, { error: toError(e) });
@@ -319,9 +323,9 @@ class ResilientSession implements SttSession {
 
   /** The link is connected: deliver the replay, then it receives live frames. */
   private attach(slot: Slot): void {
-    const { data } = this.replay.takeSince(slot.replayFrom ?? 0);
+    const { data, startSample } = this.replay.takeSince(slot.replayFrom ?? 0);
     for (let i = 0; i < data.length; i += REPLAY_CHUNK_SAMPLES) {
-      if (!this.safeSend(slot, data.subarray(i, i + REPLAY_CHUNK_SAMPLES))) return;
+      if (!this.safeSend(slot, data.subarray(i, i + REPLAY_CHUNK_SAMPLES), startSample + i)) return;
     }
     slot.sentEnd = this.replay.endSample;
     slot.ready = true;

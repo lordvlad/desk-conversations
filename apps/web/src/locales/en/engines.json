@@ -47,6 +47,69 @@
   "form": {
     "secretNote": "Secrets are kept encrypted in the credential vault, not in these settings."
   },
+  "assemblyai": {
+    "label": "AssemblyAI",
+    "description": "Cloud speech recognition with live speaker labels. Needs your own AssemblyAI API key.",
+    "privacy": "Audio is sent to AssemblyAI (nearest region, or the US/EU region you pick). This app keeps no audio. See AssemblyAI's privacy policy for their retention.",
+    "config": {
+      "model": "Model",
+      "modelHint": "The 3.7 Realtime model is made for captions and speaker labels; the Agent variant favours speed.",
+      "diarization": "Speaker labels",
+      "diarizationHint": "AssemblyAI tells voices apart. This app combines that with its own speaker detection.",
+      "maxSpeakers": "Maximum number of speakers",
+      "maxSpeakersHint": "Optional upper limit (1–10). Leave empty if unsure.",
+      "mode": "Speed or accuracy",
+      "modeHint": "Lower delay is faster, higher accuracy waits a little longer before finalizing a sentence.",
+      "region": "Data region",
+      "regionHint": "Where AssemblyAI processes the audio."
+    }
+  },
+  "speechmatics": {
+    "label": "Speechmatics",
+    "description": "Cloud speech recognition with live speaker labels and many languages. Needs your own Speechmatics API key.",
+    "privacy": "Audio is sent to Speechmatics. They don't store audio or transcripts of live sessions.",
+    "config": {
+      "model": "Model",
+      "modelHint": "Enhanced is the most accurate, Standard is faster.",
+      "diarization": "Speaker labels",
+      "diarizationHint": "Speechmatics tells voices apart. This app combines that with its own speaker detection.",
+      "maxSpeakers": "Maximum number of speakers",
+      "maxDelay": "Maximum delay (seconds)",
+      "maxDelayHint": "How long Speechmatics may wait before finalizing text: 0.7 is fastest, 4 is most accurate.",
+      "region": "Data region",
+      "regionHint": "Global picks the nearest region; choose one to keep audio there.",
+      "concurrentSessions": "Parallel sessions of your plan",
+      "concurrentSessionsHint": "The free plan allows 2, Pro 50. This decides how many guests can be transcribed at once."
+    }
+  },
+  "gladia": {
+    "label": "Gladia",
+    "description": "Cloud speech recognition with fast partial results. Needs your own Gladia API key. No speaker labels in live mode.",
+    "privacy": "Audio is sent to Gladia. This app keeps no audio. See Gladia's data retention policy for their side.",
+    "config": {
+      "endpointing": "Pause that ends a sentence (seconds)",
+      "endpointingHint": "How much silence closes a sentence. Shorter means faster captions but more split sentences.",
+      "concurrentSessions": "Parallel sessions of your plan",
+      "concurrentSessionsHint": "The free plan allows 1, paid plans 30. This decides how many guests can be transcribed at once."
+    }
+  },
+  "google": {
+    "label": "Google Cloud Speech-to-Text",
+    "description": "Google's Chirp models. Sign in with your Google account; the audio is billed to your own Google Cloud project.",
+    "privacy": "Audio is sent to Google Cloud Speech-to-Text in the location you choose, through your relay server in the browser.",
+    "config": {
+      "clientId": "OAuth client ID",
+      "clientIdHint": "From the Google Cloud console (APIs & Services → Credentials, type Web application).",
+      "projectId": "Google Cloud project ID",
+      "projectIdHint": "The project with the Speech-to-Text API enabled.",
+      "location": "Location",
+      "locationHint": "Chirp 3 runs in us and eu; Chirp 2 in us-central1, europe-west4 and asia-southeast1.",
+      "model": "Model",
+      "modelHint": "Chirp 3 is the newest. Check that your location offers the model.",
+      "recognizer": "Recognizer",
+      "recognizerHint": "Leave at _ to use an inline configuration."
+    }
+  },
   "webspeech": {
     "label": "Browser speech recognition",
     "description": "Free speech recognition built into Chrome, Edge and Safari. Nothing to install and no key needed.",

@@ -1,0 +1,35 @@
+{
+  "copy": "Copy",
+  "copied": "Copied",
+  "key": {
+    "title": "API key",
+    "label": "API key",
+    "hint": "Paste your key. It's kept encrypted on this device and only sent to the provider (or, if the browser blocks that, through your relay).",
+    "saved": "A key is saved. Paste a new one to replace it.",
+    "save": "Save key",
+    "test": "Test key",
+    "remove": "Remove key",
+    "okDirect": "The key works. The browser reached the provider directly ({{ms}} ms).",
+    "okRelay": "The key works. The browser couldn't reach the provider directly, so your relay was used ({{ms}} ms)."
+  },
+  "google": {
+    "title": "Google sign-in",
+    "needsRelay": "In the browser, Google Speech-to-Text runs through your relay server. Set one up under Settings → Advanced → Relay.",
+    "setupPopup": "Create an OAuth client of type \"Web application\" in the Google Cloud console, enable the Speech-to-Text API for your project, and paste the client ID above. Authorize this JavaScript origin: the address below.",
+    "setupRedirect": "Create an OAuth client of type \"Web application\" in the Google Cloud console, enable the Speech-to-Text API for your project, and paste the client ID above. Add the address below as an authorized redirect URI. Signing in leaves this page for a moment and brings you back.",
+    "redirectUri": "Address:",
+    "needsClientId": "Enter the OAuth client ID in the engine settings first.",
+    "signIn": "Sign in with Google",
+    "signedIn": "Signed in. The token is valid for about {{minutes}} more minutes.",
+    "signOut": "Sign out",
+    "renew": "Renew",
+    "errors": {
+      "client-id": "Enter the OAuth client ID in the engine settings first.",
+      "denied": "Sign-in was cancelled or access was denied.",
+      "popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
+      "script-blocked": "Google's sign-in script couldn't be loaded. Check your connection or content blocker.",
+      "scope": "The sign-in didn't grant the Cloud Platform permission this engine needs.",
+      "failed": "Sign-in failed. Check the client ID and the authorized address in the Google Cloud console."
+    }
+  }
+}

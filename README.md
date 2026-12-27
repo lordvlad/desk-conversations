@@ -18,7 +18,7 @@ organised and how to extend it by adding files is in [CONTRIBUTING-ARCH.md](CONT
 | P3 Speaker separation | VAD, embedder, enrollment, attribution fusion | The attribution contracts and certainty logic exist in `packages/analysis`; no audio models yet |
 | P4 Alerts & sources | Name alert, sound events, tab/system audio | Not started |
 | P5 QR guests | WebRTC guests, per-guest sessions | Not started |
-| P6 Relay + more engines | Hono relay, more providers | Not started |
+| P6 Relay + more engines | Hono relay, more providers | Done: `relay/` (Hono on Bun and Cloudflare Workers: token mint, QR-room relay, Google gRPC proxy), AssemblyAI / Speechmatics / Gladia / Google Cloud STT engines, relay URL in Settings → Advanced (see [Relay](#relay-optional)) |
 | P7 Local models | Whisper/Moonshine on WebGPU/WASM | Not started |
 | P8 Android app | Capacitor shell, native engines | Not started |
 
@@ -104,6 +104,23 @@ build. The repository's Pages source must be set to **GitHub Actions**.
   URLs, verified by SHA-256 and cached in the Cache API.
 - **OAuth redirect URIs** to register later: `https://lordvlad.github.io/desk-conversations/` and
   `http://localhost:3000/`.
+
+## Relay (optional)
+
+The app needs no backend. A small self-hosted relay (`relay/`, [docs](relay/README.md)) adds three things:
+short-lived token minting for providers whose token endpoint blocks browser requests (Speechmatics today; AssemblyAI and
+Gladia work directly, see DESIGN §3), a WebSocket room relay for QR guests on networks that block the public signaling
+servers, and a WebSocket↔gRPC proxy for Google Cloud Speech-to-Text v2 (Bun target only). It never stores keys, audio or
+messages. Put its URL into Settings → Advanced → Relay server and use *Test connection*.
+
+One codebase, two targets:
+
+- **Cloudflare Workers** (Durable Objects for rooms, no Google proxy):
+  [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/lordvlad/desk-conversations/tree/main/relay)
+  Afterwards set `ALLOWED_ORIGINS` to the origin that serves your PWA (default `https://lordvlad.github.io`). Details in [relay/WORKERS.md](relay/WORKERS.md).
+- **Railway** (Docker, full feature set): create a service from this repository with **Root Directory = `relay`**; `relay/railway.json` selects the Dockerfile and the `/health` check. Set `ALLOWED_ORIGINS`.
+  (A one-click Railway template button can only be created in the Railway dashboard by the repository owner: publish this service as a template and link it here.)
+- **Render** (`relay/render.yaml` blueprint), **Fly.io** (`relay/fly.toml`), plain **Docker**, or `bun relay/src/bun.ts` on any host: see [relay/README.md](relay/README.md).
 
 ## Architecture
 

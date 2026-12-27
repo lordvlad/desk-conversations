@@ -47,6 +47,69 @@
   "form": {
     "secretNote": "Geheime Werte liegen verschlüsselt im Schlüsselspeicher, nicht in diesen Einstellungen."
   },
+  "assemblyai": {
+    "label": "AssemblyAI",
+    "description": "Cloud-Spracherkennung mit Sprechererkennung in Echtzeit. Braucht deinen eigenen AssemblyAI-API-Schlüssel.",
+    "privacy": "Audio geht an AssemblyAI (nächste Region oder die gewählte US-/EU-Region). Diese App speichert kein Audio. Wie lange AssemblyAI Daten aufbewahrt, steht in deren Datenschutzerklärung.",
+    "config": {
+      "model": "Modell",
+      "modelHint": "Das Modell 3.7 Realtime ist für Untertitel und Sprechererkennung gemacht; die Agent-Variante setzt auf Tempo.",
+      "diarization": "Sprechererkennung",
+      "diarizationHint": "AssemblyAI unterscheidet Stimmen. Die App verbindet das mit ihrer eigenen Sprechererkennung.",
+      "maxSpeakers": "Höchstzahl der Sprechenden",
+      "maxSpeakersHint": "Optionale Obergrenze (1–10). Leer lassen, wenn du unsicher bist.",
+      "mode": "Tempo oder Genauigkeit",
+      "modeHint": "Geringe Verzögerung ist schneller, hohe Genauigkeit wartet etwas länger, bevor ein Satz feststeht.",
+      "region": "Datenregion",
+      "regionHint": "Wo AssemblyAI das Audio verarbeitet."
+    }
+  },
+  "speechmatics": {
+    "label": "Speechmatics",
+    "description": "Cloud-Spracherkennung mit Sprechererkennung in Echtzeit und vielen Sprachen. Braucht deinen eigenen Speechmatics-API-Schlüssel.",
+    "privacy": "Audio geht an Speechmatics. Audio und Texte von Live-Sitzungen werden dort nicht gespeichert.",
+    "config": {
+      "model": "Modell",
+      "modelHint": "„Enhanced“ ist am genauesten, „Standard“ schneller.",
+      "diarization": "Sprechererkennung",
+      "diarizationHint": "Speechmatics unterscheidet Stimmen. Die App verbindet das mit ihrer eigenen Sprechererkennung.",
+      "maxSpeakers": "Höchstzahl der Sprechenden",
+      "maxDelay": "Maximale Verzögerung (Sekunden)",
+      "maxDelayHint": "Wie lange Speechmatics mit dem Festschreiben warten darf: 0,7 ist am schnellsten, 4 am genauesten.",
+      "region": "Datenregion",
+      "regionHint": "„Global“ wählt die nächste Region; wähle eine, damit das Audio dort bleibt.",
+      "concurrentSessions": "Parallele Sitzungen deines Tarifs",
+      "concurrentSessionsHint": "Der kostenlose Tarif erlaubt 2, Pro 50. Das bestimmt, wie viele Gäste gleichzeitig transkribiert werden können."
+    }
+  },
+  "gladia": {
+    "label": "Gladia",
+    "description": "Cloud-Spracherkennung mit schnellen Zwischenergebnissen. Braucht deinen eigenen Gladia-API-Schlüssel. Im Live-Modus ohne Sprechererkennung.",
+    "privacy": "Audio geht an Gladia. Diese App speichert kein Audio. Die Aufbewahrung bei Gladia regelt deren Richtlinie zur Datenspeicherung.",
+    "config": {
+      "endpointing": "Pause, die einen Satz beendet (Sekunden)",
+      "endpointingHint": "Wie viel Stille einen Satz abschließt. Kürzer heißt schnellere Untertitel, aber mehr zerteilte Sätze.",
+      "concurrentSessions": "Parallele Sitzungen deines Tarifs",
+      "concurrentSessionsHint": "Der kostenlose Tarif erlaubt 1, bezahlte Tarife 30. Das bestimmt, wie viele Gäste gleichzeitig transkribiert werden können."
+    }
+  },
+  "google": {
+    "label": "Google Cloud Speech-to-Text",
+    "description": "Googles Chirp-Modelle. Du meldest dich mit deinem Google-Konto an; das Audio wird deinem eigenen Google-Cloud-Projekt berechnet.",
+    "privacy": "Audio geht an Google Cloud Speech-to-Text am gewählten Standort, im Browser über deinen Relay-Server.",
+    "config": {
+      "clientId": "OAuth-Client-ID",
+      "clientIdHint": "Aus der Google Cloud Console (APIs & Dienste → Anmeldedaten, Typ Webanwendung).",
+      "projectId": "Google-Cloud-Projekt-ID",
+      "projectIdHint": "Das Projekt, in dem die Speech-to-Text-API aktiviert ist.",
+      "location": "Standort",
+      "locationHint": "Chirp 3 läuft in us und eu; Chirp 2 in us-central1, europe-west4 und asia-southeast1.",
+      "model": "Modell",
+      "modelHint": "Chirp 3 ist das neueste. Prüfe, ob dein Standort das Modell anbietet.",
+      "recognizer": "Recognizer",
+      "recognizerHint": "Bei _ bleiben, um eine Inline-Konfiguration zu nutzen."
+    }
+  },
   "webspeech": {
     "label": "Spracherkennung des Browsers",
     "description": "Kostenlose Spracherkennung, die in Chrome, Edge und Safari eingebaut ist. Nichts zu installieren und kein Schlüssel nötig.",
