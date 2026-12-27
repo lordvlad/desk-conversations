@@ -45,7 +45,7 @@ function fakeEmbedder(wait: (call: number) => Promise<void> = async () => undefi
   };
 }
 
-function rig(opts: { capacity?: number; embedder?: Embedder; vad?: FakeVad } = {}) {
+function rig(opts: { capacity?: number; embedder?: FakeEmbedder; vad?: FakeVad } = {}) {
   const history = new PcmHistory(opts.capacity);
   const vad = opts.vad ?? fakeVad();
   const embedder = opts.embedder ?? fakeEmbedder();

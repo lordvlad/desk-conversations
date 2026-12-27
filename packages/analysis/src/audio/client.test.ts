@@ -196,22 +196,22 @@ describe('worker clients over a fake worker transport', () => {
     }
     a.play(0.5, 3000);
     a.play(0.001, 1000);
-    b.play(0.25, 2000);
+    b.play(0.6, 2000);
     b.play(0.001, 1000);
     await Promise.all([pa.flush(), pb.flush()]);
     expect(r.vadWorkers).toHaveLength(1);
     expect(r.embedderWorkers).toHaveLength(1);
     expect(r.counters.vadStreamsOpened).toBe(2);
-    // 3 s of speech = 93 whole 32 ms chunks → region ends at 2976 ms → two full windows and a tail window
+    // 3 s of speech: the 94th 32 ms chunk starts with speech → region ends at 3008 ms → three full windows, no tail (8 ms uncovered)
     expect(wins.mic!.map((w) => [w.t0, w.t1, w.short])).toEqual([
       [0, 1500, false],
       [750, 2250, false],
-      [1476, 2976, true],
+      [1500, 3000, false],
     ]);
     expect(wins.remote!.every((w) => w.sourceId === 'remote')).toBe(true);
     // the fake embedder encodes the window's mean amplitude → audio really came from each source's own ring
     expect(wins.mic![0]!.emb[0]).toBeCloseTo(0.5 / Math.hypot(0.5, 1), 4);
-    expect(wins.remote![0]!.emb[0]).toBeCloseTo(0.25 / Math.hypot(0.25, 1), 4);
+    expect(wins.remote![0]!.emb[0]).toBeCloseTo(0.6 / Math.hypot(0.6, 1), 4);
     pa.close();
     pb.close();
     await until(() => r.counters.closedStreams === 2);
@@ -231,7 +231,7 @@ describe('worker clients over a fake worker transport', () => {
     await p.flush();
     expect(windows.map((w) => [w.t0, w.t1, w.short])).toEqual([
       [0, 1500, false],
-      [484, 1984, true],
+      [516, 2016, true],
     ]);
   });
 

@@ -22,8 +22,8 @@ export type VadRun = (
  * its context and LSTM state, `run` is shared. `process` calls are serialised internally.
  */
 export class SileroVadStream implements VadStream {
-  private state = new Float32Array(VAD_STATE_SIZE);
-  private readonly context = new Float32Array(VAD_CONTEXT_SAMPLES);
+  private state: Float32Array = new Float32Array(VAD_STATE_SIZE);
+  private readonly context: Float32Array = new Float32Array(VAD_CONTEXT_SAMPLES);
   private tail: Promise<unknown> = Promise.resolve();
   private closed = false;
 

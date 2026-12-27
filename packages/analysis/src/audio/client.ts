@@ -8,7 +8,7 @@ import { FrameChunker } from './chunker';
 import { createSpeakerPipelineCore, type SpeakerPipelineCoreOptions } from './pipeline';
 import { SpeechGate } from './regions';
 import { VAD_FRAME_SAMPLES } from './silero';
-import type { Embedder, EmbedderVariant, VadStream } from './types';
+import type { Embedder, EmbedderVariant, PcmReader, VadStream } from './types';
 import { ensureAnalysisRuntime, type AnalysisOptions } from './workerClient';
 
 /** frames queued while the models are still loading (32 ms each); beyond this new frames are dropped */
@@ -96,7 +96,7 @@ export type WorkerPipelineOptions = AnalysisOptions & {
  * the windows is read from `handle.ring`. Pushing starts immediately; work queues until the models are ready.
  */
 export function createWorkerSpeakerPipeline(
-  handle: Pick<AudioSourceHandle, 'id' | 'subscribe' | 'ring'>,
+  handle: Pick<AudioSourceHandle, 'id' | 'subscribe'> & { ring: PcmReader },
   opts: WorkerPipelineOptions = {},
 ): SpeakerPipeline {
   const runtime = ensureAnalysisRuntime(opts);
