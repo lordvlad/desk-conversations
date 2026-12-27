@@ -104,7 +104,11 @@ export function CredentialEditor({ engine }: { engine: SttEngine }) {
       label: text(f.labelKey, f.key),
       description: f.descriptionKey ? text(f.descriptionKey) : undefined,
       value: values[f.key] ?? '',
-      onChange: (e: { currentTarget: { value: string } }) => setValues((v) => ({ ...v, [f.key]: e.currentTarget.value })),
+      onChange: (e: { currentTarget: { value: string } }) => {
+        // read before the state updater runs: React clears `currentTarget` once the event handler returned
+        const next = e.currentTarget.value;
+        setValues((v) => ({ ...v, [f.key]: next }));
+      },
       autoComplete: 'off',
       spellCheck: false,
       withAsterisk: f.required !== false && f.kind === 'secret',

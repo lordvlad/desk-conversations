@@ -128,7 +128,7 @@ describe('azure auth helpers', () => {
       postLogoutRedirectUri: 'https://lordvlad.github.io/desk-conversations/',
       OIDCOptions: { responseMode: 'query' },
     });
-    expect(setup.configuration.cache.cacheLocation).toBe('memoryStorage');
+    expect(setup.configuration.cache.cacheLocation).toBe('sessionStorage');
     expect(setup.configuration.system.allowPlatformBroker).toBe(false);
   });
 
@@ -461,7 +461,11 @@ describe('azure engine surface', () => {
     expect(engine.id).toBe('azure');
     expect(engine.label).toBe('Azure Speech');
     expect(engine.loopbackTest).toBe(true);
-    expect(engine.credentialFields).toEqual([{ key: 'apiKey', kind: 'secret', labelKey: 'azure:credentials.apiKey', descriptionKey: 'azure:credentials.apiKeyHint', required: false }]);
+    expect(engine.credentialFields).toEqual([{ key: 'apiKey', kind: 'secret', labelKey: 'azure:credentials.apiKey', descriptionKey: 'azure:credentials.apiKeyHint' }]);
+    // Entra sign-in uses no stored key: the card hides the key editor
+    expect(engine.usesStoredKey?.({ authMode: 'entra' })).toBe(false);
+    expect(engine.usesStoredKey?.({ authMode: 'key' })).toBe(true);
+    expect(engine.usesStoredKey?.({})).toBe(true);
     expect(engine.pricing?.({ diarize: false })?.perMinuteUsd).toBeCloseTo(1 / 60, 8);
     expect(engine.privacy?.({ region: 'westeurope' })).toEqual({ key: 'azure:privacy', params: { host: 'westeurope.stt.speech.microsoft.com', region: 'westeurope' } });
   });

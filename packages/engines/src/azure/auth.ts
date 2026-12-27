@@ -42,7 +42,7 @@ export function signInRequired(message = 'Sign in with Microsoft again in Settin
 export type TokenSourceDeps = {
   /** the token saved in the credential vault by the last interactive sign-in (re-read on every call) */
   stored(): Promise<AzureAccessToken | undefined>;
-  /** `acquireTokenSilent`; resolves `undefined` (or rejects) when there is no cached account/refresh token in this page lifetime */
+  /** `acquireTokenSilent`; resolves `undefined` (or rejects) when there is no cached account/refresh token in this tab */
   silent(): Promise<AzureAccessToken | undefined>;
   /** wall clock in epoch ms */
   now(): number;
@@ -50,7 +50,7 @@ export type TokenSourceDeps = {
 
 /**
  * Token source order: a vault token with more than 5 minutes left → silent refresh (only works inside the page
- * lifetime that completed the redirect, MSAL keeps its cache in memory) → fatal `oauth-signin-required`.
+ * tab that completed the redirect; MSAL's cache lives in that tab's sessionStorage) → fatal `oauth-signin-required`.
  */
 export function createAzureTokenProvider(deps: TokenSourceDeps): AzureTokenProvider {
   return {
@@ -117,8 +117,11 @@ export type AzureMsalConfiguration = {
     /** the response comes back in the query string, because the fragment belongs to the hash router */
     OIDCOptions: { responseMode: 'query' };
   };
-  /** tokens live in memory; MSAL keeps only the in-flight request state (PKCE verifier, nonce) in sessionStorage during a redirect */
-  cache: { cacheLocation: 'memoryStorage' };
+  /**
+   * MSAL refuses the redirect flow with `memoryStorage` (`in_mem_redirect_unavailable`: the page is gone during the round trip), so
+   * its cache (account, tokens incl. the refresh token that enables silent renewal) is the tab-scoped sessionStorage.
+   */
+  cache: { cacheLocation: 'sessionStorage' };
   system: { allowPlatformBroker: false; allowRedirectInIframe: false };
 };
 
@@ -159,7 +162,7 @@ export function buildAzureMsalConfig(cfg: AzureConfig, location: LocationLike): 
         postLogoutRedirectUri: redirectUri,
         OIDCOptions: { responseMode: 'query' },
       },
-      cache: { cacheLocation: 'memoryStorage' },
+      cache: { cacheLocation: 'sessionStorage' },
       system: { allowPlatformBroker: false, allowRedirectInIframe: false },
     },
     scopes: [AZURE_SCOPE],

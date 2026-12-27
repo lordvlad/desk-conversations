@@ -19,7 +19,7 @@ export function azureConfig(): AzureConfig {
 type Client = { key: string; setup: AzureMsalSetup; app: Promise<IPublicClientApplication> };
 let client: Client | undefined;
 
-/** One initialized `PublicClientApplication` per distinct MSAL configuration; its in-memory cache holds the account of this page lifetime. */
+/** One initialized `PublicClientApplication` per distinct MSAL configuration; its sessionStorage cache (this tab only) holds the account and the refresh token for silent renewal. */
 function getClient(cfg: AzureConfig): Client {
   const setup = buildAzureMsalConfig(cfg, window.location);
   const key = JSON.stringify(setup.configuration);
@@ -70,7 +70,7 @@ export async function signInWithMicrosoft(): Promise<void> {
   }
 }
 
-/** Forgets the saved token and the in-memory MSAL account. (The Microsoft session cookie is left alone.) */
+/** Forgets the saved token and the MSAL account/tokens cached in this tab. (The Microsoft session cookie is left alone.) */
 export async function signOutOfMicrosoft(): Promise<void> {
   await deleteCredential(AZURE_ENGINE_ID);
   const pending = client?.app;
@@ -142,7 +142,7 @@ export async function completeRedirectIfPending(): Promise<void> {
 
 /**
  * Hands the engine fresh Entra tokens during a session: the vault token while it has more than 5 minutes left, then a
- * silent MSAL refresh (works in the page lifetime that completed the sign-in; the MSAL cache is memory-only), else the
+ * silent MSAL refresh (works in the tab that completed the sign-in, also across reloads: MSAL's cache is that tab's sessionStorage), else the
  * engine reports `oauth-signin-required`.
  */
 export const azureTokenProvider: AzureTokenProvider = createAzureTokenProvider({
