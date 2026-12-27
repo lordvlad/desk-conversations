@@ -20,7 +20,7 @@ organised and how to extend it by adding files is in [CONTRIBUTING-ARCH.md](CONT
 | P5 QR guests | WebRTC guests, per-guest sessions | Not started |
 | P6 Relay + more engines | Hono relay, more providers | Not started |
 | P7 Local models | Whisper/Moonshine on WebGPU/WASM | Not started |
-| P8 Android app | Capacitor shell, native engines | Not started |
+| P8 Android app | Capacitor shell, native engines | Done in `apps/android` (see [Android app](#android-app)): Capacitor 9 project, native speech recognizer, sherpa-onnx (+ native speaker clustering), native HTTP, Google gRPC streaming, playback capture, foreground service, Keystore vault key, haptics; CI builds the APK. Not yet exercised on a physical device |
 
 ## Using it
 
@@ -104,6 +104,58 @@ build. The repository's Pages source must be set to **GitHub Actions**.
   URLs, verified by SHA-256 and cached in the Cache API.
 - **OAuth redirect URIs** to register later: `https://lordvlad.github.io/desk-conversations/` and
   `http://localhost:3000/`.
+
+## Android app
+
+`apps/android` wraps the same bundle in a [Capacitor](https://capacitorjs.com) 9 shell (package
+`io.github.lordvlad.deskconversations`, app name "Desk Conversations" / "Tischgespräche" in
+`res/values{,-de}/strings.xml`, minSdk 26, Kotlin plugins in `app/src/main/java/…`). The web side lives in
+`apps/web/src/features/native-android` (bindings, `setPlatform`, engines, key provider) and
+`native-android-ui` (permissions, model manager, playback capture button, background settings); both do nothing unless
+`Capacitor.isNativePlatform()`.
+
+| Plugin | What it does |
+|---|---|
+| `NativeSpeechRecognizer` | `SpeechRecognizer` / `createOnDeviceSpeechRecognizer` (API 31+), restarts itself after every end/error, beep suppression, language-pack check + download (API 33+) |
+| `SherpaOnnxEngine` | sherpa-onnx streaming zipformer ASR plus an on-device speaker-embedding model and online clustering that feeds the attribution contract. Models are **not bundled**: after the user agrees (size + source host shown) they are downloaded into app storage, SHA-256 verified and resumable (`sherpaModels.ts`) |
+| `CapacitorHttp` as `platform.http` | no CORS, so provider tokens are minted from the stored key without a relay |
+| `GoogleStt` | native gRPC bidirectional stream to Speech-to-Text v2; sets `runtimeEnv.extra.nativeGoogleStt` |
+| `PlaybackCapture` | `AudioPlaybackCapture` through MediaProjection (Android 10+) as an audio source of kind `playback`. Apps that opt out of capture and cellular calls stay silent |
+| `ForegroundAudioService` | microphone (+ mediaProjection) foreground service with a notification, so capture survives screen-off |
+| `SecureStore` | Android Keystore (AES-256-GCM, StrongBox/TEE where available) wraps the 32-byte credential-vault key |
+| `Haptics` | vibration patterns and system effects |
+
+Cross-origin isolation (needed for `SharedArrayBuffer`) is added natively to the app's own responses, so the service
+worker is disabled inside the app. Permission prompts (microphone, notifications, screen capture) are explained in
+German or English first and requested at the moment they are needed.
+
+```sh
+bun run android:sync      # BASE_PATH=/ web build into dist-android/ (the Pages build is untouched) + cap sync
+bun run android:debug     # sync + ./gradlew assembleDebug  → apps/android/android/app/build/outputs/apk/debug/
+bun run android:test      # Kotlin unit tests (JUnit, no device)
+bun scripts/android.ts debug -PdcAbis=arm64-v8a,x86_64   # also an x86_64 build for emulators
+```
+
+Toolchain: JDK 21 (`JAVA_HOME`; the build driver falls back to a portable JDK under `/data/cache/dc/jdk`),
+Android SDK with `platforms;android-37.0` and `build-tools;36.0.0` (`ANDROID_HOME`). Gradle caches follow
+`GRADLE_USER_HOME`. Native libraries make the APK large; debug builds default to `arm64-v8a`.
+
+### Release signing (GitHub Releases)
+
+`.github/workflows/android.yml` builds on pull requests and `main` (unit tests + debug APK as a workflow artifact) and
+on `v*` tags attaches an APK to the GitHub Release. Create the release key once and store it as repository secrets
+(Settings → Secrets and variables → Actions); the repository owner does this, the workflow never creates keys:
+
+```sh
+keytool -genkeypair -v -keystore release.jks -storetype PKCS12 -alias deskconversations \
+  -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 release.jks     # → secret ANDROID_KEYSTORE_B64
+# ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS (deskconversations), ANDROID_KEY_PASSWORD (= keystore password for PKCS12)
+```
+
+Keep `release.jks` and its passwords backed up: an update must be signed with the same key. Without
+`ANDROID_KEYSTORE_B64` the tag build still succeeds but ships the **debug-signed** APK under a file name that says
+`DEBUG-SIGNED-not-for-distribution`. Version name and code come from the tag (`v1.2.3` → `1.2.3`, `1002003`).
 
 ## Architecture
 

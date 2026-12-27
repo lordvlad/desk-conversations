@@ -181,14 +181,15 @@ class ModelDownloaderTest {
         truncateAt = 300_000
         assertEquals("network", code { run() })
         val part = File(store.stagingDir("m1"), "model.bin.part")
-        assertTrue(part.length() in 1 until payload.size.toLong())
+        val partial = part.length()
+        assertTrue(partial in 1 until payload.size.toLong())
         assertTrue(store.installedModels().isEmpty())
 
         truncateAt = -1
         seen.clear()
         run()
 
-        assertEquals(listOf("/model.bin bytes=${part.length()}-"), seen)
+        assertEquals(listOf("/model.bin bytes=$partial-"), seen)
         assertArrayEquals(payload, File(store.dir("m1"), "model.bin").readBytes())
     }
 
@@ -216,12 +217,13 @@ class ModelDownloaderTest {
             code { run(cancel = token) { if (it.loaded >= 100_000) token.cancel() } },
         )
         val part = File(store.stagingDir("m1"), "model.bin.part")
-        assertTrue(part.length() in 100_000 until payload.size.toLong())
+        val partial = part.length()
+        assertTrue(partial in 100_000 until payload.size.toLong())
         assertTrue(store.installedModels().isEmpty())
 
         seen.clear()
         run()
-        assertEquals(listOf("/model.bin bytes=${part.length()}-"), seen)
+        assertEquals(listOf("/model.bin bytes=$partial-"), seen)
         assertArrayEquals(payload, File(store.dir("m1"), "model.bin").readBytes())
     }
 

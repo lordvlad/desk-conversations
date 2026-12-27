@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Permissions. Dangerous ones (RECORD_AUDIO, POST_NOTIFICATIONS) are requested at runtime from the web UI
-         after a localized rationale; see apps/web/src/features/native-android/permissions. -->
+         after a localized rationale; see apps/web/src/features/native-android-ui/permissions.ts. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
