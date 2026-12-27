@@ -3,3 +3,8 @@ export * from './candidates';
 export * from './certainty';
 export * from './sourceAttributor';
 export * from './registry';
+export * from './vec';
+export * from './speakers/contracts';
+export * from './audio';
+export * from './fusion';
+export * from './retrain';

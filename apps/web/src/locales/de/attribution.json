@@ -1,0 +1,277 @@
+{
+  "state": {
+    "confident": "Sicher",
+    "uncertain": "Unsicher",
+    "low": "Sehr unsicher"
+  },
+  "kind": {
+    "source": "Exakte Quelle",
+    "profile": "Stimmprofil",
+    "provider": "Label der Engine",
+    "cluster": "Neue Stimmgruppe",
+    "manual": "Von dir festgelegt"
+  },
+  "candidate": {
+    "new": "neue Stimme",
+    "cluster": "Sprecher {{n}}"
+  },
+  "chip": {
+    "runnerUp": "{{name}}?",
+    "maybeAria": "Vielleicht {{name}} – tippen zum Wechseln",
+    "chooseAria": "Zu {{name}} wechseln",
+    "lowGroup": "Wer hat gesprochen? Wähle eine Person",
+    "lowUnknown": "Unklar, wer gesprochen hat"
+  },
+  "swap": {
+    "done": "Zu {{name}} gewechselt"
+  },
+  "overlay": {
+    "prefix": "Wahrscheinlichkeiten der Sprechenden:"
+  },
+  "action": {
+    "why": "Warum diese Person?"
+  },
+  "assign": {
+    "scope": {
+      "label": "Anwenden auf",
+      "this": "Nur diese Untertitelzeile",
+      "following": "Diese und folgende, bis die Person wechselt"
+    },
+    "doneMany_one": "{{count}} Zeile {{name}} zugeordnet",
+    "doneMany_other": "{{count}} Zeilen {{name}} zugeordnet"
+  },
+  "bar": {
+    "debug": "Sprecher-Debug"
+  },
+  "inspector": {
+    "title": "Warum diese Person?",
+    "summary": "Ergebnis",
+    "state": "Sicherheit",
+    "kind": "Entschieden durch",
+    "p1": "Höchste Wahrscheinlichkeit",
+    "margin": "Abstand",
+    "windowsUsed": "Stimmfenster",
+    "nEff": "Gewicht {{n}}, Dämpfung {{temper}}",
+    "providerLabel": "Label der Engine",
+    "continuityFrom": "Vorherige Person",
+    "gap": "Pause {{s}} s",
+    "learned": "Fürs Lernen genutzt",
+    "learnedManual": "Ja (manuell)",
+    "yes": "Ja",
+    "no": "Nein",
+    "thresholds": "Aktive Schwellen",
+    "thresholdsText": "Sicher: Spitze ≥ {{confidentP1}} und Abstand ≥ {{confidentMargin}} · Sehr unsicher: Spitze < {{lowP1}}",
+    "noDebug": "Zu dieser Zeile gibt es keinen Detail-Datensatz (Verlauf, Gast oder älter als der Sitzungspuffer). Gezeigt wird die gespeicherte Zuordnung.",
+    "candidates": "Kandidaten",
+    "noCandidates": "Diese Zeile hat keine Kandidatenliste.",
+    "barAria": "{{name}}: {{pct}} Prozent",
+    "evidence": {
+      "term": "Indiz",
+      "value": "Wert",
+      "nats": "Log-Likelihood",
+      "exact": "Exakte Quelle",
+      "profileCos": "Stimmprofil (Kosinus)",
+      "clusterDist": "Abstand zur Stimmgruppe",
+      "provider": "Label der Engine",
+      "continuity": "Gesprächsfluss",
+      "windows": "Fenster",
+      "prior": "Vorannahme",
+      "total": "Summe"
+    },
+    "windowsTitle": "Stimmfenster",
+    "noWindows": "Es war kein Stimmfenster verfügbar; nur Engine-Label und Gesprächsfluss haben entschieden.",
+    "windows": {
+      "span": "Fenster",
+      "cosines": "Kosinus zu den Personen",
+      "short": "kurz"
+    }
+  },
+  "retrain": {
+    "env": {
+      "level": "Die Stimmen sind leiser oder lauter geworden. Stell das Handy näher zur Gruppe.",
+      "noise": "Es gibt mehr Hintergrundgeräusche. Reduziere den Lärm oder stell das Handy näher hin.",
+      "generic": "Stell das Handy näher hin / reduziere Lärm."
+    },
+    "question": {
+      "uncertain": "Unsicher, wer spricht: {{who}}. Kurz nachtrainieren?",
+      "corrections": "Du hast mehrere Zeilen korrigiert ({{who}}). Kurz nachtrainieren?",
+      "newCluster": "{{who}} spricht schon eine Weile. Der App diese Stimme kurz beibringen?"
+    },
+    "questionAll": {
+      "uncertain": "Unsicher, wer spricht. Kurz nachtrainieren?",
+      "corrections": "Du hast mehrere Zeilen korrigiert. Kurz nachtrainieren?",
+      "newCluster": "Eine neue Stimme spricht schon eine Weile. Der App diese Stimme kurz beibringen?"
+    },
+    "qr": "Per QR-Code beitreten funktioniert für {{who}} besser: Das eigene Handy dient als Mikrofon.",
+    "qrAll": "Per QR-Code beitreten funktioniert für die schwer zu unterscheidenden Personen besser: Das eigene Handy dient als Mikrofon.",
+    "actions": {
+      "now": "Jetzt",
+      "anyway": "Trotzdem nachtrainieren",
+      "ok": "Verstanden",
+      "later": "Später",
+      "notThisSession": "Nicht in dieser Sitzung"
+    }
+  },
+  "round": {
+    "prompt": "{{name}}, sag bitte ein paar Sätze.",
+    "wait": "Stimmrunde startet …",
+    "progress": "{{collected}} von {{target}} s",
+    "progressAria": "Stimmprobe von {{name}}",
+    "queue": "Personen in der Stimmrunde",
+    "done": "fertig",
+    "waiting": "wartet",
+    "skip": "Überspringen",
+    "cancel": "Abbrechen"
+  },
+  "split": {
+    "open": "Abspalten …",
+    "openAria": "Zeilen von {{name}} auf eine neue Person abspalten",
+    "title": "Von {{name}} abspalten",
+    "hint": "Wähle die Zeilen aus, die nicht von {{name}} stammen. Sie wandern zu einer neuen Person „Sprecher N“, die du danach umbenennen oder zusammenführen kannst.",
+    "list": "Zeilen",
+    "empty": "Von dieser Person gibt es noch keine fertigen Zeilen.",
+    "cancel": "Abbrechen",
+    "confirm_one": "{{count}} Zeile abspalten",
+    "confirm_other": "{{count}} Zeilen abspalten",
+    "done_one": "{{count}} Zeile abgespalten",
+    "done_other": "{{count}} Zeilen abgespalten",
+    "failed": "Die Zeilen konnten nicht abgespalten werden.",
+    "error": "Abspalten fehlgeschlagen: {{message}}"
+  },
+  "hint": {
+    "unnamed": "Noch ohne Namen – umbenennen oder zusammenführen",
+    "similar": "Klingt ähnlich wie {{name}}"
+  },
+  "settings": {
+    "title": "Sprechererkennung",
+    "description": "Wer was gesagt hat: Sicherheit, Schwellen und Debug-Werkzeuge",
+    "enabled": {
+      "label": "Sprechende an der Stimme erkennen",
+      "hint": "Aus: Sprechende werden nur über Audioquelle und Engine-Labels unterschieden. Gilt ab der nächsten Sitzung."
+    },
+    "embedder": {
+      "label": "Stimmmodell",
+      "hint": "Automatisch nimmt auf schwächeren Geräten das kleine Modell. Gilt ab der nächsten Sitzung.",
+      "options": {
+        "auto": "Automatisch",
+        "fp32": "Genau (größerer Download)",
+        "int8": "Kompakt (schwächere Geräte)"
+      }
+    },
+    "thresholds": {
+      "title": "Schwellen für die Sicherheit",
+      "hint": "Legen fest, wann eine Zeile als sicher, unsicher (gestrichelt, mit Zweitplatzierten) oder sehr unsicher (grau, mit ?) gilt.",
+      "default": "Standard {{value}}",
+      "reset": "Schwellen zurücksetzen",
+      "confidentP1": {
+        "label": "Sicher ab",
+        "hint": "Nötige höchste Wahrscheinlichkeit, damit eine Zeile als sicher gilt."
+      },
+      "confidentMargin": {
+        "label": "Vorsprung vor Platz 2",
+        "hint": "Nötiger Abstand zum zweiten Kandidaten für „sicher“."
+      },
+      "lowP1": {
+        "label": "Sehr unsicher unter",
+        "hint": "Darunter wird eine Zeile neutral und ohne Seite gezeigt."
+      }
+    },
+    "overlay": {
+      "label": "Wahrscheinlichkeiten an Zeilen zeigen",
+      "hint": "Jede Zeile zeigt z. B. Anna 0.82 · Ben 0.15 · neu 0.03."
+    },
+    "debug": {
+      "title": "Debug-Werkzeuge",
+      "label": "Debug-Bereich in der Live-Ansicht zeigen",
+      "hint": "Fügt der unteren Live-Leiste eine Schaltfläche hinzu: Sicherheitsverlauf, Matrizen, Kennzahlen und JSON-Export.",
+      "open": "Debug-Bereich öffnen"
+    }
+  },
+  "debug": {
+    "title": "Sprecher-Debug",
+    "intro": "Live-Blick darauf, wie die Sprechererkennung entscheidet. Die Werte aktualisieren sich, solange Untertitel laufen.",
+    "noSession": "Es läuft keine Sitzung. Starte die Untertitelung, um Live-Werte zu sehen.",
+    "none": "keine",
+    "matrixEmpty": "Noch keine Daten.",
+    "confusable": "(leicht verwechselbares Paar)",
+    "models": {
+      "title": "Modelle und Anbieter",
+      "status": "Status",
+      "embedder": "Stimmmodell",
+      "provider": "Läuft auf",
+      "state": {
+        "idle": "Nicht geladen",
+        "loading": "Lädt",
+        "ready": "Bereit",
+        "error": "Fehler"
+      }
+    },
+    "timeline": {
+      "title": "Sicherheitsverlauf",
+      "summary": "Sicherheit von {{count}} Zeilen: {{confident}} sicher, {{uncertain}} unsicher, {{low}} sehr unsicher.",
+      "last": "Zuletzt: {{state}}, höchste Wahrscheinlichkeit {{p1}}, Abstand {{margin}}.",
+      "legend": "Legende",
+      "p1": "Höchste Wahrscheinlichkeit",
+      "margin": "Abstand",
+      "thresholds": "Schwellen",
+      "values": "Werte anzeigen",
+      "empty": "Noch keine Zeilen zugeordnet.",
+      "state": "Zustand",
+      "final": "Final"
+    },
+    "metrics": {
+      "title": "Laufende Kennzahlen",
+      "lowRate": "Anteil unsicher oder sehr unsicher",
+      "windowSize": "Zeilen im Fenster",
+      "confusedPairs": "Verwechselte Paare",
+      "corrections": "Korrekturen (5 Min.)",
+      "clusterSpeech": "Sprechzeit unbenannter Stimmen",
+      "lastRound": "Letzte Stimmrunde",
+      "noRound": "Noch keine Runde",
+      "beforeAfter": "Anteil unsicher: vorher {{before}}, nachher {{after}}",
+      "helped": "Hat es geholfen?",
+      "notMeasured": "Noch nicht gemessen"
+    },
+    "retrain": {
+      "open": "Jetzt nachtrainieren …",
+      "title": "Jetzt nachtrainieren",
+      "hint": "Jede Person sagt ein paar Sätze, während die Untertitel weiterlaufen.",
+      "who": "Wer macht mit?",
+      "start": "Starten",
+      "cancel": "Abbrechen"
+    },
+    "cooc": {
+      "title": "Engine-Label ↔ Person",
+      "hint": "Wie oft das Sprecher-Label der Engine bei der jeweiligen Person gelandet ist (Anteil je Label).",
+      "mass": "Gewichtete Anzahl {{mass}}"
+    },
+    "cos": {
+      "title": "Stimmähnlichkeit zwischen Personen",
+      "hint": "Kosinus zwischen den Stimm-Schwerpunkten. Ab {{threshold}} ist ein Paar mit ≈ als leicht verwechselbar markiert."
+    },
+    "speakers": {
+      "title": "Sprechende",
+      "empty": "Noch keine Sprechenden bekannt.",
+      "name": "Person",
+      "kind": "Art",
+      "kinds": {
+        "enrolled": "Eingelernt",
+        "cluster": "Entdeckt"
+      },
+      "ordinal": "Nr.",
+      "speech": "Sprechzeit",
+      "windows": "Fenster",
+      "segments": "Zeilen",
+      "tau": "Akzeptiert ab Kosinus",
+      "pending": "{{count}} Stimmfenster warten auf eine Gruppe."
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Lädt eine JSON-Datei mit Zuordnung und Indizien jeder Zeile sowie den aktiven Einstellungen herunter. Sie enthält nie Audio.",
+      "includeText": "Text der Zeilen einschließen",
+      "includeTextHint": "Standardmäßig aus: Dann enthält die Datei nur Textlängen.",
+      "button": "Debug-JSON exportieren",
+      "failed": "Export fehlgeschlagen: {{message}}"
+    }
+  }
+}

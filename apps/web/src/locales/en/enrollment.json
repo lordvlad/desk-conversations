@@ -1,0 +1,190 @@
+{
+  "title": "Who's here?",
+  "loading": "Loading",
+  "blocked": {
+    "title": "A conversation is running",
+    "text": "Voices can only be recorded between conversations, because the microphone is in use. Stop the conversation first, then come back here.",
+    "back": "Back to captions"
+  },
+  "consent": {
+    "title": "Before we learn voices",
+    "intro": "The app can learn how each person sounds, so it can tell who is speaking. This is optional and takes about ten seconds per person.",
+    "biometricTitle": "A voiceprint is biometric data",
+    "points": {
+      "biometric": "A voiceprint is biometric data. Only record people who agree to it.",
+      "encrypted": "It is stored encrypted on this device.",
+      "neverUploaded": "It is never uploaded or synced anywhere.",
+      "delete": "You can delete it for one person or for everyone at any time (Settings → Voices).",
+      "others": "The recording itself is not kept, only the voiceprint."
+    },
+    "agree": "I understand and agree",
+    "decline": "Not now"
+  },
+  "people": {
+    "title": "Who is here?",
+    "intro": "Pick the people whose voices should be learned. You are included too.",
+    "groupLabel": "People",
+    "me": "Me",
+    "enrolled": "Voice saved",
+    "addLabel": "Add a person",
+    "addPlaceholder": "Name",
+    "add": "Add",
+    "start_one": "Record {{count}} person",
+    "start_other": "Record {{count}} people",
+    "noneSelected": "Pick at least one person, or skip for now.",
+    "modelNote": "The first time, two small voice models are downloaded: about 7 MB on weaker devices, otherwise about 30 MB. They are kept on this device, so this happens only once.",
+    "skip": "Skip for now"
+  },
+  "round": {
+    "queueLabel": "Who is recorded",
+    "personDone": "Done",
+    "progress": "Person {{index}} of {{total}}",
+    "turn": "{{name}}, you're up",
+    "readAloud": "Read this aloud in your normal voice",
+    "freeHint": "Just talk for a few seconds, for example about your day. Speak the way you would in a conversation.",
+    "language": "Language of the sentence",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "talkFreely": "Talk freely instead",
+    "level": "Microphone level",
+    "progressLabel": "Clean speech recorded",
+    "progressText": "{{seconds}}/{{target}} s",
+    "micStarting": "Starting the microphone…",
+    "next": "Next person",
+    "finish": "Finish",
+    "retry": "Try again",
+    "skip": "Skip {{name}}",
+    "models": {
+      "title": "Preparing voice models",
+      "progressLabel": "Voice models: {{percent}} percent",
+      "downloading": "Loading voice models… {{percent}} %",
+      "note": "One-time download, about 7 MB on weaker devices, otherwise about 30 MB. After that it works offline."
+    }
+  },
+  "quality": {
+    "state": {
+      "waiting": "Waiting for your voice…",
+      "tooQuiet": "Too quiet: speak up or move closer",
+      "noisy": "Background noise: find a quieter spot",
+      "ok": "Sounds good",
+      "done": "Enough speech recorded"
+    },
+    "clipping": "Too loud: move back a little"
+  },
+  "processing": {
+    "text": "Saving voices on this device…",
+    "waiting": "One moment…"
+  },
+  "summary": {
+    "title": "All set",
+    "nobody": "No voices were recorded.",
+    "intro_one": "{{count}} voice saved on this device.",
+    "intro_other": "{{count}} voices saved on this device.",
+    "similarTitle": "Hard to tell apart",
+    "similar": "{{a}} and {{b}} sound similar. Tap to correct during the conversation.",
+    "status": {
+      "enrolled": "Voice saved",
+      "tooLittle": "Not enough clear speech",
+      "skipped": "Skipped"
+    },
+    "me": "This is me",
+    "rerecord": "Re-record",
+    "rerecordAria": "Re-record the voice of {{name}}",
+    "record": "Record",
+    "recordAria": "Record the voice of {{name}}",
+    "done": "Done",
+    "leave": "Leave"
+  },
+  "errors": {
+    "retry": "Try again",
+    "detail": "Details: {{detail}}",
+    "offline": {
+      "title": "No connection",
+      "text": "The voice models could not be downloaded. Connect to the internet and try again. This is only needed once."
+    },
+    "integrity": {
+      "title": "Download check failed",
+      "text": "A downloaded voice model did not pass its safety check, so it was discarded. Try again; if it keeps happening, switch networks."
+    },
+    "micDenied": {
+      "title": "Microphone blocked",
+      "text": "Microphone access was denied. Allow it in your browser's site settings and try again."
+    },
+    "micMissing": {
+      "title": "No microphone",
+      "text": "No microphone was found, or it was disconnected. Plug one in and try again."
+    },
+    "micUnsupported": {
+      "title": "Microphone not available",
+      "text": "This browser can't capture audio here. Use a current browser over a secure connection."
+    },
+    "saveFailed": {
+      "title": "Couldn't save voices",
+      "text": "The voiceprints could not be stored on this device. Your recordings are still here, so you can try again."
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "text": "The voice setup stopped unexpectedly. Try again."
+    }
+  },
+  "participant": {
+    "enroll": "Enroll voice",
+    "rerecord": "Re-record voice",
+    "enrollAria": "Enroll the voice of {{name}}",
+    "rerecordAria": "Re-record the voice of {{name}}",
+    "delete": "Delete voice",
+    "deleteAria": "Delete the voice of {{name}}",
+    "confirmTitle": "Delete the voice of {{name}}?",
+    "confirmText": "The saved voiceprint is deleted from this device. {{name}} stays in your list, and you can record the voice again at any time.",
+    "confirmDelete": "Delete voice"
+  },
+  "home": {
+    "button": "Who's here?",
+    "hint": "Optional: teach the app your voices before you start."
+  },
+  "settings": {
+    "title": "Voices (Regulars)",
+    "description": "Saved voiceprints and consent",
+    "loading": "Loading voices",
+    "consent": {
+      "title": "Consent",
+      "given": "Consent given",
+      "missing": "No consent yet",
+      "text": "Voiceprints are only saved with your consent. Deleting all voiceprints also withdraws it.",
+      "askLater": "You will be asked the next time you record a voice."
+    },
+    "stored": {
+      "title": "Saved voices",
+      "none": "No voices saved yet.",
+      "created": "Added {{date}}",
+      "updated": "updated {{date}}",
+      "delete": "Delete",
+      "deleteAria": "Delete the voice of {{name}}"
+    },
+    "loadFailed": {
+      "title": "Voices could not be read",
+      "text": "The saved voiceprints could not be decrypted. You can delete them all and record them again."
+    },
+    "record": "Record voices",
+    "deleteAll": "Delete all voiceprints",
+    "deletedOne": "The voice of {{name}} was deleted.",
+    "deletedAll": "All voiceprints were deleted and your consent was withdrawn.",
+    "deleteFailed": "Deleting failed. Try again.",
+    "confirmOne": {
+      "title": "Delete the voice of {{name}}?",
+      "text": "The voiceprint is deleted from this device. The person stays in your list."
+    },
+    "confirmAll": {
+      "title": "Delete all voiceprints?",
+      "text": "Every saved voiceprint on this device is deleted and your consent is withdrawn. You will be asked again the next time you record a voice.",
+      "confirm": "Delete all"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "storage": "Voiceprints are stored encrypted in this browser or app. They are never uploaded, synced or included in exports.",
+      "usage": "They are only used on this device to tell who is speaking. The audio you record is not kept."
+    }
+  }
+}

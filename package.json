@@ -14,7 +14,8 @@
     "android:release": "bun scripts/android.ts release",
     "android:test": "bun scripts/android.ts test",
     "typecheck": "bun scripts/gen.ts && tsc --noEmit -p tsconfig.json",
-    "test": "bun scripts/gen.ts && bun test"
+    "test": "bun scripts/gen.ts && bun test",
+    "eval:p3": "bun scripts/p3/eval.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",

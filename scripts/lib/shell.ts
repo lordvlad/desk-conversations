@@ -1,7 +1,6 @@
 /** Shared by scripts/dev.ts and scripts/build.ts: paths, worker discovery, service-worker/worker bundling, mime types. */
 import { cp, mkdir } from 'node:fs/promises';
 import { basename, extname, join, normalize, resolve, sep } from 'node:path';
-import { ORT_ASSET_FILES } from '../../packages/alerts/src/yamnet/ortAssets';
 
 export const ROOT = resolve(import.meta.dir, '..', '..');
 export const WEB = join(ROOT, 'apps', 'web');
@@ -39,7 +38,16 @@ export async function findWorkerEntries(): Promise<Map<string, string>> {
   return entries;
 }
 
-/** onnxruntime-web runtime files the workers load from `workers/ort/` (see packages/alerts/src/yamnet/ortAssets.ts). */
+/**
+ * onnxruntime-web runtime files the analysis workers load from `workers/ort/`: the plain WASM build (VAD, CPU
+ * embedder) and the JSEP build (WebGPU embedder). Large, so they are not precached by the service worker.
+ */
+export const ORT_ASSET_FILES = [
+  'ort-wasm-simd-threaded.mjs',
+  'ort-wasm-simd-threaded.wasm',
+  'ort-wasm-simd-threaded.jsep.mjs',
+  'ort-wasm-simd-threaded.jsep.wasm',
+] as const;
 export const ORT_DIST = join(ROOT, 'node_modules', 'onnxruntime-web', 'dist');
 export const ORT_WORKERS_SUBDIR = `${WORKERS_DIR}/ort`;
 export const ortAssetPath = (file: string): string | undefined =>

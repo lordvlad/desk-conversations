@@ -1,0 +1,124 @@
+/* "Who's here?" — all colours come from the app tokens so the screens follow light/dark/high-contrast themes. */
+.dc-enroll-card {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+  background: var(--dc-surface);
+  color: var(--dc-fg);
+}
+.dc-enroll-card:hover {
+  border-color: var(--dc-accent);
+}
+.dc-enroll-card[data-checked='true'] {
+  border-color: var(--dc-accent);
+  box-shadow: inset 0 0 0 1px var(--dc-accent);
+}
+.dc-enroll-card:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+
+.dc-enroll-queue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dc-enroll-queue__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px 4px 6px;
+  border: 1px solid var(--dc-border);
+  border-radius: 999px;
+  background: var(--dc-surface);
+  color: var(--dc-muted);
+}
+.dc-enroll-queue__item[aria-current='step'] {
+  border-color: var(--dc-accent);
+  box-shadow: 0 0 0 2px var(--dc-accent);
+  color: var(--dc-fg);
+  font-weight: 600;
+}
+
+.dc-enroll-stage {
+  border: 2px solid var(--dc-accent);
+  border-radius: 16px;
+  background: var(--dc-surface);
+  padding: 20px;
+}
+
+.dc-enroll-sentence {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--dc-fg);
+  /* long German compounds must wrap instead of overflowing small screens */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.dc-enroll-meter {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--dc-border);
+  border-radius: 7px;
+  background: var(--dc-bg);
+}
+.dc-enroll-meter__bar {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: var(--dc-accent);
+  will-change: transform;
+}
+:root[data-dc-theme^='hc-'] .dc-enroll-meter {
+  border-width: 2px;
+}
+:root[data-dc-theme^='hc-'] .dc-enroll-meter__bar {
+  background: var(--dc-fg);
+}
+
+.dc-enroll-ring {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.dc-enroll-ring__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.dc-enroll-voices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-enroll-card,
+  .dc-enroll-queue__item,
+  .dc-enroll-stage,
+  .dc-enroll-meter__bar,
+  .dc-enroll-ring * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
