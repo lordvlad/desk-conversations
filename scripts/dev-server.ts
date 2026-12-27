@@ -13,6 +13,7 @@ import {
   findWorkerEntries,
   isFile,
   mimeFor,
+  ortAssetPath,
   resolveUnder,
 } from './lib/shell';
 
@@ -40,6 +41,12 @@ const server = Bun.serve({
       } catch (e) {
         return failure('sw.js build failed', e);
       }
+    },
+    // onnxruntime-web runtime (.mjs/.wasm) for the analysis workers, straight from node_modules
+    [`/${WORKERS_DIR}/ort/:file`]: (req) => {
+      const path = ortAssetPath(req.params.file);
+      if (!path) return new Response('not found', { status: 404 });
+      return new Response(Bun.file(path), { headers: { 'Content-Type': mimeFor(path), ...NO_CACHE } });
     },
     [`/${WORKERS_DIR}/:file`]: async (req) => {
       try {

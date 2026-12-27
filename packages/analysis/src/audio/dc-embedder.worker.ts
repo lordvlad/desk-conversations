@@ -1,10 +1,11 @@
 /**
  * Speaker-embedder worker (WeSpeaker ResNet34-LM): ORT with WebGPU → wasm fallback (fp32) or wasm (int8). One
  * instance serves every audio source (runs are serialised). Bundled standalone to `workers/dc-embedder.worker.js` by
- * the build scripts; the ORT wasm/mjs files are served from `workers/ort/`.
+ * the build scripts; the ORT wasm/mjs files come from `workers/ort/` through the model cache.
  */
 import * as ort from 'onnxruntime-web';
 import { OrtEmbedder } from './ortEmbedder';
+import { loadOrtRuntime } from './ortRuntime';
 import { createEmbedderWorkerHandler, type EmbedderRequest, type EmbedderResponse } from './workerProtocol';
 
 type WorkerScope = {
@@ -23,10 +24,11 @@ function wasmThreads(): number {
 }
 
 const handle = createEmbedderWorkerHandler(
-  (model, variant, baseUri) => {
-    ort.env.wasm.wasmPaths = new URL('workers/ort/', baseUri).href;
+  async (model, variant, baseUri) => {
+    const runtime = await loadOrtRuntime('jsep', baseUri);
+    ort.env.wasm.wasmPaths = runtime.urls;
     ort.env.wasm.numThreads = wasmThreads();
-    return OrtEmbedder.create(ort, model, { variant });
+    return OrtEmbedder.create(ort, model, { variant }).finally(() => runtime.dispose());
   },
   (message: EmbedderResponse, transfer) => scope.postMessage(message, transfer ? { transfer } : undefined),
 );
