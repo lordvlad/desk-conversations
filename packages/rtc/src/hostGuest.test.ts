@@ -152,6 +152,8 @@ describe('host room ↔ guest client', () => {
     await wait(() => r.sources.size === 0);
     expect(guestsOf(r).find((x) => x.guestId === k.id)).toBeUndefined();
     expect(r.removed).toHaveLength(1);
+    // what the removed guest said keeps their name in the host transcript
+    expect(r.transcript.getState().participants[`g_${k.id}`]?.name).toBe('kick');
   });
 
   test('an engine that cannot take guest tracks keeps the guest as reader and tells both sides', async () => {

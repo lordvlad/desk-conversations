@@ -75,7 +75,13 @@ function StatusText({ state }: { state: GuestState }) {
   const via = state.phase === 'live' && state.transport ? ` · ${t('state.via', { transport: t(`transport.${state.transport}`) })}` : '';
   return (
     <Group gap={8} wrap="nowrap" role="status" aria-live="polite" miw={0}>
-      {state.phase === 'live' ? <IconCircleCheck size={18} aria-hidden /> : state.phase === 'failed' ? <IconAlertTriangle size={18} aria-hidden /> : <Loader size={16} />}
+      {state.phase === 'live' ? (
+        <IconCircleCheck size={18} aria-hidden />
+      ) : state.phase === 'failed' || state.phase === 'denied' || state.phase === 'kicked' || state.phase === 'ended' ? (
+        <IconAlertTriangle size={18} aria-hidden />
+      ) : (
+        <Loader size={16} />
+      )}
       <Text fw={600} lineClamp={1}>
         {base}
         {via}

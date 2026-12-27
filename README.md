@@ -17,7 +17,7 @@ organised and how to extend it by adding files is in [CONTRIBUTING-ARCH.md](CONT
 | P2 Cloud engines | Deepgram, OpenAI, Azure, encrypted credential vault | Not started |
 | P3 Speaker separation | VAD, embedder, enrollment, attribution fusion | The attribution contracts and certainty logic exist in `packages/analysis`; no audio models yet |
 | P4 Alerts & sources | Name alert, sound events, tab/system audio | Not started |
-| P5 QR guests | WebRTC guests, per-guest sessions | Not started |
+| P5 QR guests | WebRTC guests, per-guest sessions | Done: `packages/rtc` (encrypted signaling over public Trystero strategies and/or a relay room, WebRTC data channel + audio track per guest, host approval, one engine session per guest, cross-talk dominance gating and duplicate drop, live transcript view for guests with whole-session / from-join / nothing). Host: *Guests* panel on the live screen; guests open the QR link (`#join=…&k=…`). TURN servers: Settings → Advanced. Browser smoke helper: `packages/rtc/e2e/` |
 | P6 Relay + more engines | Hono relay, more providers | Not started |
 | P7 Local models | Whisper/Moonshine on WebGPU/WASM | Not started |
 | P8 Android app | Capacitor shell, native engines | Not started |

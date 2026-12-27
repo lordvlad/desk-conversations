@@ -73,7 +73,8 @@ function LevelMeter({ id, label, active }: { id: string; label: string; active: 
 export function LevelMeters() {
   const sources = useSessionStatus((s) => s.sources);
   const phase = useSessionStatus((s) => s.phase);
-  const list = Object.values(sources);
+  // a source that went away (a guest left, a track was removed) has no level to show any more
+  const list = Object.values(sources).filter((source) => source.state !== 'closed');
   if (list.length === 0) return null;
   return (
     <div className="dc-meters">

@@ -90,6 +90,7 @@ export class HostRoom {
   readonly tracker = new DominanceTracker();
   private guests = new Map<string, GuestRuntime>();
   private approved = new Set<string>();
+  private admittedParticipants = new Map<string, Participant>();
   private banned = new Set<string>();
   private sync: GuestTranscriptSync;
   private vads = new Map<string, VoiceActivity>();
@@ -424,7 +425,8 @@ export class HostRoom {
   /** guests that were admitted are participants of this session (their bubbles use name + colour) */
   private updateParticipants(): void {
     const t = this.deps.transcript.getState();
-    const mine = new Map<string, Participant>();
+    // every guest that was ever admitted stays a participant, so what they said keeps their name after they left
+    const mine = this.admittedParticipants;
     for (const g of this.guests.values()) {
       if (g.rec.status === 'pending' || g.rec.status === 'denied') continue;
       mine.set(g.rec.participantId, {

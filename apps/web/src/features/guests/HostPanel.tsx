@@ -145,7 +145,8 @@ function InvitePanel() {
   const sharing = useHostRoom((s) => s.sharing);
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const connected = guests.filter((g) => g.status !== 'denied' && g.status !== 'disconnected').length;
+  // every mic guest is one more parallel engine session; pending and listener-only guests are not billed
+  const connected = guests.filter((g) => g.status === 'connected' && !g.listenerOnly).length;
 
   if (phase === 'starting' || phase === 'idle') {
     return (
