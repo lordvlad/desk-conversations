@@ -134,3 +134,41 @@ bun scripts/p3/eval.ts [--minutes N] [--scenario en-3a,swap-de] [--int8]
 - VAD + embedder output is cached per file in `$DC_P3_EVAL_CACHE` (default next to the dataset, `eval-cache/`); the key contains the audio, the model hashes and the audio-side sources (`packages/analysis/src/audio`), so a change of the audio code re-runs the pipeline. `--no-cache` disables it.
 - The pipeline runs at roughly real time under the single-thread wasm backend (see the report), so a cold full run takes about as long as the audio (≈ 25–30 min); with a warm cache it takes about a minute.
 - Exit code is always 0; `PASS` / `FAIL` lines compare against the targets: ≥ 90 % turn accuracy on the 3-person scripted set, ≥ 85 % on the remainder after the quick round.
+
+## Results of the last full run (fp32, 2026-12-27) and what they mean
+
+Full tables: [speaker-eval-report.md](speaker-eval-report.md). Headline numbers (finals pooled over the scenarios named):
+
+| | `webspeech` | `cloud` | `cloud-diarized` |
+|---|---:|---:|---:|
+| 3-person scripted set, abstentions count as wrong (target ≥ 90 %) | 83.9 % | 86.1 % | 92.3 % |
+| same, accuracy of the turns the engine answered | 97.1 % | 97.1 % | 97.8 % |
+| share of turns the engine abstained on (`low`) | 13.7 % | 11.3 % | 5.7 % |
+| all 6 conversations (incl. noisy, 5 speakers), abstentions wrong | 82.0 % | 84.0 % | 91.5 % |
+| unenrolled mode, 3-person set | 74.5 % | 75.3 % | 78.4 % |
+| swapped mic, remainder after the quick round, abstentions wrong (target ≥ 85 %) | 75.8 % | 77.5 % | 94.4 % |
+| same, accuracy of the answered turns | 92.2 % | 91.7 % | 98.5 % |
+
+What the numbers say:
+
+- **Accuracy is decided by turn length, not by who talks.** Over all enrolled runs, segments ≥ 2 s (496) are 100 % correct, 1–2 s (175) 90.9 %, and sub-second
+  turns ("Okay.", "Really?", "Sure.", 196 = 23 % of all turns in these scripts) 46 % — the engine abstains on 44 % of them, which is what DESIGN §5.2 prescribes
+  (short segments report low certainty). The strict ≥ 90 % target is therefore met only with provider diarization labels (`cloud-diarized`); the accuracy of
+  answered turns is ≈ 97 % everywhere.
+- **Window geometry was a real bug.** With the original region close (500 ms of silence) and minimum window (600 ms), the 0.2–0.6 s gaps between two people were
+  bridged into one region, the 1.5 s windows mixed two voices, and short answers came out confidently wrong or without any evidence (first full run: 62–80 % on the 3-person
+  set, the 2-window-or-more turns were already 100 %). The library defaults are now: regions close after **150 ms** of silence, regions/tails down to **300 ms** get a short window
+  (`packages/analysis/src/audio/{regions,windowing}.ts`, unit tests updated). Sweep on en-3a/en-3b/de-3a/de-3b (enrolled accuracy, webspeech / cloud, mean of the four):
+  500/600 ms ≈ 70–72 %, 250/400 ≈ 80/80 %, 150/400 ≈ 81/84 %, 150/250–300 ≈ 83/86 %, 100/400 ≈ 81/84 %, 350/400 ≈ 81/76 %. The values come from the physics of turn taking (gaps ≥ 0.2 s), not from
+  the specific scripts; they can be re-run with `--close-silence-ms` / `--min-window-ms` / `--min-tail-ms`.
+- **Engine timing profiles**: `cloud` (accurate times, but split finals with fewer windows each) ≈ `webspeech` (late `t0`, `t1` = arrival); provider labels add 6–9 points because they are the only
+  evidence for sub-second turns. Noise at ≈ 12 dB SNR costs 2–4 points (`en-3a-noisy`); `en-3b` (similar voices) and `en-5` (five people) have the most abstentions but the same ≈ 97 % accuracy on answered turns.
+- **Swapped microphone position** barely breaks identification: window-level nearest-centroid accuracy stays 100 %, but the own-centroid cosine falls from 0.73–0.77 to 0.43–0.54, so
+  certainty drops (confident share 79–82 % → 62–64 % in `swap-en` right after the swap) and answered accuracy of the first turns after the swap falls to 57–86 %. The engine's online learning
+  (p1 ≥ 0.9 attributions are credited as session samples) re-adapts within about a minute, so the rolling `lowRate` peaks at 40–50 % only briefly and the monitor
+  (two consecutive bad checkpoints) **did not suggest re-training in any of the 6 swap runs**; no false alarm before the swap or in the control either. The quick round therefore ran as a user-started
+  round 20 s after the swap (`manual`): it collects 6.0 s of VAD speech per person (4–6 forced windows) and raises the p1 of the following turns by a few points, but does not change accuracy
+  on the remainder in this data (e.g. `swap-en` / `cloud` 81.8 % vs 78.8 % without it; otherwise identical), because the enrolled centroids already identify position-B windows correctly.
+- **Known gaps** (not fixed, deliberately not tuned away): sub-second turns without provider labels; unenrolled mode merges the three similar voices of `en-3b` (centroid cosine 0.45–0.51) into one cluster
+  (`poolLinkCos` 0.45); the monitor's `lowRate` counts the inherently-low short turns (baseline 15–30 %), so a position change that keeps nearest-centroid accuracy at 100 % never reaches the
+  0.4 threshold twice in a row; the protected enrollment samples dominate the centroid, so a quick round in a new position only slowly pulls the calibrated cosine up.
