@@ -1,0 +1,11 @@
+{
+  "clusterName": "Sprecher {{n}}",
+  "models": {
+    "loadingTitle": "Sprechererkennung",
+    "loading": "Die Stimmmodelle zum Unterscheiden der Sprechenden werden geladen ({{percent}} %). Die Untertitel laufen weiter.",
+    "loadingStart": "Die Stimmmodelle zum Unterscheiden der Sprechenden werden vorbereitet. Die Untertitel laufen weiter.",
+    "error": "Die Sprechererkennung ist nicht verfügbar: {{message}}. Die Untertitel funktionieren weiter, können aber niemanden unterscheiden.",
+    "retry": "Nochmal versuchen",
+    "dismiss": "Schließen"
+  }
+}

@@ -1,0 +1,415 @@
+/*
+ * Speaker attribution UI (§5.5): certainty states of bubbles, runner-up / "?" chips, overlay line, retrain + quick-round
+ * banners, session debug panel and inspector. Everything follows the --dc-* variables (themes, high contrast).
+ * `html:root` raises the specificity above the bubble-style rules of transcript.css without touching that file.
+ */
+
+/* ───────── unknown / low-certainty bubbles sit on nobody's side ───────── */
+html .dc-turn[data-unknown='true'] .dc-turn-head {
+  align-self: center;
+  justify-content: center;
+}
+html .dc-turn[data-unknown='true'] .dc-row,
+html .dc-row:has(> .dc-bubble[data-certainty='low']) {
+  justify-content: center;
+}
+
+/* ───────── uncertain: dashed border (not colour-only: the runner-up chip carries the text) ───────── */
+html:root .dc-bubble[data-certainty='uncertain'] {
+  border-style: dashed;
+  border-width: max(2px, var(--dc-bubble-border-width));
+  border-color: var(--dc-turn-fg);
+}
+html:root[data-dc-colormode='accent-bar'] .dc-bubble[data-certainty='uncertain'] {
+  border-left: 6px solid var(--dc-turn-bg);
+}
+html:root[data-dc-colormode='accent-bar'] .dc-turn[data-side='right'] .dc-bubble[data-certainty='uncertain'] {
+  border-left-style: dashed;
+  border-left-width: max(2px, var(--dc-bubble-border-width));
+  border-left-color: var(--dc-turn-fg);
+  border-right: 6px solid var(--dc-turn-bg);
+}
+/* interim bubbles: subtle dotted rather than dashed */
+html:root .dc-bubble[data-certainty='uncertain'][data-final='false'] {
+  border-style: dotted;
+}
+
+/* ───────── low: neutral grey, centred, no speaker colour ───────── */
+html:root .dc-bubble[data-certainty='low'] {
+  --dc-turn-bg: var(--dc-unknown-bg);
+  --dc-turn-fg: var(--dc-unknown-fg);
+  border-style: solid;
+  border-color: var(--dc-unknown-bg);
+}
+html:root[data-dc-bubble='outline'] .dc-bubble[data-certainty='low'],
+html:root[data-dc-bubble='borderless'] .dc-bubble[data-certainty='low'] {
+  border-style: dotted;
+  border-width: 2px;
+  border-color: var(--dc-fg);
+}
+html:root[data-dc-colormode='accent-bar'] .dc-bubble[data-certainty='low'] {
+  border-left: 6px solid var(--dc-unknown-bg);
+}
+html:root[data-dc-theme^='hc-'] .dc-bubble[data-certainty='low'] {
+  box-shadow: inset 0 0 0 2px var(--dc-fg);
+}
+
+/* ───────── chips ───────── */
+.dc-attr-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  margin-inline-start: 0.5em;
+  vertical-align: middle;
+  font-size: 0.7em;
+  line-height: 1.2;
+}
+.dc-attr-chip,
+.dc-attr-unknown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 32px;
+  padding: 2px 0.7em 2px 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+.dc-attr-unknown {
+  padding: 2px 0.8em;
+  border-style: dotted;
+  font-weight: 700;
+}
+.dc-attr-chip-button {
+  cursor: pointer;
+}
+/* 44 × 44 px touch target around the visually compact chip */
+.dc-attr-chip-button::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+.dc-attr-chip-button:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.dc-attr-chip-button:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+.dc-attr-chip-name {
+  white-space: nowrap;
+}
+
+/* ───────── overlay line ───────── */
+.dc-attr-overlay {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+/* ───────── retrain suggestion + quick round banners (rows of the live banner stack; never over the captions) ───────── */
+.dc-attr-banner {
+  flex-wrap: wrap;
+}
+.dc-attr-banner .dc-banner-body {
+  flex: 1 1 14em;
+}
+.dc-attr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dc-attr-round-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+}
+.dc-attr-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 2px 2px;
+  border-radius: 999px;
+  border: 2px solid var(--dc-fg);
+}
+.dc-attr-progress {
+  height: 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--dc-fg);
+  background: transparent;
+  overflow: hidden;
+}
+.dc-attr-progress-fill {
+  height: 100%;
+  background: var(--dc-accent);
+  transition: width 200ms linear;
+}
+:root[data-dc-theme^='hc-'] .dc-attr-progress-fill {
+  background: var(--dc-fg);
+}
+.dc-attr-round-meta {
+  margin-top: 2px;
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.85;
+}
+.dc-attr-queue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-attr-queue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.dc-attr-queue-chip[data-done='true'] {
+  border-style: dashed;
+  opacity: 0.8;
+}
+
+/* ───────── debug panel ───────── */
+.dc-attr-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dc-attr-dl {
+  display: grid;
+  grid-template-columns: minmax(8em, max-content) 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+.dc-attr-dl dt {
+  color: var(--dc-muted);
+}
+.dc-attr-dl dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-attr-num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.dc-attr-empty {
+  margin: 0;
+  color: var(--dc-muted);
+}
+.dc-attr-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.dc-attr-scroll:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+.dc-attr-table,
+.dc-attr-matrix {
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.dc-attr-table th,
+.dc-attr-table td,
+.dc-attr-matrix th,
+.dc-attr-matrix td {
+  padding: 4px 8px;
+  border: 1px solid var(--dc-border);
+  text-align: start;
+  vertical-align: top;
+}
+.dc-attr-table thead th,
+.dc-attr-matrix thead th {
+  background: var(--dc-surface);
+  font-weight: 600;
+}
+.dc-attr-table tbody th,
+.dc-attr-matrix tbody th {
+  font-weight: 500;
+}
+.dc-attr-table td.dc-attr-num {
+  text-align: end;
+}
+.dc-attr-matrix .dc-attr-cell {
+  min-width: 4.5em;
+  text-align: center;
+}
+/* confusable pairs: heavy outline + ≈ sign, independent of the heat colour */
+.dc-attr-matrix .dc-attr-cell[data-marked='true'] {
+  outline: 3px solid #e8590c;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+:root[data-dc-theme='dark'] .dc-attr-matrix .dc-attr-cell[data-marked='true'] {
+  outline-color: #ffa94d;
+}
+:root[data-dc-theme^='hc-'] .dc-attr-matrix .dc-attr-cell[data-marked='true'] {
+  outline-color: currentColor;
+  outline-style: double;
+}
+.dc-attr-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.dc-attr-split-time {
+  color: var(--dc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* timeline chart */
+.dc-attr-chart {
+  --dc-attr-confident: #2b8a3e;
+  --dc-attr-uncertain: #b35c00;
+  --dc-attr-low: #c92a2a;
+  --dc-attr-margin: #1c7ed6;
+}
+:root[data-dc-theme='dark'] .dc-attr-chart {
+  --dc-attr-confident: #69db7c;
+  --dc-attr-uncertain: #ffa94d;
+  --dc-attr-low: #ff8787;
+  --dc-attr-margin: #74c0fc;
+}
+:root[data-dc-theme^='hc-'] .dc-attr-chart {
+  --dc-attr-confident: var(--dc-fg);
+  --dc-attr-uncertain: var(--dc-fg);
+  --dc-attr-low: var(--dc-fg);
+  --dc-attr-margin: var(--dc-fg);
+}
+.dc-attr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+}
+.dc-attr-grid {
+  stroke: var(--dc-border);
+  stroke-width: 1;
+}
+.dc-attr-axis {
+  fill: var(--dc-muted);
+  font-size: 10px;
+}
+.dc-attr-threshold line {
+  stroke: var(--dc-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.dc-attr-threshold line[data-kind='margin'] {
+  stroke: var(--dc-attr-margin);
+  stroke-dasharray: 1 3;
+}
+.dc-attr-line {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.dc-attr-line-p1 {
+  stroke: var(--dc-fg);
+}
+.dc-attr-line-margin {
+  stroke: var(--dc-attr-margin);
+  stroke-dasharray: 6 3;
+}
+.dc-attr-dot {
+  stroke-width: 2;
+}
+.dc-attr-dot[data-state='confident'] {
+  fill: var(--dc-attr-confident);
+  stroke: var(--dc-attr-confident);
+}
+.dc-attr-dot[data-state='uncertain'] {
+  fill: var(--dc-attr-uncertain);
+  stroke: var(--dc-attr-uncertain);
+}
+.dc-attr-dot[data-state='low'] {
+  fill: none;
+  stroke: var(--dc-attr-low);
+}
+/* interim points are hollow */
+.dc-attr-dot[data-final='false'] {
+  fill: none;
+}
+.dc-attr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.dc-attr-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dc-attr-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 2px solid var(--dc-fg);
+}
+.dc-attr-swatch-margin {
+  border-top: 2px dashed var(--dc-attr-margin);
+}
+.dc-attr-swatch-line {
+  border-top: 1px dashed var(--dc-muted);
+}
+
+/* ───────── inspector ───────── */
+.dc-attr-h {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.dc-attr-cands {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-attr-cand-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dc-attr-bar {
+  height: 10px;
+  margin: 4px 0 8px;
+  border-radius: 5px;
+  border: 1.5px solid var(--dc-fg);
+  overflow: hidden;
+}
+.dc-attr-bar-fill {
+  height: 100%;
+  background: var(--dc-accent);
+}
+:root[data-dc-theme^='hc-'] .dc-attr-bar-fill {
+  background: var(--dc-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-attr-progress-fill {
+    transition: none;
+  }
+}

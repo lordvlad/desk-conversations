@@ -1,0 +1,190 @@
+{
+  "title": "Wer ist da?",
+  "loading": "Wird geladen",
+  "blocked": {
+    "title": "Ein Gespräch läuft",
+    "text": "Stimmen lassen sich nur zwischen zwei Gesprächen aufnehmen, weil das Mikrofon gerade benutzt wird. Beende zuerst das Gespräch und komm dann wieder hierher.",
+    "back": "Zurück zu den Untertiteln"
+  },
+  "consent": {
+    "title": "Bevor wir Stimmen lernen",
+    "intro": "Die App kann lernen, wie jede Person klingt, und so erkennen, wer gerade spricht. Das ist freiwillig und dauert etwa zehn Sekunden pro Person.",
+    "biometricTitle": "Ein Stimmprofil sind biometrische Daten",
+    "points": {
+      "biometric": "Ein Stimmprofil besteht aus biometrischen Daten. Nimm nur Menschen auf, die damit einverstanden sind.",
+      "encrypted": "Es wird verschlüsselt auf diesem Gerät gespeichert.",
+      "neverUploaded": "Es wird nie hochgeladen oder synchronisiert.",
+      "delete": "Du kannst es jederzeit für eine Person oder für alle löschen (Einstellungen → Stimmen).",
+      "others": "Die Aufnahme selbst wird nicht gespeichert, nur das Stimmprofil."
+    },
+    "agree": "Verstanden, ich stimme zu",
+    "decline": "Jetzt nicht"
+  },
+  "people": {
+    "title": "Wer ist dabei?",
+    "intro": "Wähle die Personen, deren Stimmen gelernt werden sollen. Du gehörst auch dazu.",
+    "groupLabel": "Personen",
+    "me": "Ich",
+    "enrolled": "Stimme gespeichert",
+    "addLabel": "Person hinzufügen",
+    "addPlaceholder": "Name",
+    "add": "Hinzufügen",
+    "start_one": "{{count}} Person aufnehmen",
+    "start_other": "{{count}} Personen aufnehmen",
+    "noneSelected": "Wähle mindestens eine Person oder überspring den Schritt.",
+    "modelNote": "Beim ersten Mal werden zwei kleine Stimmmodelle geladen: etwa 7 MB auf schwächeren Geräten, sonst etwa 30 MB. Sie bleiben auf diesem Gerät, das passiert also nur einmal.",
+    "skip": "Vorerst überspringen"
+  },
+  "round": {
+    "queueLabel": "Wer wird aufgenommen",
+    "personDone": "Fertig",
+    "progress": "Person {{index}} von {{total}}",
+    "turn": "{{name}}, du bist dran",
+    "readAloud": "Lies das laut in deiner normalen Stimme vor",
+    "freeHint": "Sprich einfach ein paar Sekunden frei, zum Beispiel über deinen Tag. So, wie du in einem Gespräch reden würdest.",
+    "language": "Sprache des Satzes",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "talkFreely": "Stattdessen frei sprechen",
+    "level": "Mikrofonpegel",
+    "progressLabel": "Aufgenommene klare Sprache",
+    "progressText": "{{seconds}}/{{target}} s",
+    "micStarting": "Mikrofon wird gestartet…",
+    "next": "Nächste Person",
+    "finish": "Fertig",
+    "retry": "Nochmal",
+    "skip": "{{name}} überspringen",
+    "models": {
+      "title": "Stimmmodelle werden vorbereitet",
+      "progressLabel": "Stimmmodelle: {{percent}} Prozent",
+      "downloading": "Stimmmodelle werden geladen… {{percent}} %",
+      "note": "Einmaliger Download, etwa 7 MB auf schwächeren Geräten, sonst etwa 30 MB. Danach funktioniert es auch offline."
+    }
+  },
+  "quality": {
+    "state": {
+      "waiting": "Warte auf deine Stimme…",
+      "tooQuiet": "Zu leise: lauter sprechen oder näher ran",
+      "noisy": "Hintergrundgeräusche: such einen ruhigeren Ort",
+      "ok": "Klingt gut",
+      "done": "Genug Sprache aufgenommen"
+    },
+    "clipping": "Zu laut: geh etwas weiter weg"
+  },
+  "processing": {
+    "text": "Stimmen werden auf diesem Gerät gespeichert…",
+    "waiting": "Einen Moment…"
+  },
+  "summary": {
+    "title": "Alles bereit",
+    "nobody": "Es wurden keine Stimmen aufgenommen.",
+    "intro_one": "{{count}} Stimme auf diesem Gerät gespeichert.",
+    "intro_other": "{{count}} Stimmen auf diesem Gerät gespeichert.",
+    "similarTitle": "Schwer zu unterscheiden",
+    "similar": "{{a}} und {{b}} klingen ähnlich. Tippe während des Gesprächs zum Korrigieren.",
+    "status": {
+      "enrolled": "Stimme gespeichert",
+      "tooLittle": "Nicht genug klare Sprache",
+      "skipped": "Übersprungen"
+    },
+    "me": "Das bin ich",
+    "rerecord": "Neu aufnehmen",
+    "rerecordAria": "Stimme von {{name}} neu aufnehmen",
+    "record": "Aufnehmen",
+    "recordAria": "Stimme von {{name}} aufnehmen",
+    "done": "Fertig",
+    "leave": "Verlassen"
+  },
+  "errors": {
+    "retry": "Nochmal versuchen",
+    "detail": "Details: {{detail}}",
+    "offline": {
+      "title": "Keine Verbindung",
+      "text": "Die Stimmmodelle konnten nicht geladen werden. Verbinde dich mit dem Internet und versuch es nochmal. Das ist nur einmal nötig."
+    },
+    "integrity": {
+      "title": "Prüfung des Downloads fehlgeschlagen",
+      "text": "Ein geladenes Stimmmodell hat die Sicherheitsprüfung nicht bestanden und wurde verworfen. Versuch es nochmal, und wechsle das Netzwerk, falls es wieder passiert."
+    },
+    "micDenied": {
+      "title": "Mikrofon blockiert",
+      "text": "Der Mikrofonzugriff wurde verweigert. Erlaube ihn in den Website-Einstellungen deines Browsers und versuch es nochmal."
+    },
+    "micMissing": {
+      "title": "Kein Mikrofon",
+      "text": "Es wurde kein Mikrofon gefunden oder es wurde getrennt. Schließ eins an und versuch es nochmal."
+    },
+    "micUnsupported": {
+      "title": "Mikrofon nicht verfügbar",
+      "text": "Dieser Browser kann hier kein Audio aufnehmen. Nutze einen aktuellen Browser über eine sichere Verbindung."
+    },
+    "saveFailed": {
+      "title": "Stimmen konnten nicht gespeichert werden",
+      "text": "Die Stimmprofile konnten nicht auf diesem Gerät gespeichert werden. Deine Aufnahmen sind noch da, du kannst es also nochmal versuchen."
+    },
+    "generic": {
+      "title": "Etwas ist schiefgelaufen",
+      "text": "Die Stimmeinrichtung wurde unerwartet beendet. Versuch es nochmal."
+    }
+  },
+  "participant": {
+    "enroll": "Stimme anlernen",
+    "rerecord": "Stimme neu aufnehmen",
+    "enrollAria": "Stimme von {{name}} anlernen",
+    "rerecordAria": "Stimme von {{name}} neu aufnehmen",
+    "delete": "Stimme löschen",
+    "deleteAria": "Stimme von {{name}} löschen",
+    "confirmTitle": "Stimme von {{name}} löschen?",
+    "confirmText": "Das gespeicherte Stimmprofil wird von diesem Gerät gelöscht. {{name}} bleibt in deiner Liste, und du kannst die Stimme jederzeit neu aufnehmen.",
+    "confirmDelete": "Stimme löschen"
+  },
+  "home": {
+    "button": "Wer ist da?",
+    "hint": "Optional: bring der App vor dem Start eure Stimmen bei."
+  },
+  "settings": {
+    "title": "Stimmen (Stammgäste)",
+    "description": "Gespeicherte Stimmprofile und Einwilligung",
+    "loading": "Stimmen werden geladen",
+    "consent": {
+      "title": "Einwilligung",
+      "given": "Einwilligung erteilt",
+      "missing": "Noch keine Einwilligung",
+      "text": "Stimmprofile werden nur mit deiner Einwilligung gespeichert. Wenn du alle Stimmprofile löschst, ziehst du sie auch zurück.",
+      "askLater": "Du wirst beim nächsten Aufnehmen einer Stimme gefragt."
+    },
+    "stored": {
+      "title": "Gespeicherte Stimmen",
+      "none": "Noch keine Stimmen gespeichert.",
+      "created": "Hinzugefügt am {{date}}",
+      "updated": "aktualisiert am {{date}}",
+      "delete": "Löschen",
+      "deleteAria": "Stimme von {{name}} löschen"
+    },
+    "loadFailed": {
+      "title": "Stimmen konnten nicht gelesen werden",
+      "text": "Die gespeicherten Stimmprofile konnten nicht entschlüsselt werden. Du kannst alle löschen und neu aufnehmen."
+    },
+    "record": "Stimmen aufnehmen",
+    "deleteAll": "Alle Stimmprofile löschen",
+    "deletedOne": "Die Stimme von {{name}} wurde gelöscht.",
+    "deletedAll": "Alle Stimmprofile wurden gelöscht und deine Einwilligung wurde zurückgezogen.",
+    "deleteFailed": "Löschen fehlgeschlagen. Versuch es nochmal.",
+    "confirmOne": {
+      "title": "Stimme von {{name}} löschen?",
+      "text": "Das Stimmprofil wird von diesem Gerät gelöscht. Die Person bleibt in deiner Liste."
+    },
+    "confirmAll": {
+      "title": "Alle Stimmprofile löschen?",
+      "text": "Jedes gespeicherte Stimmprofil auf diesem Gerät wird gelöscht und deine Einwilligung wird zurückgezogen. Beim nächsten Aufnehmen einer Stimme wirst du erneut gefragt.",
+      "confirm": "Alle löschen"
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "storage": "Stimmprofile liegen verschlüsselt in diesem Browser oder dieser App. Sie werden nie hochgeladen, synchronisiert oder in Exporte aufgenommen.",
+      "usage": "Sie werden nur auf diesem Gerät genutzt, um zu erkennen, wer spricht. Die aufgenommene Audiodatei wird nicht gespeichert."
+    }
+  }
+}

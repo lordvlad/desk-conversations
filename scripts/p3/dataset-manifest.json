@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "sampleRate": 16000,
+ "tts": "piper-v1-n0 (Piper 2023.11.14, noise_scale=0, noise_w=0)",
+ "speakers": [
+  {
+   "key": "en-413",
+   "name": "Ben",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 413,
+   "lengthScale": 0.95,
+   "seatA": 0,
+   "enrollFile": "enroll/en/en-413.wav",
+   "enrollText": "Please call Stella and ask her to bring these things with her from the store. Six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob.",
+   "enrollMs": 12000
+  },
+  {
+   "key": "en-18",
+   "name": "Anna",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 18,
+   "lengthScale": 1,
+   "seatA": 1,
+   "enrollFile": "enroll/en/en-18.wav",
+   "enrollText": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow. A big black bug bit a big black bear, and the bear was not amused at all. She sells sea shells by the sea shore, and the shells she sells are surely sea shells.",
+   "enrollMs": 12120
+  },
+  {
+   "key": "en-495",
+   "name": "Carla",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 495,
+   "lengthScale": 1.05,
+   "seatA": 2,
+   "enrollFile": "enroll/en/en-495.wav",
+   "enrollText": "Yesterday I walked through the quiet village and bought a loaf of warm bread from the baker. My grandfather always told us that patience is the secret of every good garden. Could you please pass the salt, the pepper, and that little jar of honey next to the window?",
+   "enrollMs": 13290
+  },
+  {
+   "key": "en-670",
+   "name": "David",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 670,
+   "lengthScale": 0.92,
+   "seatA": 0,
+   "enrollFile": "enroll/en/en-670.wav",
+   "enrollText": "Early in the morning the fog lifted slowly from the valley and the whole town woke up. We decided to take the long way home along the river because the weather was so beautiful. The train to Amsterdam leaves at a quarter past nine, so we should be at the station by eight.",
+   "enrollMs": 11750
+  },
+  {
+   "key": "en-610",
+   "name": "Elena",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 610,
+   "lengthScale": 1.1,
+   "seatA": 1,
+   "enrollFile": "enroll/en/en-610.wav",
+   "enrollText": "Please call Stella and ask her to bring these things with her from the store. Six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob.",
+   "enrollMs": 10610
+  },
+  {
+   "key": "en-290",
+   "name": "Felix",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 290,
+   "lengthScale": 0.98,
+   "seatA": 2,
+   "enrollFile": "enroll/en/en-290.wav",
+   "enrollText": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow. A big black bug bit a big black bear, and the bear was not amused at all. She sells sea shells by the sea shore, and the shells she sells are surely sea shells.",
+   "enrollMs": 11460
+  },
+  {
+   "key": "en-418",
+   "name": "Greta",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 418,
+   "lengthScale": 1.02,
+   "seatA": 0,
+   "enrollFile": "enroll/en/en-418.wav",
+   "enrollText": "Yesterday I walked through the quiet village and bought a loaf of warm bread from the baker. My grandfather always told us that patience is the secret of every good garden. Could you please pass the salt, the pepper, and that little jar of honey next to the window?",
+   "enrollMs": 10940
+  },
+  {
+   "key": "en-416",
+   "name": "Hugo",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 416,
+   "lengthScale": 0.9,
+   "seatA": 1,
+   "enrollFile": "enroll/en/en-416.wav",
+   "enrollText": "Early in the morning the fog lifted slowly from the valley and the whole town woke up. We decided to take the long way home along the river because the weather was so beautiful. The train to Amsterdam leaves at a quarter past nine, so we should be at the station by eight.",
+   "enrollMs": 11910
+  },
+  {
+   "key": "en-599",
+   "name": "Iris",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 599,
+   "lengthScale": 1.08,
+   "seatA": 2,
+   "enrollFile": "enroll/en/en-599.wav",
+   "enrollText": "Please call Stella and ask her to bring these things with her from the store. Six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob.",
+   "enrollMs": 9520
+  },
+  {
+   "key": "en-316",
+   "name": "Jonas",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 316,
+   "lengthScale": 0.96,
+   "seatA": 0,
+   "enrollFile": "enroll/en/en-316.wav",
+   "enrollText": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow. A big black bug bit a big black bear, and the bear was not amused at all. She sells sea shells by the sea shore, and the shells she sells are surely sea shells.",
+   "enrollMs": 12600
+  },
+  {
+   "key": "en-451",
+   "name": "Klara",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 451,
+   "lengthScale": 1,
+   "seatA": 1,
+   "enrollFile": "enroll/en/en-451.wav",
+   "enrollText": "Yesterday I walked through the quiet village and bought a loaf of warm bread from the baker. My grandfather always told us that patience is the secret of every good garden. Could you please pass the salt, the pepper, and that little jar of honey next to the window?",
+   "enrollMs": 10720
+  },
+  {
+   "key": "en-708",
+   "name": "Leo",
+   "lang": "en",
+   "voice": "en_US-libritts_r-medium",
+   "piperSpeakerId": 708,
+   "lengthScale": 1.04,
+   "seatA": 2,
+   "enrollFile": "enroll/en/en-708.wav",
+   "enrollText": "Early in the morning the fog lifted slowly from the valley and the whole town woke up. We decided to take the long way home along the river because the weather was so beautiful. The train to Amsterdam leaves at a quarter past nine, so we should be at the station by eight.",
+   "enrollMs": 12690
+  },
+  {
+   "key": "de-thorsten",
+   "name": "Thorsten",
+   "lang": "de",
+   "voice": "de_DE-thorsten-medium",
+   "lengthScale": 1,
+   "seatA": 0,
+   "enrollFile": "enroll/de/de-thorsten.wav",
+   "enrollText": "Der Nordwind und die Sonne stritten sich, wer von ihnen beiden wohl der Stärkere wäre. Bitte ruf Stella an und sag ihr, sie soll ein paar Sachen aus dem Laden mitbringen.",
+   "enrollMs": 9320
+  },
+  {
+   "key": "de-eva_k",
+   "name": "Eva",
+   "lang": "de",
+   "voice": "de_DE-eva_k-x_low",
+   "lengthScale": 0.96,
+   "seatA": 1,
+   "enrollFile": "enroll/de/de-eva_k.wav",
+   "enrollText": "Gestern bin ich durch das ruhige Dorf gelaufen und habe beim Bäcker ein warmes Brot gekauft. Mein Großvater hat immer gesagt, dass Geduld das Geheimnis jedes guten Gartens ist.",
+   "enrollMs": 11040
+  },
+  {
+   "key": "de-kerstin",
+   "name": "Kerstin",
+   "lang": "de",
+   "voice": "de_DE-kerstin-low",
+   "lengthScale": 1.04,
+   "seatA": 2,
+   "enrollFile": "enroll/de/de-kerstin.wav",
+   "enrollText": "Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz. Könntest du mir bitte das Salz, den Pfeffer und das kleine Honigglas neben dem Fenster reichen?",
+   "enrollMs": 9820
+  },
+  {
+   "key": "de-karlsson",
+   "name": "Karl",
+   "lang": "de",
+   "voice": "de_DE-karlsson-low",
+   "lengthScale": 0.94,
+   "seatA": 0,
+   "enrollFile": "enroll/de/de-karlsson.wav",
+   "enrollText": "Der Zug nach Hamburg fährt um Viertel nach neun, wir sollten also um acht am Bahnhof sein. Wenn die Sonne durch den Regen scheint, entsteht am Himmel ein großer bunter Regenbogen.",
+   "enrollMs": 9310
+  },
+  {
+   "key": "de-ramona",
+   "name": "Ramona",
+   "lang": "de",
+   "voice": "de_DE-ramona-low",
+   "lengthScale": 1.08,
+   "seatA": 1,
+   "enrollFile": "enroll/de/de-ramona.wav",
+   "enrollText": "Der Nordwind und die Sonne stritten sich, wer von ihnen beiden wohl der Stärkere wäre. Bitte ruf Stella an und sag ihr, sie soll ein paar Sachen aus dem Laden mitbringen. Zwischen zwei Zwetschgenzweigen zwitschern zwei zwitschernde Schwalben.",
+   "enrollMs": 10720
+  },
+  {
+   "key": "de-pavoque",
+   "name": "Pavel",
+   "lang": "de",
+   "voice": "de_DE-pavoque-low",
+   "lengthScale": 1,
+   "seatA": 2,
+   "enrollFile": "enroll/de/de-pavoque.wav",
+   "enrollText": "Gestern bin ich durch das ruhige Dorf gelaufen und habe beim Bäcker ein warmes Brot gekauft. Mein Großvater hat immer gesagt, dass Geduld das Geheimnis jedes guten Gartens ist.",
+   "enrollMs": 11740
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "de-3a",
+   "kind": "conversation",
+   "lang": "de",
+   "noise": "calm",
+   "speakers": [
+    "de-thorsten",
+    "de-eva_k",
+    "de-kerstin"
+   ],
+   "durationMs": 150797,
+   "utterances": 41,
+   "truthFile": "scenarios/de-3a.json"
+  },
+  {
+   "id": "de-3b",
+   "kind": "conversation",
+   "lang": "de",
+   "noise": "calm",
+   "speakers": [
+    "de-karlsson",
+    "de-pavoque",
+    "de-thorsten"
+   ],
+   "durationMs": 158330,
+   "utterances": 40,
+   "truthFile": "scenarios/de-3b.json"
+  },
+  {
+   "id": "en-3a",
+   "kind": "conversation",
+   "lang": "en",
+   "noise": "calm",
+   "speakers": [
+    "en-413",
+    "en-18",
+    "en-495"
+   ],
+   "durationMs": 133316,
+   "utterances": 43,
+   "truthFile": "scenarios/en-3a.json"
+  },
+  {
+   "id": "en-3a-noisy",
+   "kind": "conversation",
+   "lang": "en",
+   "noise": "noisy",
+   "speakers": [
+    "en-413",
+    "en-18",
+    "en-495"
+   ],
+   "durationMs": 133316,
+   "utterances": 43,
+   "truthFile": "scenarios/en-3a-noisy.json"
+  },
+  {
+   "id": "en-3b",
+   "kind": "conversation",
+   "lang": "en",
+   "noise": "calm",
+   "speakers": [
+    "en-18",
+    "en-451",
+    "en-708"
+   ],
+   "durationMs": 111924,
+   "utterances": 37,
+   "truthFile": "scenarios/en-3b.json"
+  },
+  {
+   "id": "en-5",
+   "kind": "conversation",
+   "lang": "en",
+   "noise": "calm",
+   "speakers": [
+    "en-413",
+    "en-18",
+    "en-670",
+    "en-495",
+    "en-290"
+   ],
+   "durationMs": 149340,
+   "utterances": 51,
+   "truthFile": "scenarios/en-5.json"
+  },
+  {
+   "id": "swap-de",
+   "kind": "swap",
+   "lang": "de",
+   "noise": "calm",
+   "speakers": [
+    "de-thorsten",
+    "de-eva_k",
+    "de-kerstin"
+   ],
+   "durationMs": 242976,
+   "utterances": 71,
+   "truthFile": "scenarios/swap-de.json",
+   "swapAtMs": 100000
+  },
+  {
+   "id": "swap-en",
+   "kind": "swap",
+   "lang": "en",
+   "noise": "calm",
+   "speakers": [
+    "en-413",
+    "en-18",
+    "en-495"
+   ],
+   "durationMs": 207151,
+   "utterances": 61,
+   "truthFile": "scenarios/swap-en.json",
+   "swapAtMs": 100000
+  }
+ ],
+ "hashes": {
+  "enroll/en/en-413.wav": "6358361fd5fd4bc8",
+  "enroll/en/en-18.wav": "95bc69aa14af1d3f",
+  "enroll/en/en-495.wav": "3381d84478ae7133",
+  "enroll/en/en-451.wav": "df4e7018213ca3e1",
+  "enroll/en/en-708.wav": "d4ed4ea8f92d1dea",
+  "enroll/en/en-670.wav": "3085dc9dfbe596e0",
+  "enroll/en/en-290.wav": "be2fa9c50a060db3",
+  "enroll/de/de-thorsten.wav": "13ebf3e643c060e0",
+  "enroll/de/de-eva_k.wav": "19df92ddba542e0a",
+  "enroll/de/de-kerstin.wav": "256c29adf485dc08",
+  "enroll/de/de-karlsson.wav": "6d1cb07a62a46ed8",
+  "enroll/de/de-pavoque.wav": "92b370e575d8b9b0",
+  "enroll/en/en-610.wav": "e697970d74aa0f71",
+  "enroll/en/en-418.wav": "45ee49c15885e594",
+  "enroll/en/en-416.wav": "927a15af69b0e2f3",
+  "enroll/en/en-599.wav": "8277f8fcbd0af303",
+  "enroll/en/en-316.wav": "c0096bdc63ee252b",
+  "enroll/de/de-ramona.wav": "220051699dea9fae",
+  "conversations/en-3a.wav": "dfe12320e1c34f0b",
+  "conversations/en-3a-noisy.wav": "634d85a008d68f8a",
+  "conversations/en-3b.wav": "c59ac22d8224d413",
+  "conversations/en-5.wav": "54e642145db563cd",
+  "conversations/de-3a.wav": "d928d7e5bc62f2b0",
+  "conversations/de-3b.wav": "fcd6fdc2d0b89d26",
+  "swap/swap-en-A.wav": "9daa3a8e3c2786df",
+  "swap/swap-en-AB.wav": "35040acde2efa03a",
+  "swap/swap-en-B.wav": "7d07932b4f180e79",
+  "swap/quick/swap-en/en-413.wav": "66dff3206679ce17",
+  "swap/quick/swap-en/en-18.wav": "5686606e398c6e95",
+  "swap/quick/swap-en/en-495.wav": "fff21d9f1de51e00",
+  "swap/swap-de-A.wav": "61fc5306f8fc61ad",
+  "swap/swap-de-AB.wav": "ec7459226ffc8b04",
+  "swap/swap-de-B.wav": "c4396fbb86cb3b3d",
+  "swap/quick/swap-de/de-thorsten.wav": "d7884e74dd30ace9",
+  "swap/quick/swap-de/de-eva_k.wav": "e5d81177feffefa4",
+  "swap/quick/swap-de/de-kerstin.wav": "83eadeb7f2935f15"
+ }
+}

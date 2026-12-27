@@ -1,0 +1,11 @@
+{
+  "clusterName": "Speaker {{n}}",
+  "models": {
+    "loadingTitle": "Speaker recognition",
+    "loading": "Downloading the voice models for telling speakers apart ({{percent}} %). Captions keep running meanwhile.",
+    "loadingStart": "Preparing the voice models for telling speakers apart. Captions keep running meanwhile.",
+    "error": "Speaker recognition isn't available: {{message}}. Captions still work, but they can't tell speakers apart.",
+    "retry": "Try again",
+    "dismiss": "Dismiss"
+  }
+}

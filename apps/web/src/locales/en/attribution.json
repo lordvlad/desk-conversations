@@ -1,0 +1,277 @@
+{
+  "state": {
+    "confident": "Confident",
+    "uncertain": "Uncertain",
+    "low": "Low certainty"
+  },
+  "kind": {
+    "source": "Exact source",
+    "profile": "Voice profile",
+    "provider": "Provider label",
+    "cluster": "New voice group",
+    "manual": "Set by you"
+  },
+  "candidate": {
+    "new": "new speaker",
+    "cluster": "Speaker {{n}}"
+  },
+  "chip": {
+    "runnerUp": "{{name}}?",
+    "maybeAria": "Maybe {{name}} — tap to switch",
+    "chooseAria": "Switch to {{name}}",
+    "lowGroup": "Who spoke? Pick a speaker",
+    "lowUnknown": "Not sure who spoke"
+  },
+  "swap": {
+    "done": "Switched to {{name}}"
+  },
+  "overlay": {
+    "prefix": "Speaker probabilities:"
+  },
+  "action": {
+    "why": "Why this speaker?"
+  },
+  "assign": {
+    "scope": {
+      "label": "Apply to",
+      "this": "This caption only",
+      "following": "This and following until the speaker changes"
+    },
+    "doneMany_one": "Assigned {{count}} caption to {{name}}",
+    "doneMany_other": "Assigned {{count}} captions to {{name}}"
+  },
+  "bar": {
+    "debug": "Speaker debug"
+  },
+  "inspector": {
+    "title": "Why this speaker?",
+    "summary": "Result",
+    "state": "Certainty",
+    "kind": "Decided by",
+    "p1": "Top probability",
+    "margin": "margin",
+    "windowsUsed": "Voice windows",
+    "nEff": "weight {{n}}, tempering {{temper}}",
+    "providerLabel": "Provider label",
+    "continuityFrom": "Previous speaker",
+    "gap": "gap {{s}} s",
+    "learned": "Used for learning",
+    "learnedManual": "Yes (manual)",
+    "yes": "Yes",
+    "no": "No",
+    "thresholds": "Thresholds in effect",
+    "thresholdsText": "Confident: top ≥ {{confidentP1}} and margin ≥ {{confidentMargin}} · Low: top < {{lowP1}}",
+    "noDebug": "No detailed record for this caption (history, a guest, or older than the session buffer). Showing the stored attribution.",
+    "candidates": "Candidates",
+    "noCandidates": "This caption has no candidate list.",
+    "barAria": "{{name}}: {{pct}} percent",
+    "evidence": {
+      "term": "Evidence",
+      "value": "Value",
+      "nats": "Log-likelihood",
+      "exact": "Exact source",
+      "profileCos": "Voice profile (cosine)",
+      "clusterDist": "Distance to voice group",
+      "provider": "Provider label",
+      "continuity": "Turn continuity",
+      "windows": "Windows",
+      "prior": "Prior",
+      "total": "Total"
+    },
+    "windowsTitle": "Voice windows",
+    "noWindows": "No voice window was available; only the provider label and continuity decided.",
+    "windows": {
+      "span": "Window",
+      "cosines": "Cosine to speakers",
+      "short": "short"
+    }
+  },
+  "retrain": {
+    "env": {
+      "level": "The voices got quieter or louder. Put the phone closer to the group.",
+      "noise": "There is more background noise. Reduce the noise or put the phone closer.",
+      "generic": "Put the phone closer / reduce noise."
+    },
+    "question": {
+      "uncertain": "Unsure who is speaking: {{who}}. Retrain briefly?",
+      "corrections": "You corrected several captions ({{who}}). Retrain briefly?",
+      "newCluster": "{{who}} has been talking for a while. Teach the app this voice briefly?"
+    },
+    "questionAll": {
+      "uncertain": "Unsure who is speaking. Retrain briefly?",
+      "corrections": "You corrected several captions. Retrain briefly?",
+      "newCluster": "A new voice has been talking for a while. Teach the app this voice briefly?"
+    },
+    "qr": "Joining by QR works better for {{who}}: they use their own phone as microphone.",
+    "qrAll": "Joining by QR works better for the people who are hard to tell apart: they use their own phone as microphone.",
+    "actions": {
+      "now": "Now",
+      "anyway": "Retrain anyway",
+      "ok": "Got it",
+      "later": "Later",
+      "notThisSession": "Not this session"
+    }
+  },
+  "round": {
+    "prompt": "{{name}}, please say a few sentences.",
+    "wait": "Starting the voice round…",
+    "progress": "{{collected}} of {{target}} s",
+    "progressAria": "Voice sample of {{name}}",
+    "queue": "People in the voice round",
+    "done": "done",
+    "waiting": "waiting",
+    "skip": "Skip",
+    "cancel": "Cancel"
+  },
+  "split": {
+    "open": "Split off…",
+    "openAria": "Split captions off {{name}} into a new speaker",
+    "title": "Split off from {{name}}",
+    "hint": "Pick the captions that were not said by {{name}}. They move to a new speaker, \"Speaker N\", that you can rename or merge afterwards.",
+    "list": "Captions",
+    "empty": "There are no finished captions by this person yet.",
+    "cancel": "Cancel",
+    "confirm_one": "Split off {{count}} caption",
+    "confirm_other": "Split off {{count}} captions",
+    "done_one": "Split off {{count}} caption",
+    "done_other": "Split off {{count}} captions",
+    "failed": "Could not split these captions off.",
+    "error": "Splitting failed: {{message}}"
+  },
+  "hint": {
+    "unnamed": "Not named yet — rename or merge",
+    "similar": "Sounds similar to {{name}}"
+  },
+  "settings": {
+    "title": "Speaker recognition",
+    "description": "Who said what: certainty, thresholds and debug tools",
+    "enabled": {
+      "label": "Tell speakers apart by voice",
+      "hint": "Off: speakers are told apart only by audio source and engine labels. Applies from the next session."
+    },
+    "embedder": {
+      "label": "Voice model",
+      "hint": "Automatic picks the small model on low-end devices. Applies from the next session.",
+      "options": {
+        "auto": "Automatic",
+        "fp32": "Accurate (larger download)",
+        "int8": "Compact (low-end devices)"
+      }
+    },
+    "thresholds": {
+      "title": "Certainty thresholds",
+      "hint": "Decide when a caption counts as confident, uncertain (dashed, with a runner-up chip) or low (grey, with a ? chip).",
+      "default": "Default {{value}}",
+      "reset": "Reset thresholds",
+      "confidentP1": {
+        "label": "Confident from",
+        "hint": "Top probability needed to count as confident."
+      },
+      "confidentMargin": {
+        "label": "Lead over runner-up",
+        "hint": "Gap to the second candidate needed to count as confident."
+      },
+      "lowP1": {
+        "label": "Low below",
+        "hint": "Below this top probability a caption is shown neutral and unplaced."
+      }
+    },
+    "overlay": {
+      "label": "Show probabilities on captions",
+      "hint": "Every caption shows e.g. Anna 0.82 · Ben 0.15 · new 0.03."
+    },
+    "debug": {
+      "title": "Debug tools",
+      "label": "Show the debug panel in the live view",
+      "hint": "Adds a button to the live bottom bar: certainty timeline, matrices, metrics and JSON export.",
+      "open": "Open debug panel"
+    }
+  },
+  "debug": {
+    "title": "Speaker debug",
+    "intro": "Live view of how the speaker recognition decides. Values refresh while captioning runs.",
+    "noSession": "No session is running. Start captioning to see live values.",
+    "none": "none",
+    "matrixEmpty": "No data yet.",
+    "confusable": "(confusable pair)",
+    "models": {
+      "title": "Models and provider",
+      "status": "Status",
+      "embedder": "Voice model",
+      "provider": "Runs on",
+      "state": {
+        "idle": "Not loaded",
+        "loading": "Loading",
+        "ready": "Ready",
+        "error": "Error"
+      }
+    },
+    "timeline": {
+      "title": "Certainty timeline",
+      "summary": "Certainty of {{count}} captions: {{confident}} confident, {{uncertain}} uncertain, {{low}} low.",
+      "last": "Latest: {{state}}, top probability {{p1}}, margin {{margin}}.",
+      "legend": "Legend",
+      "p1": "Top probability",
+      "margin": "Margin",
+      "thresholds": "Thresholds",
+      "values": "Show values",
+      "empty": "No captions attributed yet.",
+      "state": "State",
+      "final": "Final"
+    },
+    "metrics": {
+      "title": "Rolling metrics",
+      "lowRate": "Share uncertain or low",
+      "windowSize": "Captions in the window",
+      "confusedPairs": "Confused pairs",
+      "corrections": "Corrections (5 min)",
+      "clusterSpeech": "Speech of unnamed voices",
+      "lastRound": "Last voice round",
+      "noRound": "No round yet",
+      "beforeAfter": "uncertain share {{before}} before, {{after}} after",
+      "helped": "Did it help?",
+      "notMeasured": "Not measured yet"
+    },
+    "retrain": {
+      "open": "Retrain now…",
+      "title": "Retrain now",
+      "hint": "Each person says a few sentences while captions keep running.",
+      "who": "Who takes part?",
+      "start": "Start",
+      "cancel": "Cancel"
+    },
+    "cooc": {
+      "title": "Provider label ↔ speaker",
+      "hint": "How often the engine's speaker label ended up with each speaker (share per label).",
+      "mass": "Weighted count {{mass}}"
+    },
+    "cos": {
+      "title": "Voice similarity between speakers",
+      "hint": "Cosine between the speakers' voice centroids. From {{threshold}} on the pair is marked ≈ as easy to confuse."
+    },
+    "speakers": {
+      "title": "Speakers",
+      "empty": "No speakers known yet.",
+      "name": "Speaker",
+      "kind": "Kind",
+      "kinds": {
+        "enrolled": "Enrolled",
+        "cluster": "Discovered"
+      },
+      "ordinal": "No.",
+      "speech": "Speech",
+      "windows": "Windows",
+      "segments": "Captions",
+      "tau": "Accept at cosine",
+      "pending": "{{count}} voice windows are waiting for a group."
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Downloads a JSON file with every caption's attribution, evidence and the settings in effect. It never contains audio.",
+      "includeText": "Include caption text",
+      "includeTextHint": "Off by default: the file then holds only text lengths.",
+      "button": "Export debug JSON",
+      "failed": "Export failed: {{message}}"
+    }
+  }
+}
