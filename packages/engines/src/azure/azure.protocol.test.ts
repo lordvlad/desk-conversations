@@ -71,8 +71,8 @@ class MockSpeechService {
     void this.server.stop(true);
   }
 
-  texts(conn: Conn, path: string): Frame[] {
-    return conn.frames.filter((f) => f.kind === 'text' && f.path === path);
+  texts(conn: Conn, path: string): Extract<Frame, { kind: 'text' }>[] {
+    return conn.frames.filter((f): f is Extract<Frame, { kind: 'text' }> => f.kind === 'text' && f.path === path);
   }
 
   private send(ws: Bun.ServerWebSocket<unknown>, requestId: string, path: string, json: object | string): void {
@@ -173,7 +173,7 @@ const SCRIPT = [
   { atBytes: 19200, path: 'speech.phrase', json: diarizedPhrase },
 ];
 
-type Setup = { service: MockSpeechService; source: FakeSource; session: SttSession; out: ReturnType<typeof collect>; abort: AbortController };
+type Setup = { service: MockSpeechService; source: FakeSource; session: SttSession; out: { items: SttEvent[]; done: Promise<void> }; abort: AbortController };
 const cleanups: (() => Promise<void> | void)[] = [];
 
 afterEach(async () => {
@@ -327,7 +327,11 @@ describe('azure adapter with the real Speech SDK against a mock service', () => 
     const err = s.out.items.find((e) => e.type === 'error');
     expect(err).toMatchObject({ type: 'error', fatal: true, code: 'auth' });
     expect(statuses(s.out.items).at(-1)).toBe('closed');
-    expect(s.service.attempts).toBe(1); // …and not retried
+    // The SDK itself retries a refused upgrade a few times before it cancels; the adapter then ends the link for good:
+    // no fresh recognizer, so the number of attempts stays put.
+    const attempts = s.service.attempts;
+    await Bun.sleep(600);
+    expect(s.service.attempts).toBe(attempts);
     expect(s.service.conns).toHaveLength(0);
   });
 
