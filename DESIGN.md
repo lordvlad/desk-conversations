@@ -87,9 +87,9 @@ some token endpoints, and Google streaming is gRPC-only.
 | Deepgram (nova-3) | ✅ | WS subprotocol `["token", KEY]` (BYOK, user's own key in user's own browser) | No | Same, or a native WS with header |
 | OpenAI Realtime transcription | ✅ | WS subprotocol `openai-insecure-api-key.<KEY>` or a client-secret | No | Same |
 | Azure Speech | ✅ | Speech SDK for JS with key, or an **Entra ID OAuth** token (MSAL PKCE) | No | Same |
-| AssemblyAI v3 streaming | ⚠️ | Needs a temporary token (`GET /v3/token`, key in header). Browser CORS on that endpoint is unverified | **Token-mint only** if CORS blocks | Native HTTP mints the token, no CORS |
-| Speechmatics RT | ⚠️ | Needs a temp JWT (`mp.speechmatics.com/v1/api_keys?type=rt`) | **Token-mint only** if CORS blocks | Native HTTP |
-| Gladia live v2 | ⚠️ | `POST /v2/live` with key returns a WS URL. CORS unverified | Token-mint only if blocked | Native HTTP |
+| AssemblyAI v3 streaming | ✅ | Needs a temporary token. **CORS verified (Chrome, origin `https://lordvlad.github.io`, bogus key): `POST https://token.assemblyai.com/v1/token` (key in `Authorization`, body `{product:"streaming",expires_in_seconds}`) is allowed, `Access-Control-Allow-Origin: *` also on the 404 invalid-key error, so errors are readable.** The older `GET streaming.assemblyai.com/v3/token` is blocked (`Failed to fetch`). WS: `wss://streaming.assemblyai.com/v3/ws?token=`. | No (relay mint only as fallback if the provider changes) | Native HTTP mints the token, no CORS |
+| Speechmatics RT | ⚠️ | Needs a temp JWT (`POST mp.speechmatics.com/v1/jwts?type=rt`, `api_keys` is deprecated). **CORS verified (Chrome): the preflight passes (origin echoed) but the actual response carries no CORS header on errors** (a bogus key gives `Failed to fetch`). A valid key's 200 response was not exercised (no key here). A bad key and a CORS block look identical to the page | **Token-mint through the relay recommended**; the app tries direct first, falls back to the relay, and without a relay says "check the key or set a relay" | Native HTTP |
+| Gladia live v2 | ✅ | `POST /v2/live` with `x-gladia-key` returns a WS URL. **CORS verified (Chrome): preflight allows `x-gladia-key`, `Access-Control-Allow-Origin: *`, the 401 invalid-key error is readable** | No | Native HTTP |
 | Google Cloud STT v2 (Chirp) | ❌ | Streaming is gRPC only. OAuth via Google Identity Services | **Yes**: gRPC proxy | Native gRPC, no backend |
 
 **Implications**
@@ -467,7 +467,7 @@ relay/            Hono app: token mint, Google gRPC proxy (Bun only), room signa
 |---|---|
 | Web Speech quality, stopping and platform variance (no `start(track)` on Android Chrome) | Auto-restart; clear capability badges; recommend cloud or local engines for groups and guests |
 | Diarization errors on short turns and similar voices | Enrollment similarity warning, one-tap correction with online learning, QR guests for exactness |
-| CORS on AssemblyAI/Speechmatics/Gladia token endpoints is **unverified** | Test in P6; fall back to the relay token-mint; the native app bypasses it |
+| CORS on token endpoints (tested from a real browser with a bogus key, Dec 2026): AssemblyAI ✅ (new `token.assemblyai.com`), Gladia ✅, Speechmatics ❌ on responses (preflight ok), Deepgram `auth/grant` ❌ ("Origin is not allowed"; the engine uses the WS subprotocol instead), OpenAI `client_secrets` ✅ | Direct-first, relay token mint as fallback; Speechmatics effectively needs the relay in the web build; the native app bypasses CORS. Providers can change this, so the app always falls back |
 | OpenAI streaming has no diarization; diarize model deprecated (Feb 2027) | Treat OpenAI as transcription-only; attribution is local |
 | WebRTC through cellular NAT | TURN config field; "same Wi-Fi" guidance |
 | Model download size for local engines | Tiered models, explicit download consent, Cache API persistence (`navigator.storage.persist()`) |
