@@ -1,0 +1,144 @@
+{
+  "section": {
+    "title": "On-device models",
+    "description": "Download speech models to transcribe without internet"
+  },
+  "intro": "On-device recognition runs speech models on this device. Audio never leaves it, and once the models are downloaded it works without internet. Models are large, so nothing is downloaded until you say so.",
+  "offline": {
+    "online": "Online",
+    "offline": "Offline",
+    "ready": "Ready offline for {{language}}",
+    "notReady": "Not downloaded yet for {{language}}",
+    "hintOnline": "Downloads need an internet connection. Downloaded models keep working without one.",
+    "hintOffline": "You are offline. Downloaded models still work; new downloads wait for a connection."
+  },
+  "settings": {
+    "title": "Recognition settings",
+    "tier": {
+      "label": "Model size",
+      "hint": "Automatic uses the best downloaded set your device can run. Sets your device can't run are greyed out.",
+      "auto": "Automatic"
+    },
+    "wordTimestamps": {
+      "label": "Word timing",
+      "hint": "Lets finished text carry the time of every word. Costs a little more processing."
+    }
+  },
+  "tiers": {
+    "title": "Model sets for {{language}}",
+    "hint": "This device: {{cores}} processor cores, {{memory}} GB memory, WebGPU: {{webgpu}}.",
+    "yes": "yes",
+    "no": "no",
+    "lite": {
+      "name": "Light",
+      "description": "Small and fast. Runs on almost every device, with the lowest accuracy."
+    },
+    "balanced": {
+      "name": "Balanced",
+      "description": "A fast model shows live text; a larger Whisper model corrects every finished sentence. Needs about 4 GB of memory."
+    },
+    "max": {
+      "name": "Best accuracy",
+      "description": "Whisper large-v3-turbo on the graphics chip. Needs WebGPU and at least 8 GB of memory."
+    }
+  },
+  "badge": {
+    "recommended": "Recommended",
+    "downloaded": "Downloaded",
+    "unavailable": "Not available"
+  },
+  "problem": {
+    "unsupported": "This browser can't run on-device models: it lacks Web Workers, WebAssembly or the Cache API, or the page isn't served over HTTPS.",
+    "low-memory": "This device doesn't have enough memory for this model set.",
+    "no-webgpu": "This model set needs WebGPU, which this device doesn't have.",
+    "memory-unknown": "This model set needs at least 8 GB of memory, and your browser doesn't report how much this device has.",
+    "few-cores": "This model set needs at least 4 processor cores without WebGPU.",
+    "no-model": "There is no model for {{language}} in this set."
+  },
+  "models": {
+    "label": "Models used for {{language}}"
+  },
+  "packs": {
+    "moonshine-tiny": "Moonshine tiny (English)",
+    "moonshine-base": "Moonshine base (English)",
+    "whisper-base": "Whisper base",
+    "whisper-small": "Whisper small",
+    "whisper-large-v3-turbo": "Whisper large-v3-turbo"
+  },
+  "role": {
+    "interim": "live text",
+    "final": "corrects finished sentences",
+    "both": "live text and final text"
+  },
+  "device": {
+    "wasm": "processor",
+    "webgpu": "graphics chip"
+  },
+  "state": {
+    "downloaded": "downloaded",
+    "notDownloaded": "not downloaded"
+  },
+  "download": {
+    "button": "Download ({{size}})",
+    "needsConnection": "Connect to the internet to download.",
+    "cancel": "Cancel download",
+    "progressLabel": "Download progress",
+    "progress": "{{loaded}} of {{total}} (file {{index}} of {{count}})",
+    "done": "Download finished and checked.",
+    "error": {
+      "http": "The download server refused a file. Try again later.",
+      "network": "The connection dropped. Try again; finished files are kept.",
+      "integrity": "A downloaded file did not match its fingerprint and was thrown away. Try again.",
+      "size": "A downloaded file had an unexpected size and was thrown away. Try again.",
+      "quota": "There isn't enough free storage space for these models.",
+      "aborted": "The download was cancelled.",
+      "unknown": "The download failed. Try again; finished files are kept."
+    }
+  },
+  "consent": {
+    "title": "Download {{name}}?",
+    "intro": "This downloads {{size}} to this device:",
+    "source": "Files come from {{hf}} and {{cdn}}. Your IP address is visible to them; no audio or text is sent.",
+    "verify": "Every file is checked against a fixed fingerprint before it is stored. Models stay on this device until you delete them.",
+    "cancel": "Cancel",
+    "confirm": "Download {{size}}"
+  },
+  "installed": {
+    "title": "Downloaded models",
+    "empty": "Nothing is downloaded.",
+    "runtime": "Speech runtime (shared)",
+    "delete": "Delete",
+    "deleteOne": "Delete {{name}}",
+    "deleteTitle": "Delete this model?",
+    "deleteBody": "{{name}} is removed from this device. You can download it again later.",
+    "deleteAll": "Delete all models",
+    "deleteAllTitle": "Delete all on-device models?",
+    "deleteAllBody": "All downloaded models and the speech runtime are removed from this device. On-device recognition stops working until you download them again."
+  },
+  "verify": {
+    "button": "Check files",
+    "progress": "Checking files",
+    "ok": "All files are intact.",
+    "bad": "{{count}} damaged file(s) were removed. Download the models again.",
+    "failed": "The files could not be checked."
+  },
+  "storage": {
+    "title": "Storage",
+    "usage": "{{used}} of {{quota}} used by this app",
+    "persisted": "Storage is protected: the browser will not delete the models when space runs low.",
+    "notPersisted": "Storage is not protected: the browser may delete the models when space runs low.",
+    "persist": "Protect storage",
+    "persistGranted": "Storage is now protected.",
+    "persistDenied": "The browser did not allow protected storage.",
+    "unsupported": "This browser can't report storage use.",
+    "sources": "Models are never part of the app itself. They are downloaded from Hugging Face at a fixed version and kept in this browser's storage."
+  },
+  "card": {
+    "title": "Models on this device",
+    "checking": "Checking downloaded models…",
+    "ready": "Downloaded: ready to use without internet.",
+    "notReady": "Not downloaded yet.",
+    "stored": "{{size}} stored",
+    "manage": "Manage models"
+  }
+}

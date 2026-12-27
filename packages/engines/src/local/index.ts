@@ -1,6 +1,7 @@
 export * from './engine';
 export * from './energyGate';
 export * from './languages';
+export * from './manager';
 export * from './manifest';
 export * from './merge';
 export * from './packs';

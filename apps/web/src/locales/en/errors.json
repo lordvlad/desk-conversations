@@ -15,7 +15,9 @@
     "network": "Network problem — trying to reconnect.",
     "unknown": "The speech engine stopped: {{message}}",
     "unknownEngine": "The selected engine isn't available.",
-    "tooManySources": "This engine can't process another audio source at the same time."
+    "tooManySources": "This engine can't process another audio source at the same time.",
+    "model-not-downloaded": "The on-device models aren't downloaded yet. Open Settings → On-device models to download them.",
+    "tier-unsupported": "This device can't run the selected on-device model size. Pick another one in Settings → On-device models."
   },
   "generic": "Something went wrong: {{message}}"
 }

@@ -73,5 +73,10 @@
       "hint": "The browser downloads the pack in the background; it can take a minute.",
       "failed": "The language pack couldn't be installed. Check your connection and try again."
     }
+  },
+  "whisper-local": {
+    "label": "On-device Whisper & Moonshine",
+    "description": "Speech recognition that runs entirely on this device with downloadable models. Works without internet once the models are downloaded.",
+    "privacy": "Audio stays on this device. Only the model files are downloaded, once, after you agree."
   }
 }

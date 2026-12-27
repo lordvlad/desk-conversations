@@ -15,7 +15,9 @@
     "network": "Netzwerkproblem – die Verbindung wird neu aufgebaut.",
     "unknown": "Die Spracherkennung wurde beendet: {{message}}",
     "unknownEngine": "Die gewählte Engine ist nicht verfügbar.",
-    "tooManySources": "Diese Engine kann keine weitere Tonquelle gleichzeitig verarbeiten."
+    "tooManySources": "Diese Engine kann keine weitere Tonquelle gleichzeitig verarbeiten.",
+    "model-not-downloaded": "Die Modelle auf dem Gerät sind noch nicht geladen. Öffne Einstellungen → Modelle auf dem Gerät, um sie herunterzuladen.",
+    "tier-unsupported": "Dieses Gerät kann die gewählte Modellgröße nicht ausführen. Wähle in Einstellungen → Modelle auf dem Gerät eine andere."
   },
   "generic": "Etwas ist schiefgelaufen: {{message}}"
 }
