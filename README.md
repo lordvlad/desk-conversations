@@ -16,7 +16,7 @@ organised and how to extend it by adding files is in [CONTRIBUTING-ARCH.md](CONT
 | **P1 Core captioning** | PWA shell, audio bus, Web Speech engine, bubble UI, appearance + presets, de/en UI, Pages deploy | Done: installable offline PWA with service-worker cross-origin isolation (and a tested non-SAB fallback), audio bus (worklet resampler, shared/postMessage rings, level meters), Web Speech engine (auto-restart, `start(track)` with cloned track, on-device option), Home / Live / Participants / Settings / History screens, bubbles / script / big-caption modes, full appearance customization with presets (JSON import/export), light / dark / high-contrast themes and self-hosted dyslexia-friendly fonts, German + English UI that follows the browser language, opt-in history with crash-recovery buffer, export to TXT / Markdown / SRT / WebVTT / JSON, diagnostics panel, GitHub Pages workflow. |
 | **P2 Cloud engines** | Deepgram, OpenAI, Azure, encrypted credential vault | Done (mock-tested): Deepgram Nova-3 streaming (key via WS subprotocol, diarization, keyterms), OpenAI Realtime transcription (ephemeral client secret minted with the user's key, no diarization), Azure Speech SDK (key + region, or Microsoft Entra ID via MSAL.js auth-code + PKCE **redirect**; real-time diarization via ConversationTranscriber), all behind `createResilientSession` (reconnect with replay, rollover). Key vault: WebAuthn-PRF passkey → PBKDF2 passphrase → acknowledged local key, lock on idle, delete keys. Engine cards: credential editor, 5 s **Test connection** (latency), where-audio-goes line, price × sources. Caveat: MSAL's redirect flow cannot use a memory cache, so the Entra tokens/refresh token are cached in the tab's sessionStorage (cleared when the tab closes); the vault holds the encrypted access token. |
 | P3 Speaker separation | VAD, embedder, enrollment, attribution fusion | Done: Silero VAD + WeSpeaker embedder in workers (pinned, SHA-256-verified models), fusion attributor (enrolled profiles, co-occurrence, continuity, online clustering), "Who's here?" enrollment with encrypted Regulars, correction loop, certainty bubbles, debug panel, re-training suggestion + quick round. Numbers: [docs/speaker-eval-report.md](docs/speaker-eval-report.md); smoke: [docs/speaker-smoke.md](docs/speaker-smoke.md) |
-| P4 Alerts & sources | Name alert, sound events, tab/system audio | Not started |
+| P4 Alerts & sources | Name alert, sound events, tab/system audio | Done: name-called alert (Double Metaphone en / Kölner Phonetik de, flash + vibrate), YAMNet sound events with per-category settings and transcript chips, "Remote call" mode (tab/system audio as "Remote" + mic as "Room"). Settings → Alerts |
 | P5 QR guests | WebRTC guests, per-guest sessions | Done: `packages/rtc` (encrypted signaling over public Trystero strategies and/or a relay room, WebRTC data channel + audio track per guest, host approval, one engine session per guest, cross-talk dominance gating and duplicate drop, live transcript view for guests with whole-session / from-join / nothing). Host: *Guests* panel on the live screen; guests open the QR link (`#join=…&k=…`). TURN servers: Settings → Advanced. Browser smoke helper: `packages/rtc/e2e/` |
 | P6 Relay + more engines | Hono relay, more providers | Done: `relay/` (Hono on Bun and Cloudflare Workers: token mint, QR-room relay, Google gRPC proxy), AssemblyAI / Speechmatics / Gladia / Google Cloud STT engines, relay URL in Settings → Advanced (see [Relay](#relay-optional)) |
 | P7 Local models | Whisper/Moonshine on WebGPU/WASM | Done: `whisper-local` engine (Transformers.js in a worker, WebGPU or WASM, voice-activity-chunked pseudo-streaming: Moonshine/Whisper-base live text, Whisper small / large-v3-turbo re-decode finished utterances, de/en and all Whisper languages, word timestamps), Settings → On-device models (tiers by device capability, explicit-consent download with sizes and progress, SHA-256-pinned revisions, Cache API + persistent storage, delete / verify, offline indicator). See [On-device models](#on-device-models) |
@@ -121,6 +121,58 @@ One codebase, two targets:
 - **Railway** (Docker, full feature set): create a service from this repository with **Root Directory = `relay`**; `relay/railway.json` selects the Dockerfile and the `/health` check. Set `ALLOWED_ORIGINS`.
   (A one-click Railway template button can only be created in the Railway dashboard by the repository owner: publish this service as a template and link it here.)
 - **Render** (`relay/render.yaml` blueprint), **Fly.io** (`relay/fly.toml`), plain **Docker**, or `bun relay/src/bun.ts` on any host: see [relay/README.md](relay/README.md).
+
+## Android app
+
+`apps/android` wraps the same bundle in a [Capacitor](https://capacitorjs.com) 9 shell (package
+`io.github.lordvlad.deskconversations`, app name "Desk Conversations" / "Tischgespräche" in
+`res/values{,-de}/strings.xml`, minSdk 26, Kotlin plugins in `app/src/main/java/…`). The web side lives in
+`apps/web/src/features/native-android` (bindings, `setPlatform`, engines, key provider) and
+`native-android-ui` (permissions, model manager, playback capture button, background settings); both do nothing unless
+`Capacitor.isNativePlatform()`.
+
+| Plugin | What it does |
+|---|---|
+| `NativeSpeechRecognizer` | `SpeechRecognizer` / `createOnDeviceSpeechRecognizer` (API 31+), restarts itself after every end/error, beep suppression, language-pack check + download (API 33+) |
+| `SherpaOnnxEngine` | sherpa-onnx streaming zipformer ASR plus an on-device speaker-embedding model and online clustering that feeds the attribution contract. Models are **not bundled**: after the user agrees (size + source host shown) they are downloaded into app storage, SHA-256 verified and resumable (`sherpaModels.ts`) |
+| `CapacitorHttp` as `platform.http` | no CORS, so provider tokens are minted from the stored key without a relay |
+| `GoogleStt` | native gRPC bidirectional stream to Speech-to-Text v2; sets `runtimeEnv.extra.nativeGoogleStt` |
+| `PlaybackCapture` | `AudioPlaybackCapture` through MediaProjection (Android 10+) as an audio source of kind `playback`. Apps that opt out of capture and cellular calls stay silent |
+| `ForegroundAudioService` | microphone (+ mediaProjection) foreground service with a notification, so capture survives screen-off |
+| `SecureStore` | Android Keystore (AES-256-GCM, StrongBox/TEE where available) wraps the 32-byte credential-vault key |
+| `Haptics` | vibration patterns and system effects |
+
+Cross-origin isolation (needed for `SharedArrayBuffer`) is added natively to the app's own responses, so the service
+worker is disabled inside the app. Permission prompts (microphone, notifications, screen capture) are explained in
+German or English first and requested at the moment they are needed.
+
+```sh
+bun run android:sync      # BASE_PATH=/ web build into dist-android/ (the Pages build is untouched) + cap sync
+bun run android:debug     # sync + ./gradlew assembleDebug  → apps/android/android/app/build/outputs/apk/debug/
+bun run android:test      # Kotlin unit tests (JUnit, no device)
+bun scripts/android.ts debug -PdcAbis=arm64-v8a,x86_64   # also an x86_64 build for emulators
+```
+
+Toolchain: JDK 21 (`JAVA_HOME`; the build driver falls back to a portable JDK under `/data/cache/dc/jdk`),
+Android SDK with `platforms;android-37.0` and `build-tools;36.0.0` (`ANDROID_HOME`). Gradle caches follow
+`GRADLE_USER_HOME`. Native libraries make the APK large; debug builds default to `arm64-v8a`.
+
+### Release signing (GitHub Releases)
+
+`.github/workflows/android.yml` builds on pull requests and `main` (unit tests + debug APK as a workflow artifact) and
+on `v*` tags attaches an APK to the GitHub Release. Create the release key once and store it as repository secrets
+(Settings → Secrets and variables → Actions); the repository owner does this, the workflow never creates keys:
+
+```sh
+keytool -genkeypair -v -keystore release.jks -storetype PKCS12 -alias deskconversations \
+  -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 release.jks     # → secret ANDROID_KEYSTORE_B64
+# ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS (deskconversations), ANDROID_KEY_PASSWORD (= keystore password for PKCS12)
+```
+
+Keep `release.jks` and its passwords backed up: an update must be signed with the same key. Without
+`ANDROID_KEYSTORE_B64` the tag build still succeeds but ships the **debug-signed** APK under a file name that says
+`DEBUG-SIGNED-not-for-distribution`. Version name and code come from the tag (`v1.2.3` → `1.2.3`, `1002003`).
 
 ## Architecture
 

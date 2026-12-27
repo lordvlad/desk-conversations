@@ -1,6 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import { getRuntimeEnv } from '@dc/core';
 import { createTrackSource } from '@dc/audio';
+import { createVad } from '@dc/analysis';
 import { settingsStore, transcriptStore } from '@dc/store';
 import {
   CrossTalkGate,
@@ -81,6 +82,7 @@ export async function ensureRoom(): Promise<HostRoom | undefined> {
     addSource: (handle, o) => session.addSource(handle, o),
     removeSource: (id) => session.removeSource(id),
     createGuestSource: (track, o) => createTrackSource(track, { kind: 'guest', label: o.label }),
+    createVad: (handle) => createVad(handle),
     capacity: () => {
       const cap = session.engine.capabilities(getRuntimeEnv(), settingsStore.getState().engineConfigs[session.engine.id]);
       return { trackInput: cap.trackInput, maxConcurrentSessions: cap.maxConcurrentSessions, activeSources: session.listSources().length };
