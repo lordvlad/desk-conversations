@@ -23,7 +23,7 @@ export function createKeystoreKeyProvider(deps: KeystoreProviderDeps = {}): KeyP
     const bytes = base64ToBytes(b64);
     try {
       if (bytes.byteLength !== 32) throw new Error(`Keystore vault key has ${bytes.byteLength} bytes, expected 32`);
-      return await (deps.subtle ?? crypto.subtle).importKey('raw', bytes, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      return await (deps.subtle ?? crypto.subtle).importKey('raw', bytes as Uint8Array<ArrayBuffer>, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     } finally {
       bytes.fill(0);
     }

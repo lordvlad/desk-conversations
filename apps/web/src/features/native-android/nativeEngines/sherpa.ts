@@ -91,7 +91,7 @@ export function installedAsrLanguages(installedIds: readonly string[], catalog: 
 }
 
 /** `SherpaResult` → `SttEvent`; `undefined` for empty text. `confidence` is the cosine similarity to the speaker centroid. */
-export function mapSherpaResult(r: SherpaResult): SttEvent | undefined {
+export function mapSherpaResult(r: SherpaResult): Extract<SttEvent, { type: 'interim' | 'final' }> | undefined {
   const text = r.text.trim();
   if (!text) return undefined;
   if (!r.isFinal) {

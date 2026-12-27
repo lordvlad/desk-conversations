@@ -8,5 +8,5 @@ import i18next from 'i18next';
 export function reasonMessage(code: string, fallback: string, params?: Record<string, string>): string {
   const key = `engines:reasons.${code}`;
   if (!i18next.isInitialized || !i18next.exists(key)) return fallback;
-  return (i18next.t as (k: string, o?: object) => string)(key, params);
+  return (i18next.t as unknown as (k: string, o?: object) => string)(key, params);
 }
