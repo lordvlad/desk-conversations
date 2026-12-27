@@ -27,6 +27,14 @@ export type StartSessionOptions = {
 
 export type AddSourceOptions = { participantId?: string; label?: string };
 
+/** A transcription event about to enter the transcript (times: ms since session start). */
+export type SegmentGateEvent = { sourceId: string; segId: string; text: string; final: boolean; t0: number; t1: number };
+/**
+ * Veto hook for text events, run in arrival order per source before attribution. Resolve `false` to drop the event
+ * (cross-talk duplicates from guest phones, DESIGN §5.7). Async gates delay only the source they hold.
+ */
+export type SegmentGate = (e: SegmentGateEvent) => boolean | Promise<boolean>;
+
 type SourceRuntime = {
   source: Source;
   handle: AudioSourceHandle;
@@ -62,6 +70,7 @@ export class CaptionSession {
   private paused = false;
   private stopped = false;
   private latencyEma: number | undefined;
+  private gates = new Set<SegmentGate>();
 
   private constructor(
     readonly session: Session,
@@ -138,6 +147,12 @@ export class CaptionSession {
   /** Registers a callback fired when the session stops (after sources are closed). */
   onStop(cb: () => void): void {
     this.stopCbs.push(cb);
+  }
+
+  /** Registers a segment gate (see `SegmentGate`); returns the unregister function. */
+  addSegmentGate(gate: SegmentGate): () => void {
+    this.gates.add(gate);
+    return () => void this.gates.delete(gate);
   }
 
   getHandle(sourceId: string): AudioSourceHandle | undefined {
@@ -331,6 +346,13 @@ export class CaptionSession {
       providerSpeaker: ev.providerSpeaker,
     };
     rt.chain = rt.chain.then(async () => {
+      for (const gate of this.gates) {
+        // a failing gate must never swallow captions
+        const keep = await Promise.resolve(
+          gate({ sourceId: rt.source.id, segId: id, text: ev.text, final: ev.type === 'final', t0: base.t0, t1: base.t1 }),
+        ).catch(() => true);
+        if (!keep) return;
+      }
       const res = await this.attributor.attribute({
         segment: base,
         source: rt.source,

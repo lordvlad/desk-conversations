@@ -1,0 +1,166 @@
+{
+  "title": "Gäste",
+  "bottom": {
+    "button": "Gäste",
+    "buttonCount": "Gäste ({{count}})",
+    "aria": "Gäste einladen und Verbundene verwalten"
+  },
+  "home": {
+    "invite": "Gäste per QR einladen",
+    "inviteHint": "Startet die Untertitel und zeigt dann einen QR-Code, den Gäste mit ihrem Handy scannen."
+  },
+  "panel": {
+    "title": "Gäste einladen",
+    "close": "Schließen",
+    "intro": "Gäste scannen den QR-Code mit der Handykamera. Jedes Handy wird zu einem eigenen Mikrofon, so wird jede Stimme genau erkannt und zugeordnet.",
+    "starting": "Raum wird geöffnet …",
+    "needSession": "Starte zuerst die Untertitel, dann kannst du Gäste einladen.",
+    "qrLabel": "QR-Code zum Beitreten",
+    "link": "Link zum Beitreten",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "share": "Link teilen",
+    "secretNote": "Der Link enthält das Geheimnis des Raums. Teile ihn nur mit Leuten im Raum. Er wird ungültig, sobald du die Sitzung beendest.",
+    "retry": "Erneut versuchen"
+  },
+  "signaling": {
+    "title": "Verbindungsaufbau",
+    "nostr": "Nostr-Relays",
+    "torrent": "BitTorrent-Tracker",
+    "relay": "Dein Relay",
+    "connecting": "verbindet",
+    "ready": "bereit",
+    "failed": "nicht erreichbar",
+    "allFailed": "Kein Signalisierungsdienst erreichbar, deshalb finden Gäste dieses Gerät nicht. Prüfe die Internetverbindung oder richte unter Einstellungen → Erweitert ein Relay ein.",
+    "sameWifi": "Gäste im selben WLAN verbinden sich am zuverlässigsten. Mobilfunk braucht eventuell einen TURN-Server (Einstellungen → Erweitert).",
+    "noneConfigured": "Gäste können dieses Gerät nicht finden: Öffentliche Signalisierung ist aus und kein Relay eingestellt. Schalte sie unter Einstellungen → Erweitert ein oder trage ein Relay ein."
+  },
+  "sharing": {
+    "label": "Gäste sehen",
+    "whole": "Ganze Sitzung",
+    "fromJoin": "Ab Beitritt",
+    "nothing": "Nichts",
+    "wholeHint": "Gäste lesen das Protokoll von Beginn der Sitzung an.",
+    "fromJoinHint": "Gäste sehen nur, was nach ihrem Beitritt gesagt wird.",
+    "nothingHint": "Gäste sehen „Host hat das Teilen pausiert“. Ihre Ansicht wird sofort geleert. Du kannst es jederzeit wieder einschalten."
+  },
+  "list": {
+    "title": "Gäste ({{count}})",
+    "empty": "Noch niemand beigetreten.",
+    "status": {
+      "pending": "Wartet auf Freigabe",
+      "connected": "Verbunden",
+      "disconnected": "Getrennt",
+      "denied": "Abgelehnt"
+    },
+    "mic": {
+      "mic": "Mikrofon an",
+      "muted": "Mikrofon stumm",
+      "listener": "Nur zuhören"
+    },
+    "micProblem": {
+      "trackInput": "Stimme wird nicht erkannt: Diese Engine nimmt keine Gäste-Audios an",
+      "maxSessions": "Stimme wird nicht erkannt: Sitzungslimit der Engine erreicht",
+      "engine": "Stimme wird nicht erkannt: Die Engine ließ sich nicht starten"
+    },
+    "via": "über {{transport}}"
+  },
+  "actions": {
+    "approve": "Zulassen",
+    "deny": "Ablehnen",
+    "remove": "Entfernen",
+    "forget": "Ausblenden"
+  },
+  "engine": {
+    "noTrackInput": "{{engine}} nimmt keine Gäste-Mikrofone an. Gäste können trotzdem beitreten und mitlesen, ihre Stimmen werden aber nicht erkannt. Wähle unter Einstellungen → Engines eine andere Engine.",
+    "limit": "{{engine}} schafft höchstens {{max}} parallele Sitzungen. Weitere Gäste können mitlesen, ihre Stimmen werden aber nicht erkannt.",
+    "cost": "{{count}} Quellen × {{price}}/Min. = {{total}}/Min.",
+    "costUnknown": "{{count}} Quellen, je eine Engine-Sitzung"
+  },
+  "request": {
+    "title": "{{name}} möchte beitreten",
+    "withMic": "mit Mikrofon",
+    "listener": "nur lesend",
+    "allow": "Zulassen",
+    "deny": "Ablehnen"
+  },
+  "transport": {
+    "nostr": "Nostr",
+    "torrent": "BitTorrent",
+    "relay": "Relay"
+  },
+  "advanced": {
+    "title": "Gäste (Beitritt per QR)",
+    "publicSignaling": "Öffentliche Signalisierungsserver nutzen",
+    "publicSignalingHint": "Gäste finden dieses Gerät über öffentliche Nostr-Relays und BitTorrent-Tracker. Dort laufen nur verschlüsselte Angebote durch. Schalte das aus, um nur dein Relay zu nutzen.",
+    "turnTitle": "TURN-Server",
+    "turnHint": "Nötig, wenn Gäste mobile Daten oder ein anderes Netz nutzen. Die Zugangsdaten stecken im QR-Code, nimm deshalb kurzlebige.",
+    "turnUrls": "Server-URLs",
+    "turnUrlsPlaceholder": "turn:turn.example.org:3478, turns:turn.example.org:5349",
+    "turnUsername": "Benutzername",
+    "turnCredential": "Zugangsdaten",
+    "turnAdd": "TURN-Server hinzufügen",
+    "turnRemove": "TURN-Server {{n}} entfernen",
+    "relayNote": "Relay: {{url}}",
+    "relayNone": "Kein Relay eingestellt. Trage oben eins ein, um es als Ausweichweg zu nutzen."
+  },
+  "join": {
+    "title": "Dem Gespräch beitreten",
+    "invalid": "Dieser Einladungslink ist unvollständig. Lass dir den QR-Code noch einmal zeigen.",
+    "intro": "Du trittst einem live untertitelten Gespräch bei.",
+    "name": "Dein Name",
+    "namePlaceholder": "Anna",
+    "color": "Deine Farbe",
+    "withMic": "Mit Mikrofon beitreten",
+    "listenOnly": "Nur lesend beitreten",
+    "micHint": "Das Mikrofon deines Handys wird an das Gerät des Hosts gesendet und dort in Untertitel umgewandelt. Auf deinem Handy wird nichts gespeichert.",
+    "listenHint": "Ohne Mikrofon liest du nur die Untertitel.",
+    "micDenied": "Das Mikrofon ist gesperrt. Erlaube es im Browser oder tritt nur lesend bei.",
+    "micUnavailable": "Dieses Gerät hat kein nutzbares Mikrofon. Du kannst nur lesend beitreten.",
+    "needsHttps": "Mikrofonzugriff braucht eine sichere Verbindung. Du kannst nur lesend beitreten."
+  },
+  "state": {
+    "connecting": "Verbinde …",
+    "waiting": "Warte, bis der Host dich hereinlässt …",
+    "live": "Verbunden",
+    "reconnecting": "Verbindung verloren. Verbinde neu (Versuch {{n}}) …",
+    "failed": "Verbindung zum Host nicht möglich.",
+    "failedHint": "Im selben WLAN wie der Host klappt es meistens. Hat der Host einen TURN-Server eingerichtet, muss auch der erreichbar sein.",
+    "timeoutHint": "Der Host hat nicht rechtzeitig geantwortet. Prüfe, ob sein Bildschirm an und die App geöffnet ist.",
+    "retry": "Erneut versuchen",
+    "denied": "Der Host hat dich nicht hereingelassen.",
+    "kicked": "Der Host hat dich aus dem Gespräch entfernt.",
+    "ended": "Die Sitzung ist beendet.",
+    "via": "über {{transport}}"
+  },
+  "view": {
+    "paused": "Host hat das Teilen pausiert",
+    "pausedHint": "Die Untertitel kommen zurück, sobald der Host das Teilen wieder einschaltet.",
+    "empty": "Warte auf die ersten Worte …",
+    "saved": "Der Host speichert dieses Protokoll auf seinem Gerät.",
+    "notSaved": "Der Host speichert dieses Protokoll nicht.",
+    "mute": "Mikrofon stummschalten",
+    "unmute": "Stummschaltung aufheben",
+    "muted": "Mikrofon stumm",
+    "listening": "Nur lesend",
+    "micRejected": {
+      "trackInput": "Die Sprach-Engine des Hosts nimmt dein Mikrofon nicht an. Du kannst weiter mitlesen.",
+      "maxSessions": "Die Sprach-Engine des Hosts hat keinen freien Platz für dein Mikrofon. Du kannst weiter mitlesen.",
+      "engine": "Der Host konnte dein Mikrofon nicht erkennen lassen. Du kannst weiter mitlesen."
+    },
+    "appearance": "Textdarstellung",
+    "leave": "Verlassen",
+    "leaveTitle": "Gespräch verlassen?",
+    "leaveBody": "Dein Mikrofon wird beendet. Auf deinem Handy bleibt nichts, außer du speicherst eine Kopie.",
+    "leaveConfirm": "Verlassen",
+    "cancel": "Bleiben"
+  },
+  "ended": {
+    "title": "Die Sitzung ist beendet",
+    "body": "Auf deinem Handy bleibt nichts gespeichert, außer du speicherst eine Kopie.",
+    "saveCopy": "Kopie speichern",
+    "saveFailed": "Speichern fehlgeschlagen: {{message}}",
+    "close": "Schließen",
+    "noCopy": "Nichts zu speichern."
+  }
+}

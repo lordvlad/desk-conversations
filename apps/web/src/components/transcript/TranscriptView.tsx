@@ -83,6 +83,7 @@ function LiveAnnouncer() {
       const len = s.timeline.length;
       if (len < seen) {
         pending.clear();
+        setItems([]);
         seen = len;
         return;
       }

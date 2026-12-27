@@ -9,3 +9,4 @@ export { registerSessionHook, sessionHooks, type SessionHookDef } from '../sessi
 export { registerEngine } from '@dc/engines';
 export { registerAttributorFactory } from '@dc/analysis';
 export { useTranscript, useSettings, useSessionStatus, useRoster } from '../state/hooks';
+export * from './guests';
