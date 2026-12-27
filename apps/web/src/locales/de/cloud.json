@@ -31,5 +31,46 @@
       "scope": "Bei der Anmeldung wurde die Cloud-Platform-Berechtigung nicht erteilt, die diese Engine braucht.",
       "failed": "Die Anmeldung ist fehlgeschlagen. Prüfe die Client-ID und die autorisierte Adresse in der Google Cloud Console."
     }
+  },
+  "credentials": {
+    "title": "Zugangsschlüssel",
+    "stored": "Ein Schlüssel ist verschlüsselt auf diesem Gerät gespeichert (gespeichert {{date}}).",
+    "storedOauth": "Ein Anmelde-Token ist verschlüsselt auf diesem Gerät gespeichert.",
+    "none": "Noch kein Schlüssel gespeichert.",
+    "save": "Schlüssel speichern",
+    "cancel": "Abbrechen",
+    "replace": "Schlüssel ersetzen",
+    "remove": "Schlüssel entfernen",
+    "saved": "Gespeichert. Der Schlüssel liegt verschlüsselt im Schlüsseltresor.",
+    "removed": "Schlüssel entfernt.",
+    "missing": "Gib zuerst den Schlüssel ein.",
+    "saveFailed": "Der Schlüsseltresor konnte nicht aktualisiert werden. Prüfe Einstellungen → Schlüsseltresor.",
+    "vaultCancelled": "Nicht gespeichert: Der Schlüsseltresor bleibt gesperrt.",
+    "encryptionNote": "Der Schlüssel wird verschlüsselt in diesem Browser gespeichert und nur an den gewählten Anbieter gesendet."
+  },
+  "test": {
+    "title": "Verbindungstest",
+    "button": "Verbindung testen",
+    "hint": "Spielt 5 s Beispielton an den Anbieter und misst die Verzögerung. Die Nutzung wird vom Anbieter berechnet.",
+    "running": "Teste …",
+    "okTitle": "Verbindung funktioniert",
+    "connected": "Nach {{seconds}} s verbunden.",
+    "firstText": "Erster Text nach {{seconds}} s.",
+    "noText": "Verbunden, aber das Beispiel ergab keinen Text. Prüfe Sprache und Modell-Einstellungen.",
+    "failTitle": "Test fehlgeschlagen"
+  },
+  "cost": {
+    "label": "Preis",
+    "single": "Etwa {{price}} pro Minute ({{hour}} pro Stunde).",
+    "multi_one": "{{count}} Quelle × {{price}}/min = {{total}}/min ({{hour}} pro Stunde).",
+    "multi_other": "{{count}} Quellen × {{price}}/min = {{total}}/min ({{hour}} pro Stunde)."
+  },
+  "errors": {
+    "auth": "Der Anbieter hat die Zugangsdaten abgelehnt. Prüfe den Schlüssel unter Einstellungen → Engines.",
+    "no-credentials": "Für diese Engine ist kein Schlüssel hinterlegt. Trage ihn unter Einstellungen → Engines ein.",
+    "connect-failed": "Der Anbieter ist nicht erreichbar. Prüfe die Verbindung; ich versuche es erneut.",
+    "vault-locked": "Der Schlüsseltresor ist gesperrt. Entsperre ihn, um diese Engine zu nutzen.",
+    "quota": "Das Kontingent oder Ratelimit des Anbieters ist erschöpft.",
+    "oauth-signin-required": "Deine Microsoft-Anmeldung ist abgelaufen. Melde dich unter Einstellungen → Engines neu an."
   }
 }

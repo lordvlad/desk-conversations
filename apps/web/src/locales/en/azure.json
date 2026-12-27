@@ -1,0 +1,67 @@
+{
+  "label": "Azure Speech",
+  "description": "Microsoft's cloud speech recognition with live partial text, word times and speaker labels. Use a Speech resource key or sign in with Microsoft Entra ID.",
+  "privacy": "Audio is streamed to Microsoft Azure ({{host}}, region {{region}}) for transcription.",
+  "config": {
+    "authMode": "Sign-in method",
+    "authModeHint": "key: a key of your Speech resource. entra: sign in with Microsoft Entra ID (needs your own app registration and the custom-domain endpoint).",
+    "region": "Region",
+    "regionHint": "Region of your Speech resource, for example westeurope. Not needed when an endpoint is set.",
+    "diarize": "Speaker labels",
+    "diarizeHint": "Uses Azure real-time diarization (conversation transcription). Billed as an add-on; sessions are limited to 240 minutes.",
+    "endpoint": "Endpoint",
+    "endpointHint": "Custom-domain endpoint of the resource, for example https://my-speech.cognitiveservices.azure.com/. Required for Entra ID.",
+    "tenantId": "Tenant ID",
+    "tenantIdHint": "Your Microsoft Entra tenant (directory) ID or domain. Entra ID only.",
+    "clientId": "Application (client) ID",
+    "clientIdHint": "Client ID of your own single-page-application registration with the redirect URI shown below. Entra ID only.",
+    "resourceId": "Speech resource ID",
+    "resourceIdHint": "Full Azure resource ID. Only for the older aad# token format; leave empty for the standard path.",
+    "authority": "Authority (advanced)",
+    "authorityHint": "Replaces https://login.microsoftonline.com/<tenant>, for sovereign clouds and test servers.",
+    "segmentationSilenceMs": "Phrase silence (ms, advanced)",
+    "segmentationSilenceMsHint": "Silence that ends a phrase. Leave empty for the service default."
+  },
+  "credentials": {
+    "apiKey": "Azure Speech key",
+    "apiKeyHint": "Key 1 or 2 of your Speech resource (Azure portal → Keys and Endpoint). Use a resource with a spending limit."
+  },
+  "pricing": {
+    "note": "Indicative list price: real-time speech-to-text per audio hour, plus the diarization add-on when speaker labels are on. Check azure.microsoft.com/pricing/details/speech."
+  },
+  "signin": {
+    "title": "Microsoft sign-in",
+    "intro": "Sign in with the Microsoft account that has the Cognitive Services Speech User role on your Speech resource. The token stays on this device, encrypted, and expires after about an hour.",
+    "missing": "Fill in these settings first: {{fields}}.",
+    "field": {
+      "tenantId": "Tenant ID",
+      "clientId": "Application (client) ID",
+      "endpoint": "Endpoint"
+    },
+    "redirectTitle": "Redirect URIs to register in your app registration (platform: Single-page application):",
+    "signedOut": "Not signed in.",
+    "signedIn": "Signed in. The token is valid until {{date}}.",
+    "expired": "The saved sign-in has expired. Sign in again to use Azure Speech.",
+    "signIn": "Sign in with Microsoft",
+    "signInAgain": "Sign in again",
+    "signOut": "Sign out",
+    "working": "Finishing the Microsoft sign-in…",
+    "done": "Signed in with Microsoft.",
+    "failed": "The Microsoft sign-in failed: {{message}}",
+    "storeFailed": "Signed in, but the token could not be saved because the key vault stayed locked. Sign in again after unlocking it.",
+    "starting": "Opening the Microsoft sign-in page…"
+  },
+  "errors": {
+    "no-credentials": "Enter your Azure Speech key in the engine settings first (or switch to Microsoft sign-in).",
+    "auth": "Azure Speech rejected the credentials. Check the key, the region and that the key belongs to this resource.",
+    "forbidden": "Azure Speech denied access. Check the role assignment or the network rules of the resource.",
+    "bad-request": "Azure Speech rejected the request. Check the language and the settings of this engine.",
+    "bad-config": "The Azure Speech settings are incomplete: {{message}}",
+    "quota": "The Azure Speech quota or concurrency limit is reached. Try again later or use fewer sources.",
+    "connection-failed": "Couldn't reach Azure Speech. Check your connection and the region or endpoint settings.",
+    "connect-failed": "Couldn't start Azure Speech: {{message}}",
+    "sdk-load-failed": "The Azure Speech component couldn't be loaded. Check your connection and try again.",
+    "oauth-expired": "The Microsoft sign-in token expired. Reconnecting.",
+    "oauth-signin-required": "Your Microsoft sign-in has expired. Sign in again in Settings → Engines."
+  }
+}

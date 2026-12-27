@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mantineSchemeFor } from './appearance/cssVars';
 import { useResolvedTheme } from './appearance/runtime';
-import { RouteOutlet, navigate } from './ext';
+import { RouteOutlet, appHosts, navigate } from './ext';
 import { UpdateNotice } from './components/UpdateNotice';
 
 const theme = createTheme({
@@ -23,6 +23,11 @@ function NotFound() {
   );
 }
 
+/** App-wide hosts (`registerAppHost`): dialogs and other UI that can appear on any screen. */
+function AppHosts() {
+  return appHosts.useItems().map(({ id, component: Host }) => <Host key={id} />);
+}
+
 export function App() {
   const resolved = useResolvedTheme();
   return (
@@ -31,6 +36,7 @@ export function App() {
         <Suspense fallback={null}>
           <RouteOutlet fallback={<NotFound />} />
         </Suspense>
+        <AppHosts />
         <UpdateNotice />
       </div>
     </MantineProvider>

@@ -13,11 +13,12 @@ import { errorMessage } from './status';
 function ErrorBanner() {
   const { t } = useTranslation(['live', 'errors']);
   const error = useSessionStatus((s) => s.error);
+  const engineId = useSessionStatus((s) => s.engineId);
   const [dismissed, setDismissed] = useState<string>();
   if (!error) return null;
   const id = `${error.scope}:${error.code}:${error.message}`;
   if (!error.fatal && dismissed === id) return null;
-  const ref = errorMessage(error, (key) => i18next.exists(key));
+  const ref = errorMessage(error, (key) => i18next.exists(key), engineId);
   const message = t(ref.key as 'errors:engine.unknown', ref.params);
   return error.fatal ? (
     <LiveBanner

@@ -1,5 +1,6 @@
 import { registerEngine } from '@dc/engines';
 import { settingsStore, transcriptStore } from '@dc/store';
+import { vaultManager } from './vault';
 import { getActiveSession, sessionStatusStore } from './session';
 import { rosterStore } from './state/roster';
 
@@ -13,5 +14,5 @@ export function installDebugHandle(): void {
   } catch {
     return;
   }
-  Object.assign(window, { __dc: { transcriptStore, settingsStore, sessionStatusStore, rosterStore, getActiveSession, registerEngine } });
+  Object.assign(window, { __dc: { transcriptStore, settingsStore, sessionStatusStore, rosterStore, getActiveSession, registerEngine, vault: vaultManager } });
 }

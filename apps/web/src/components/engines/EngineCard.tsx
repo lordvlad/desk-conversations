@@ -8,6 +8,7 @@ import { settingsStore } from '@dc/store';
 import { engineCardExtras } from '../../ext/settings';
 import { useSettings } from '../../state/hooks';
 import { CapabilityBadgeChip } from './badges';
+import { CostLine } from './CostLine';
 import { languageSummary, supportsLanguage } from './engineInfo';
 import { hasConfigFields, resolveConfig, type EngineConfig } from './schema';
 import { SchemaForm } from './SchemaForm';
@@ -37,17 +38,23 @@ export function EngineCard({ engine, env, language }: EngineCardProps) {
   const id = `dc-engine-${engine.id}`;
 
   const text = (key: string, fallback: string): string => (i18n.exists(`engines:${key}`) ? tr(key) : fallback);
-  const label = text(`${engine.id}.label`, engine.label);
-  const description = text(`${engine.id}.description`, '');
+  // engines may ship their own i18n namespace (`<engineId>.json` with `label`, `description`, …)
+  const own = (key: string, fallback: string): string => (i18n.exists(`${engine.id}:${key}`) ? tr(`${engine.id}:${key}`) : fallback);
+  const label = own('label', text(`${engine.id}.label`, engine.label));
+  const description = own('description', text(`${engine.id}.description`, ''));
   const privacyKey = engine.privacyKey ? engine.privacyKey.replace(/^engines:/, '') : `${engine.id}.privacy`;
-  const privacy = text(privacyKey, t('privacy.generic'));
+  const dynamicPrivacy = engine.privacy?.(config);
+  const privacy =
+    dynamicPrivacy && i18n.exists(dynamicPrivacy.key)
+      ? tr(dynamicPrivacy.key, dynamicPrivacy.params)
+      : own('privacy', text(privacyKey, t('privacy.generic')));
   const reasonText = (r: { code: string; message: string }) =>
     i18n.exists(`engines:reasons.${r.code}`) ? tr(`reasons.${r.code}`, { engine: label }) : r.message;
 
   const summary = languageSummary(cap.languages);
   const languageOk = supportsLanguage(cap.languages, language);
   const showLocalPack = engine.id === 'webspeech' && env.speechRecognition.onDevice && config.processLocally === true;
-  const visibleExtras = compat.ok ? extras.filter((x) => !x.engineIds || x.engineIds.includes(engine.id)) : [];
+  const visibleExtras = compat.ok ? extras.filter((x) => (!x.engineIds || x.engineIds.includes(engine.id)) && (x.visible?.(engine, config) ?? true)) : [];
   const configurable = compat.ok && hasConfigFields(engine.configSchema);
 
   const saveConfig = (next: EngineConfig) => {
@@ -90,6 +97,7 @@ export function EngineCard({ engine, env, language }: EngineCardProps) {
               {privacy}
             </Text>
           </Group>
+          {compat.ok && <CostLine engine={engine} config={config} />}
           {!compat.ok &&
             compat.reasons.map((r) => (
               <Alert key={r.code} color="orange" variant="light" icon={<IconInfoCircle aria-hidden="true" />} p="xs">

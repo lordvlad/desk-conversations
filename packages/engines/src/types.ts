@@ -65,9 +65,40 @@ export type OpenOptions = {
   config?: Record<string, unknown>;
 };
 
+/** One input of the generic credential editor (engine card). `key: 'apiKey'` maps to `Credential.apiKey`, any other key to `Credential.extra[key]`. */
+export type EngineCredentialField = {
+  key: string;
+  kind: 'secret' | 'text';
+  /** namespace-qualified i18n keys, e.g. `deepgram:credentials.apiKey` */
+  labelKey: string;
+  descriptionKey?: string;
+  placeholder?: string;
+  required?: boolean;
+};
+
+/** Indicative list price (USD per audio minute and source). Shown on the card and multiplied by the source count for guests. */
+export type EnginePricing = {
+  perMinuteUsd: number;
+  /** namespace-qualified i18n key explaining what the price covers (add-ons, tier) */
+  noteKey?: string;
+};
+
+/** "Where audio goes" statement: namespace-qualified i18n key plus interpolation params (e.g. the endpoint host). */
+export type EnginePrivacy = { key: string; params?: Record<string, string> };
+
 export interface SttEngine {
   id: string;
   label: string;
+  /** API-key style credentials the engine needs; the generic credential editor renders them (stored encrypted in the vault). */
+  credentialFields?: EngineCredentialField[];
+  /** `false` = for this config no stored key is used (e.g. Azure with Entra sign-in), so the card hides the key editor; default `true` */
+  usesStoredKey?(config?: Record<string, unknown>): boolean;
+  /** `true` = the engine card shows the 5 s loopback *Test* button (credentials + latency check against the real service). */
+  loopbackTest?: boolean;
+  /** price hint per audio minute and source for the current config; `undefined` = unknown/free */
+  pricing?(config?: Record<string, unknown>): EnginePricing | undefined;
+  /** where the audio goes for the current config (overrides the static `privacyKey`) */
+  privacy?(config?: Record<string, unknown>): EnginePrivacy;
   /** one-line "where does audio go" statement key for the engine card (i18n key in `engines`), e.g. `webspeech.privacy` */
   privacyKey?: string;
   /** `config` lets engines report e.g. offline=true only when `processLocally` is enabled */

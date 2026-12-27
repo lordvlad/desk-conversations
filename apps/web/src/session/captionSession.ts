@@ -2,9 +2,10 @@ import { newId, getRuntimeEnv, type Participant, type Segment, type Session, typ
 import { createMicSource, type AudioSourceHandle } from '@dc/audio';
 import { createAttributor, type Attributor } from '@dc/analysis';
 import { buildVocabulary, getEngine, type SttEngine, type SttEvent, type SttSession } from '@dc/engines';
-import { SessionRecorder, getCredential, settingsStore, transcriptStore } from '@dc/store';
+import { SessionRecorder, VaultError, getCredential, settingsStore, transcriptStore } from '@dc/store';
 import { sessionHooks } from './hooks';
 import { sessionStatusStore, resetSessionStatus, type SourceState } from './status';
+import { i18next } from '../i18n';
 import { primaryParticipantId } from '../state/roster';
 
 export class CaptureError extends Error {
@@ -264,7 +265,16 @@ export class CaptionSession {
   private async openEngine(rt: SourceRuntime): Promise<void> {
     const { userTerms } = settingsStore.getState();
     const vocabulary = buildVocabulary({ participants: this.opts.participants, userTerms });
-    const credentials = (await getCredential(this.engine.id)) ?? { kind: 'none' as const };
+    let credentials;
+    try {
+      credentials = (await getCredential(this.engine.id)) ?? { kind: 'none' as const };
+    } catch (e) {
+      if (!(e instanceof VaultError) || e.code !== 'no-key') throw e;
+      // locked vault, unlock cancelled: fail the start with a localized message instead of an unhandled rejection
+      const message = i18next.t('vault:errors.locked');
+      this.fail(rt, { code: 'vault-locked', message, fatal: true });
+      throw new CaptureError('vault-locked', message);
+    }
     try {
       rt.engineSession = await this.engine.open({
         source: rt.handle,

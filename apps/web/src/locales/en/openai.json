@@ -1,0 +1,47 @@
+{
+  "label": "OpenAI Realtime transcription",
+  "description": "Live captions from OpenAI's streaming speech models. Needs your own OpenAI API key; no speaker labels.",
+  "privacy": {
+    "default": "Audio of the sentences you speak is streamed to OpenAI ({{host}}, USA) for transcription. Silence isn't sent.",
+    "custom": "Audio of the sentences you speak is streamed to your own endpoint ({{host}}) for transcription. Silence isn't sent."
+  },
+  "config": {
+    "model": "Model",
+    "modelHint": "gpt-live-transcribe shows text while you speak. gpt-transcribe is cheaper but shows text only after each sentence. The gpt-4o models are deprecated and shut down on 26 Feb 2027.",
+    "delay": "Latency vs. accuracy",
+    "delayHint": "Only for gpt-live-transcribe. Low shows text quickly; higher values wait for more context and make fewer mistakes.",
+    "authMode": "Authentication",
+    "authModeHint": "ephemeral: a short-lived client secret is requested with your key for every connection. direct: your key is used for the connection itself (also the fallback if the secret can't be requested).",
+    "silenceMs": "Pause that ends a sentence (ms)",
+    "silenceMsHint": "How long you have to be silent before the current sentence is finished. 300 to 3000 ms.",
+    "maxTurnSeconds": "Longest sentence (seconds)",
+    "maxTurnSecondsHint": "Speech without a pause is cut into parts of this length. 5 to 60 seconds.",
+    "endpoint": "Custom endpoint",
+    "endpointHint": "For a gateway or compatible service, e.g. wss://gateway.example.org/v1/realtime. Leave as is to use OpenAI directly."
+  },
+  "credentials": {
+    "apiKey": "OpenAI API key",
+    "apiKeyHint": "Create a key at platform.openai.com under API keys. Use a project key with a spend limit, not your admin key."
+  },
+  "pricing": {
+    "note": "OpenAI bills realtime transcription per minute of audio sent. Only speech is sent, so quiet stretches cost nothing.",
+    "noteLegacy": "Estimate: OpenAI bills the gpt-4o transcription models per token; this is OpenAI's per-minute estimate. Only speech is sent."
+  },
+  "errors": {
+    "no-credentials": "Enter your OpenAI API key in the engine settings first.",
+    "auth": "OpenAI rejected the API key. Check that it is correct, active and allowed to use the Realtime API.",
+    "quota": "Your OpenAI account has no credit or has reached its spending limit.",
+    "rate-limit": "OpenAI says you're sending too much right now. Some speech may be missing.",
+    "model-not-available": "Your OpenAI project can't use the selected model. Pick another model in the engine settings.",
+    "invalid-request": "OpenAI rejected the transcription settings: {{message}}",
+    "invalid-endpoint": "The custom endpoint isn't a valid address. Use something like wss://gateway.example.org/v1/realtime.",
+    "connect-failed": "Couldn't connect to OpenAI. Check your network and endpoint settings.",
+    "connection-closed": "The connection to OpenAI was interrupted. Reconnecting.",
+    "session-expired": "The OpenAI session reached its time limit. Reconnecting.",
+    "server-error": "OpenAI had a server problem. Reconnecting.",
+    "rejected": "OpenAI closed the connection and refuses to continue. Check your key and project settings.",
+    "provider-error": "OpenAI reported a problem: {{message}}",
+    "transcription-failed": "One sentence couldn't be transcribed and was skipped.",
+    "unsupported": "This browser can't open WebSocket connections."
+  }
+}

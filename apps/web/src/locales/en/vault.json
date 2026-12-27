@@ -1,0 +1,135 @@
+{
+  "title": "Key vault",
+  "description": "How your API keys and voiceprints are protected",
+  "status": {
+    "heading": "Current protection",
+    "protection": "Protection",
+    "mode": {
+      "passkey": "Passkey",
+      "passphrase": "Passphrase",
+      "local": "This device only"
+    },
+    "state": {
+      "unlocked": "Unlocked",
+      "locked": "Locked"
+    },
+    "unlockedSince": "Unlocked since {{time}}",
+    "lockNow": "Lock now",
+    "unlock": "Unlock…",
+    "lockHint": "Locking only forgets the key in memory. A running session keeps working.",
+    "localNote": "This protection is always open, so there is nothing to lock."
+  },
+  "protection": {
+    "heading": "Choose protection",
+    "intro": "Stored API keys and voiceprints are always encrypted. This decides where the encryption key comes from. Changing it re-encrypts everything in one step; if anything fails, nothing changes.",
+    "active": "Active",
+    "passkey": {
+      "title": "Passkey",
+      "description": "The key comes from a passkey on this device or your security key (WebAuthn). You unlock with your fingerprint, face, or PIN. Nothing to remember.",
+      "setup": "Set up passkey",
+      "replace": "Use a new passkey",
+      "unknown": "Your browser can't tell in advance whether your passkey supports this. We check when you set it up.",
+      "unsupported": "This browser or device can't use passkeys for this."
+    },
+    "passphrase": {
+      "title": "Passphrase",
+      "description": "The key is derived from a passphrase you type to unlock. It is never stored.",
+      "current": "Current passphrase",
+      "new": "New passphrase",
+      "confirm": "Repeat new passphrase",
+      "hint": "At least {{min}} characters. It can't be recovered: if you forget it, you have to erase the vault.",
+      "set": "Set passphrase",
+      "change": "Change passphrase",
+      "mismatch": "The two passphrases are different."
+    },
+    "local": {
+      "title": "This device only",
+      "description": "The key is kept in this browser profile and never asks for anything. Convenient, but less protected.",
+      "ack": "I understand: keys are stored encrypted, but the key itself lives unprotected in this browser profile. Anyone with access to this profile can read them.",
+      "use": "Use this device only",
+      "ackedAt": "Acknowledged on {{date}}"
+    }
+  },
+  "idle": {
+    "heading": "Automatic lock",
+    "label": "Lock after inactivity",
+    "hint": "Also applies when this tab stays hidden for that long.",
+    "disabled": "Not needed with “This device only”: that key can't be locked.",
+    "never": "Never",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes"
+  },
+  "credentials": {
+    "heading": "Stored keys",
+    "empty": "No keys are stored.",
+    "engine": "Engine",
+    "kind": "Type",
+    "created": "Saved",
+    "expires": "Expires",
+    "noExpiry": "–",
+    "actions": "Actions",
+    "delete": "Delete",
+    "deleteLabel": "Delete the key of {{engine}}",
+    "kinds": {
+      "apiKey": "API key",
+      "oauth": "Sign-in token"
+    }
+  },
+  "danger": {
+    "heading": "Delete",
+    "deleteAll": {
+      "button": "Delete all keys",
+      "title": "Delete all keys?",
+      "confirm": "All stored API keys and sign-in tokens are deleted. Voiceprints and the protection setting are kept.",
+      "done": "All keys were deleted."
+    },
+    "erase": {
+      "hint": "Can't unlock?",
+      "button": "Forgot passphrase? Erase vault",
+      "title": "Erase the vault?",
+      "confirm": "This permanently deletes all stored keys AND all voiceprints, and resets protection to “This device only”. It can't be undone.",
+      "confirmButton": "Erase everything",
+      "done": "The vault was erased."
+    }
+  },
+  "unlock": {
+    "title": "Unlock the key vault",
+    "passphraseHint": "Enter your passphrase to use your stored keys and voiceprints.",
+    "passphraseLabel": "Passphrase",
+    "submit": "Unlock",
+    "passkeyHint": "Confirm with your passkey to use your stored keys and voiceprints.",
+    "usePasskey": "Use passkey",
+    "cancel": "Cancel",
+    "forgot": "Forgot it? You can erase the vault in Settings → Key vault."
+  },
+  "ack": {
+    "title": "Keys live in this browser profile",
+    "body": "Keys are stored encrypted, but the key itself lives in this browser profile. Anyone with access to this profile can read them.",
+    "hint": "For stronger protection, choose a passkey or a passphrase in Settings → Key vault.",
+    "confirm": "Acknowledge",
+    "cancel": "Cancel"
+  },
+  "feedback": {
+    "passphraseSet": "Passphrase set. Your keys are re-encrypted.",
+    "passphraseChanged": "Passphrase changed.",
+    "passkeySet": "Passkey set up. Your keys are re-encrypted.",
+    "localSet": "Protection switched to this device only.",
+    "locked": "Vault locked.",
+    "working": "Working…"
+  },
+  "errors": {
+    "locked": "The key vault is locked. Unlock it to use your stored keys, then start again.",
+    "passphrase-too-short": "The passphrase is too short.",
+    "wrong-passphrase": "That passphrase is wrong.",
+    "wrong-mode": "This doesn't match the current protection. Reload the page and try again.",
+    "ack-required": "Please confirm that you understand the risk first.",
+    "passkey-unsupported": "This passkey or browser can't be used here (it lacks the needed WebAuthn PRF support). Nothing was changed.",
+    "passkey-cancelled": "The passkey prompt was dismissed or timed out. Nothing was changed.",
+    "passkey-failed": "The passkey didn't work. Nothing was changed.",
+    "reseal-failed": "A stored item couldn't be re-encrypted. Nothing was changed. Delete the unreadable keys, or erase the vault, and try again.",
+    "reseal-conflict": "Stored keys changed in another tab. Nothing was changed. Try again.",
+    "bad-meta": "The vault settings are damaged. You can erase the vault and start over.",
+    "storage-failed": "The vault settings couldn't be saved. Nothing was changed.",
+    "unknown": "Something went wrong. Nothing was changed."
+  }
+}
