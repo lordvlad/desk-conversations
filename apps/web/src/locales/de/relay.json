@@ -1,0 +1,23 @@
+{
+  "title": "Relay-Server (optional)",
+  "intro": "Ein kleiner Server, den du selbst betreibst. Du brauchst ihn nur für Google Speech-to-Text und als Ausweg, wenn ein Anbieter direkte Anfragen aus dem Browser blockiert oder die öffentlichen Gast-Verbindungen in deinem Netz gesperrt sind. Er speichert weder Schlüssel noch Audio.",
+  "deployLink": "So richtest du einen ein",
+  "urlLabel": "Relay-Adresse",
+  "urlHint": "Zum Beispiel https://mein-relay.example.com. Leer lassen, um kein Relay zu nutzen.",
+  "urlInvalid": "Das ist keine gültige Webadresse. Nimm zum Beispiel https://mein-relay.example.com.",
+  "test": "Verbindung testen",
+  "target": { "bun": "Bun-Server", "workers": "Cloudflare Workers" },
+  "result": {
+    "ok": "Mit dem Relay verbunden ({{target}}, {{ms}} ms)",
+    "tokens": "Token-Austausch für: {{list}}",
+    "roomsOk": "Gast-Räume: Eine Testverbindung hat funktioniert.",
+    "roomsFailed": "Gast-Räume: Die Testverbindung ist fehlgeschlagen. Ein Proxy dazwischen blockiert vielleicht WebSockets.",
+    "googleOk": "Google Speech-to-Text: verfügbar.",
+    "googleNo": "Google Speech-to-Text: auf diesem Relay nicht verfügbar (es braucht den Bun-Server, nicht Cloudflare Workers).",
+    "failedTitle": "Dieses Relay lässt sich nicht nutzen",
+    "unreachable": "Das Relay ist nicht erreichbar. Prüfe die Adresse, deine Verbindung und ob die Adresse dieser App in den erlaubten Origins des Relays steht.",
+    "not-relay": "Die Adresse antwortet, sieht aber nicht nach einem Relay dieser App aus.",
+    "http-error": "Das Relay antwortet mit einem Fehler (HTTP {{status}}).",
+    "invalid-url": "Das ist keine gültige Webadresse."
+  }
+}

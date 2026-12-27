@@ -190,7 +190,7 @@ describe('AssemblyAI engine against a mock server', () => {
     });
     const { session, done } = await openEngine(e, source, { credentials: { kind: 'apiKey', apiKey: 'secret-key' } });
     await until(() => mock.sockets.length === 1);
-    expect(mock.tokenRequests[0]).toEqual({ auth: 'relay', body: { region: 'global', expiresInSeconds: 60, apiKey: 'secret-key' } });
+    expect(mock.tokenRequests[0]).toEqual({ auth: 'relay', body: { expiresInSeconds: 60, apiKey: 'secret-key' } });
     expect(new URL(mock.wsUrls[0]!).searchParams.get('token')).toBe('relay-token');
     await session.close();
     await done;

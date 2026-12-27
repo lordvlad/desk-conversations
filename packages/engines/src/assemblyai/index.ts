@@ -130,7 +130,7 @@ export function createAssemblyAiEngine(deps: AssemblyAiDeps = {}): SttEngine & K
     });
 
   return {
-    testKey: (apiKey, signal) => mint(apiKey, { region: 'global', expiresInSeconds: 60 }, signal),
+    testKey: (apiKey, signal) => mint(apiKey, { expiresInSeconds: 60 }, signal),
     id: 'assemblyai',
     label: 'AssemblyAI',
     privacyKey: 'assemblyai.privacy',
@@ -171,7 +171,8 @@ export function createAssemblyAiEngine(deps: AssemblyAiDeps = {}): SttEngine & K
         signal: o.signal,
         maxSessionMinutes: 175,
         async connect({ emit, closed }) {
-          const minted = await mint(apiKey, { region, expiresInSeconds: 60 }, o.signal);
+          // the relay only knows the two data zones; "global" is the default and is not sent
+          const minted = await mint(apiKey, { ...(region === 'global' ? {} : { region }), expiresInSeconds: 60 }, o.signal);
           const q = new URLSearchParams({
             token: minted.token,
             sample_rate: String(SAMPLE_RATE),

@@ -1,5 +1,5 @@
 /** Float32 [-1, 1] → PCM16 little-endian bytes (what every cloud engine in this folder sends). */
-export function floatToPcm16(pcm: Float32Array): Uint8Array {
+export function floatToPcm16(pcm: Float32Array): Uint8Array<ArrayBuffer> {
   const out = new Uint8Array(pcm.length * 2);
   const view = new DataView(out.buffer);
   for (let i = 0; i < pcm.length; i++) {
@@ -22,7 +22,7 @@ export class PcmChunker {
 
   constructor(
     private readonly samplesPerChunk: number,
-    private readonly onChunk: (pcm16: Uint8Array, startSample: number) => void,
+    private readonly onChunk: (pcm16: Uint8Array<ArrayBuffer>, startSample: number) => void,
   ) {
     this.buf = new Float32Array(samplesPerChunk);
   }

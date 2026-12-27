@@ -1,0 +1,12 @@
+node_modules
+**/*.test.ts
+src/worker.ts
+src/workers
+src/google/mock-speech-server.ts
+wrangler.toml
+Dockerfile
+.dockerignore
+railway.json
+render.yaml
+fly.toml
+README.md

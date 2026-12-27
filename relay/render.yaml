@@ -1,0 +1,14 @@
+# Render Blueprint for deskconv-relay. Render reads Docker paths relative to `rootDir`.
+# Point the Blueprint at this file (relay/render.yaml) or copy it to the repo root.
+services:
+  - type: web
+    name: deskconv-relay
+    runtime: docker
+    rootDir: relay
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://lordvlad.github.io

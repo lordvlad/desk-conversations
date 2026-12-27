@@ -124,7 +124,7 @@ describe('Speechmatics engine against a mock server', () => {
       vocabulary: ['Anna'],
       config: { maxSpeakers: 4, maxDelay: 2 },
     });
-    await until(() => mock.sockets.length === 1);
+    await until(() => mock.messages.length >= 1);
     expect(mock.keyRequests[0]).toEqual({ auth: 'Bearer sm-key', body: { ttl: 60 } });
     expect(new URL(mock.urls[0]!).searchParams.get('jwt')).toBe('jwt-123');
     expect(mock.messages[0]).toEqual({
@@ -135,6 +135,7 @@ describe('Speechmatics engine against a mock server', () => {
         diarization: 'speaker', speaker_diarization_config: { max_speakers: 4 }, additional_vocab: [{ content: 'Anna' }],
       },
     });
+    await until(() => events.some((e) => e.type === 'status' && e.state === 'live'));
     source.feed(100);
     await until(() => mock.audio.length >= 5);
     expect(mock.audio.every((n) => n === 640)).toBe(true);

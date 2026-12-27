@@ -46,7 +46,7 @@ describe('checkRelay', () => {
   let mode: 'relay' | 'html' | 'broken' = 'relay';
   beforeEach(() => {
     mode = 'relay';
-    server = Bun.serve({
+    server = Bun.serve<undefined>({
       port: 0,
       fetch(req, srv) {
         const url = new URL(req.url);
@@ -58,7 +58,7 @@ describe('checkRelay', () => {
         if (url.pathname.startsWith('/room/') && srv.upgrade(req)) return undefined;
         return new Response('no', { status: 404 });
       },
-      websocket: { message() {} },
+      websocket: { open() {}, message() {} },
     });
   });
   afterEach(() => void server.stop(true));

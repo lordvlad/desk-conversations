@@ -1,9 +1,10 @@
 import { Button, Divider, Group, Select, Stack, Switch, Text, Textarea, Title } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { listAudioInputs, type AudioInputDevice } from '@dc/audio';
 import { settingsStore, type AudioSettings } from '@dc/store';
+import { advancedBlocks } from '../../ext/settings';
 import { useSettings } from '../../state/hooks';
 import { DEFAULT_DEVICE, deviceOptions } from './audioDevices';
 import { Diagnostics } from './Diagnostics';
@@ -151,12 +152,19 @@ function VocabularyBlock() {
 }
 
 export function AdvancedSection() {
+  const blocks = advancedBlocks.useItems();
   return (
     <Stack gap="xl">
       <AudioBlock />
       <Divider />
       <VocabularyBlock />
       <Divider />
+      {blocks.map((b) => (
+        <Fragment key={b.id}>
+          <b.component />
+          <Divider />
+        </Fragment>
+      ))}
       <Diagnostics />
     </Stack>
   );

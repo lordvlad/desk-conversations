@@ -107,7 +107,7 @@ describe('Google engine over the relay proxy', () => {
   test('sends the start frame (token in the frame, not the URL), streams PCM16, maps results, stops with a stop frame', async () => {
     const source = new FakeSource();
     const { session, events, done } = await openEngine(engine(), source, { credentials: creds, config: cfg, language: 'de-DE', vocabulary: ['Anna'] });
-    await until(() => mock.sockets.length === 1);
+    await until(() => mock.starts.length === 1);
     expect(mock.starts[0]).toEqual({
       type: 'start', accessToken: 'ya29.token', projectId: 'my-proj', location: 'us', recognizer: '_', languageCodes: ['de-DE'],
       model: 'chirp_3', sampleRateHertz: 16000, interimResults: true, phrases: ['Anna'],

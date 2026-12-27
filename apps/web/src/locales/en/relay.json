@@ -1,0 +1,23 @@
+{
+  "title": "Relay server (optional)",
+  "intro": "A small server you host yourself. It's only needed for Google Speech-to-Text and as a fallback when a provider blocks direct requests from the browser or when the public guest connections are blocked on your network. It never stores keys or audio.",
+  "deployLink": "How to set one up",
+  "urlLabel": "Relay URL",
+  "urlHint": "For example https://my-relay.example.com. Leave empty to use no relay.",
+  "urlInvalid": "That isn't a valid web address. Use something like https://my-relay.example.com.",
+  "test": "Test connection",
+  "target": { "bun": "Bun server", "workers": "Cloudflare Workers" },
+  "result": {
+    "ok": "Connected to the relay ({{target}}, {{ms}} ms)",
+    "tokens": "Token exchange for: {{list}}",
+    "roomsOk": "Guest rooms: a test connection worked.",
+    "roomsFailed": "Guest rooms: the test connection failed. A proxy in between may block WebSockets.",
+    "googleOk": "Google Speech-to-Text: available.",
+    "googleNo": "Google Speech-to-Text: not available on this relay (it needs the Bun server, not Cloudflare Workers).",
+    "failedTitle": "Couldn't use this relay",
+    "unreachable": "The relay can't be reached. Check the address, your connection, and that this app's web address is in the relay's allowed origins.",
+    "not-relay": "The address answers, but it doesn't look like a relay of this app.",
+    "http-error": "The relay answered with an error (HTTP {{status}}).",
+    "invalid-url": "That isn't a valid web address."
+  }
+}
