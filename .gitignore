@@ -3,3 +3,20 @@ dist
 *.tsbuildinfo
 apps/web/src/generated/
 .DS_Store
+dist-android
+# Android app (generated / local)
+apps/android/android/local.properties
+apps/android/android/app/src/main/assets/public/
+apps/android/android/app/src/main/assets/capacitor.config.json
+apps/android/android/app/src/main/assets/capacitor.plugins.json
+apps/android/android/app/src/main/res/xml/config.xml
+apps/android/android/capacitor-cordova-android-plugins/
+apps/android/android/.gradle/
+apps/android/android/build/
+apps/android/android/app/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+apps/android/android/capacitor.settings.gradle
+apps/android/android/app/capacitor.build.gradle

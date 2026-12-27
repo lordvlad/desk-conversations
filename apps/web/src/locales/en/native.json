@@ -1,0 +1,47 @@
+{
+  "engines": {
+    "native-speech": {
+      "label": "Android speech recognition",
+      "description": "The speech recognition built into your phone. Works with the Google speech service or another service you have installed.",
+      "privacy": "Audio is handled by your phone's speech service. With on-device recognition it stays on the phone; otherwise the service (usually Google) may process it online.",
+      "config": {
+        "preferOffline": "Prefer offline recognition",
+        "preferOfflineHint": "Uses the language model on your phone when there is one for your language. Falls back to the online service otherwise.",
+        "onDeviceOnly": "Only on this phone",
+        "onDeviceOnlyHint": "Never sends audio to a server. Needs Android 12 or newer and a downloaded language pack.",
+        "suppressBeep": "Mute the start sound",
+        "suppressBeepHint": "Silences the beep the recognizer plays every time it restarts."
+      }
+    },
+    "sherpa-onnx": {
+      "label": "On-device models (Sherpa-ONNX)",
+      "description": "Speech recognition that runs completely on your phone with models you download once. Can also tell speakers apart.",
+      "privacy": "Audio never leaves your phone. Only the model files are downloaded, once, from Hugging Face and GitHub.",
+      "config": {
+        "asrModelId": "Speech model",
+        "asrModelIdHint": "Leave empty to use an installed model that matches your speech language.",
+        "diarize": "Separate speakers",
+        "diarizeHint": "Labels who is speaking with a small voice model on your phone. Needs the speaker model.",
+        "speakerModelId": "Speaker model",
+        "speakerModelIdHint": "Leave empty to use the first installed speaker model.",
+        "numThreads": "CPU threads",
+        "numThreadsHint": "More threads reduce the delay on fast phones but use more battery."
+      }
+    },
+    "reasons": {
+      "no-recognizer": "This phone has no speech recognition service. Install or enable one, for example Google.",
+      "no-model": "Download a speech model first to use on-device recognition.",
+      "sherpa-missing": "The on-device speech engine could not be started on this phone."
+    }
+  },
+  "errors": {
+    "engine": {
+      "busy": "The phone's speech recognizer is busy. Close other apps that use speech recognition and try again.",
+      "no-recognizer": "This phone has no speech recognition service. Install or enable one, for example Google.",
+      "no-model": "No downloaded speech model supports this language. Download one in the Android settings.",
+      "no-speaker-model": "Speaker separation is off because the speaker model isn't downloaded.",
+      "audio-backlog": "The speech engine can't keep up, so some audio was skipped.",
+      "audio-bridge": "Audio couldn't be passed to the speech engine."
+    }
+  }
+}

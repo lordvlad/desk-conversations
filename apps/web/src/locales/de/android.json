@@ -1,0 +1,191 @@
+{
+  "title": "Android",
+  "description": "Im Hintergrund weiter mitschreiben, Berechtigungen und Sprachmodelle auf diesem Handy",
+  "permissions": {
+    "title": "Berechtigungen",
+    "intro": "Android fragt danach, damit das Untertiteln funktioniert. Es wird nichts aufgenommen oder gesendet, solange du keine Sitzung startest.",
+    "microphone": {
+      "title": "Mikrofon",
+      "prompt": "Desk Conversations braucht das Mikrofon, um Sprache in Untertitel umzuwandeln. Es hört nur zu, solange eine Sitzung läuft.",
+      "promptAgain": "Ohne Mikrofon gibt es keine Untertitel. Bitte erlaube den Zugriff – die App hört nur zu, solange eine Sitzung läuft.",
+      "denied": "Der Mikrofonzugriff ist gesperrt, deshalb kann das Untertiteln nicht starten. Öffne die App-Einstellungen, wähle Berechtigungen → Mikrofon und erlaube es. Du kommst danach automatisch hierher zurück.",
+      "allow": "Mikrofon erlauben",
+      "openSettings": "App-Einstellungen öffnen",
+      "failed": "Die Berechtigung konnte nicht angefragt werden. Öffne die App-Einstellungen und erlaube dort das Mikrofon."
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "prompt": "Wenn eine Sitzung bei ausgeschaltetem Bildschirm weiterläuft, zeigt Android eine Benachrichtigung mit Stopp-Knopf. Erlaube Benachrichtigungen, damit du sie sehen und beenden kannst.",
+      "promptAgain": "Die Benachrichtigung zeigt, dass das Untertiteln läuft, und lässt dich es vom Sperrbildschirm aus stoppen. Ohne sie funktioniert das Untertiteln trotzdem.",
+      "denied": "Benachrichtigungen sind gesperrt. Das Untertiteln läuft bei ausgeschaltetem Bildschirm trotzdem weiter, aber du siehst weder die Benachrichtigung „läuft“ noch ihren Stopp-Knopf. Du kannst sie in den App-Einstellungen erlauben.",
+      "allow": "Benachrichtigungen erlauben",
+      "openSettings": "App-Einstellungen öffnen",
+      "failed": "Die Berechtigung konnte nicht angefragt werden. Öffne die App-Einstellungen, um Benachrichtigungen zu erlauben."
+    }
+  },
+  "settings": {
+    "background": {
+      "title": "Hintergrund und Bildschirm"
+    },
+    "keepRunning": {
+      "label": "Bei ausgeschaltetem Bildschirm weiter mitschreiben",
+      "hint": "Zeigt während einer Sitzung eine Benachrichtigung, damit Android das Mikrofon nicht stoppt, wenn du das Handy sperrst oder die App wechselst."
+    },
+    "keepScreenOn": {
+      "label": "Bildschirm beim Untertiteln anlassen",
+      "hint": "Verhindert, dass sich das Display während einer Sitzung ausschaltet. Braucht mehr Akku."
+    },
+    "notificationState": {
+      "granted": "Benachrichtigungen sind erlaubt.",
+      "unknown": "Benachrichtigungsberechtigung unbekannt."
+    }
+  },
+  "fgs": {
+    "title": "Desk Conversations",
+    "text": "Untertitel laufen",
+    "textPlayback": "Untertitel für Mikrofon und Anrufton",
+    "stop": "Stopp"
+  },
+  "models": {
+    "title": "Lokale Sprachmodelle",
+    "intro": "Diese Modelle laufen komplett auf deinem Handy, die Audiodaten verlassen das Gerät also nie. Sie werden einmal heruntergeladen und im privaten Speicher der App abgelegt.",
+    "freeSpace": "Freier Speicher: {{size}}",
+    "freeSpaceUnknown": "Freier Speicher unbekannt",
+    "loading": "Installierte Modelle werden gesucht …",
+    "loadFailed": "Die installierten Modelle konnten nicht gelesen werden: {{message}}",
+    "retry": "Erneut versuchen",
+    "groups": {
+      "asr": "Spracherkennung",
+      "speaker": "Sprechererkennung"
+    },
+    "empty": "Keine Modelle verfügbar.",
+    "size": "{{size}}",
+    "installed": "Installiert",
+    "notInstalled": "Nicht installiert",
+    "download": "Herunterladen",
+    "downloadModel": "{{name}} herunterladen",
+    "cancel": "Download abbrechen",
+    "cancelModel": "Download von {{name}} abbrechen",
+    "cancelling": "Wird abgebrochen …",
+    "delete": "Löschen",
+    "deleteModel": "{{name}} löschen",
+    "deleting": "Wird gelöscht …",
+    "languages": "Sprachen: {{list}}",
+    "progress": "{{name}} wird heruntergeladen: {{percent}} % ({{loaded}} von {{total}})",
+    "progressFile": "Datei {{index}} von {{count}}",
+    "progressLabel": "Download-Fortschritt von {{name}}",
+    "installedNow": "{{name}} ist einsatzbereit.",
+    "cancelledNow": "Der Download von {{name}} wurde abgebrochen.",
+    "deletedNow": "{{name}} wurde gelöscht.",
+    "consent": {
+      "title": "{{name}} herunterladen?",
+      "size": "Download-Größe: {{size}}",
+      "source": "Quelle: {{host}}",
+      "storage": "Die Dateien werden im privaten Speicher der App auf diesem Handy abgelegt. Du kannst sie hier jederzeit wieder löschen.",
+      "wifi": "Das ist ein großer Download. Nutze nach Möglichkeit WLAN, damit dein mobiles Datenvolumen nicht draufgeht.",
+      "space": "Freier Speicher: {{size}}",
+      "confirm": "Herunterladen",
+      "cancel": "Jetzt nicht"
+    },
+    "deleteConfirm": {
+      "title": "{{name}} löschen?",
+      "text": "Das Modell wird von diesem Handy entfernt ({{size}}). Du kannst es später erneut herunterladen.",
+      "confirm": "Löschen"
+    },
+    "errors": {
+      "checksum": "Die heruntergeladene Datei ist beschädigt (Prüfsumme stimmt nicht). Sie wurde verworfen – bitte versuche es erneut.",
+      "network": "Der Download wurde durch ein Netzwerkproblem unterbrochen. Prüfe deine Verbindung und versuche es erneut – er macht dort weiter, wo er aufgehört hat.",
+      "space": "Nicht genug freier Speicher auf diesem Handy. Gib etwas Speicher frei und versuche es erneut.",
+      "cancelled": "Der Download wurde abgebrochen.",
+      "unknown": "Der Download ist fehlgeschlagen: {{message}}",
+      "delete": "Das Modell konnte nicht gelöscht werden: {{message}}"
+    },
+    "dismiss": "Schließen",
+    "catalog": {
+      "zipformer-en-20m": "Streaming-Zipformer, int8. Läuft auf jedem Handy flott; Standard für Englisch.",
+      "zipformer-en-2023-06-26": "Streaming-Zipformer (2023-06-26), int8-Encoder. Genauer als das kleine Modell, braucht ein neueres Handy.",
+      "zipformer-de-kroko": "Streaming-Zipformer (Kroko 2025-08-06) für Deutsch.",
+      "zipformer-fr-kroko": "Streaming-Zipformer (Kroko 2025-08-06) für Französisch.",
+      "speaker-wespeaker-resnet34": "Kompaktes Modell für Stimm-Einbettungen (VoxCeleb).",
+      "speaker-3dspeaker-campplus": "Modell für Stimm-Einbettungen, trainiert mit chinesischer und englischer Sprache."
+    }
+  },
+  "speechPack": {
+    "title": "Sprachpaket auf dem Gerät",
+    "intro": "Die eigene Spracherkennung von Android funktioniert offline, sobald das Sprachpaket installiert ist.",
+    "language": "Sprache: {{language}}",
+    "checking": "Wird geprüft …",
+    "state": {
+      "supported": "Installiert – funktioniert offline.",
+      "downloadable": "Nicht installiert. Lade das Paket herunter, um es offline zu nutzen.",
+      "downloading": "Wird heruntergeladen … das kann ein paar Minuten dauern.",
+      "unsupported": "Für diese Sprache auf diesem Handy nicht verfügbar.",
+      "unknown": "Status unbekannt."
+    },
+    "download": "Paket herunterladen",
+    "downloading": "Wird heruntergeladen …",
+    "failed": "Der Download konnte nicht gestartet werden: {{message}}",
+    "needsApi": "Auf dieser Android-Version nicht unterstützt – Sprachpakete brauchen Android 13 oder neuer.",
+    "refresh": "Erneut prüfen",
+    "unavailable": "Dieses Handy hat keinen Spracherkennungsdienst."
+  },
+  "status": {
+    "title": "Dieses Gerät",
+    "loading": "Wird geprüft …",
+    "yes": "Ja",
+    "no": "Nein",
+    "unknown": "Unbekannt",
+    "apiLevel": "Android-API-Level",
+    "recognizer": "System-Spracherkennung verfügbar",
+    "onDevice": "Erkennung auf dem Gerät verfügbar",
+    "keystore": "Keystore hardwaregestützt",
+    "playback": "Anrufton-Aufnahme unterstützt"
+  },
+  "engine": {
+    "sherpa": {
+      "asrModel": "Sprachmodell",
+      "asrModelHint": "Es werden nur installierte Modelle angezeigt.",
+      "speakerModel": "Sprechermodell",
+      "speakerNone": "Keines (keine Sprechertrennung)",
+      "noModels": "Noch kein Sprachmodell installiert. Lade eines herunter, um diese Engine zu nutzen.",
+      "noSpeakerModels": "Kein Sprechermodell installiert.",
+      "manage": "Lokale Modelle verwalten",
+      "missing": "Das gewählte Modell ist nicht mehr installiert."
+    },
+    "native": {
+      "label": "Erkennung auf dem Gerät für {{language}}",
+      "supported": "Installiert – funktioniert offline.",
+      "downloadable": "Sprachpaket noch nicht installiert. Du kannst es unter Einstellungen → Android herunterladen.",
+      "downloading": "Sprachpaket wird heruntergeladen …",
+      "unsupported": "Für diese Sprache auf diesem Handy nicht verfügbar.",
+      "unknown": "Die Verfügbarkeit konnte nicht ermittelt werden.",
+      "checking": "Wird geprüft …",
+      "manage": "Sprachpaket-Einstellungen öffnen"
+    }
+  },
+  "playback": {
+    "button": "Anrufton",
+    "starting": "Startet …",
+    "description": "Auf diesem Handy abgespielten Ton untertiteln",
+    "descriptionActive": "Handy-Ton wird untertitelt. Zum Beenden aktivieren.",
+    "sourceLabel": "Handy-Ton",
+    "dialog": {
+      "title": "Ton von diesem Handy untertiteln?",
+      "text": "Android fragt dich gleich, ob du die Bildschirmaufnahme erlaubst. Desk Conversations hört nur den Ton, den andere Apps abspielen – zum Beispiel einen Videoanruf oder eine Sprachnachricht – und nimmt nie deinen Bildschirm auf.",
+      "limits": "Manche Apps (viele Banking- und Streaming-Apps sowie normale Handyanrufe) blockieren diese Aufnahme. Du hörst sie, sie lassen sich aber nicht untertiteln.",
+      "confirm": "Weiter",
+      "cancel": "Abbrechen"
+    },
+    "errors": {
+      "denied": "Die Bildschirmaufnahme wurde nicht erlaubt, deshalb kann der Handy-Ton nicht untertitelt werden.",
+      "tooManySources": "Die aktuelle Sprach-Engine kann keine zweite Tonquelle untertiteln. Wähle in den Einstellungen eine Engine, die mehrere Quellen unterstützt.",
+      "unsupported": "Das Aufnehmen von Handy-Ton wird auf dieser Android-Version nicht unterstützt.",
+      "ended": "Die Aufnahme des Handy-Tons wurde beendet: {{message}}",
+      "endedPlain": "Die Aufnahme des Handy-Tons wurde beendet.",
+      "noSession": "Starte zuerst eine Sitzung.",
+      "failed": "Der Handy-Ton konnte nicht aufgenommen werden: {{message}}"
+    },
+    "limitsHint": "Apps, die Aufnahmen ausschließen, und normale Handyanrufe lassen sich nicht untertiteln.",
+    "dismiss": "Schließen"
+  }
+}

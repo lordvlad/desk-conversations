@@ -1,0 +1,125 @@
+/* Android feature: permission card, settings section, model manager. Uses the app's --dc-* variables. */
+.dc-android-card {
+  background: var(--dc-surface);
+  border-color: var(--dc-accent);
+}
+.dc-android-perm + .dc-android-perm {
+  padding-top: 12px;
+  border-top: 1px solid var(--dc-border);
+}
+.dc-android-perm-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dc-accent);
+}
+.dc-android-perm-head > :last-child {
+  color: var(--dc-fg);
+}
+.dc-android-perm-action {
+  align-self: flex-start;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}
+.dc-android-muted {
+  margin: 0;
+  color: var(--dc-muted);
+  font-size: 0.875rem;
+}
+
+.dc-android-model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-android-model {
+  background: var(--dc-surface);
+  border-color: var(--dc-border);
+}
+.dc-android-model[data-installed] {
+  border-color: var(--dc-accent);
+}
+.dc-android-model-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-android-model-state {
+  flex: none;
+  white-space: nowrap;
+}
+.dc-android-model-state[data-installed] {
+  color: var(--dc-accent);
+}
+.dc-android-model .mantine-Button-root {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  text-align: start;
+}
+
+.dc-android-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dc-android-progress-bar {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--dc-accent);
+  border-radius: 6px;
+}
+
+.dc-android-dl {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+  background: var(--dc-surface);
+  overflow: hidden;
+}
+.dc-android-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-height: 44px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+.dc-android-dl-row + .dc-android-dl-row {
+  border-top: 1px solid var(--dc-border);
+}
+.dc-android-dl dt {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.dc-android-dl dd {
+  margin: 0;
+  font-weight: 600;
+  flex: none;
+}
+.dc-android-dl-row[data-state='unknown'] dd {
+  color: var(--dc-muted);
+  font-weight: 400;
+}
+
+.dc-android a:focus-visible,
+.dc-android button:focus-visible,
+.dc-android-card button:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-android-progress-bar {
+    transition: none;
+  }
+}

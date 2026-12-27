@@ -9,6 +9,10 @@
     "dev": "bun scripts/gen.ts && bun scripts/dev.ts",
     "build": "bun scripts/gen.ts && bun scripts/build.ts",
     "serve:dist": "bun scripts/serve-dist.ts",
+    "android:sync": "bun scripts/android.ts sync",
+    "android:debug": "bun scripts/android.ts debug",
+    "android:release": "bun scripts/android.ts release",
+    "android:test": "bun scripts/android.ts test",
     "typecheck": "bun scripts/gen.ts && tsc --noEmit -p tsconfig.json",
     "test": "bun scripts/gen.ts && bun test"
   },

@@ -2,5 +2,8 @@
   "name": "@dc/web",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@capacitor/core": "^9.2.1"
+  }
 }

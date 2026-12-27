@@ -1,0 +1,166 @@
+name: Android
+
+# Builds the Capacitor app (apps/android). PRs and main: unit tests + debug APK as a workflow artifact.
+# Tags `v*`: additionally a release APK that is attached to the GitHub Release — signed with the repository's release
+# keystore when the secrets below exist, otherwise the debug-signed APK, clearly labelled "DEBUG-SIGNED" in its name.
+#
+# Secrets (Settings → Secrets and variables → Actions), see README "Android app → Release signing":
+#   ANDROID_KEYSTORE_B64      base64 of the release keystore (.jks / .p12)
+#   ANDROID_KEYSTORE_PASSWORD keystore password
+#   ANDROID_KEY_ALIAS         key alias inside the keystore
+#   ANDROID_KEY_PASSWORD      key password (same as the keystore password for PKCS12)
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    paths:
+      - 'apps/android/**'
+      - 'apps/web/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'bun.lock'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.name }}
+      signed: ${{ steps.signing.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      # AGP 9 / Gradle 9 are verified with JDK 21 (Capacitor 9 compiles for Java 21).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: apps/android/android
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - run: bun install --frozen-lockfile
+
+      # v1.2.3 → name 1.2.3, code 1002003; everything else → 0.0.0-<sha>, code = run number
+      - name: Version
+        id: version
+        run: |
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v([0-9]+)\.([0-9]+)\.([0-9]+)(-.*)?$ ]]; then
+            name="${GITHUB_REF#refs/tags/v}"
+            code=$(( ${BASH_REMATCH[1]} * 1000000 + ${BASH_REMATCH[2]} * 1000 + ${BASH_REMATCH[3]} ))
+          else
+            name="0.0.0-${GITHUB_SHA::7}"
+            code="$GITHUB_RUN_NUMBER"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Web bundle for the app (BASE_PATH=/) and Capacitor sync
+        run: bun scripts/android.ts sync
+
+      - name: Kotlin unit tests
+        working-directory: apps/android/android
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Debug APK (arm64 + x86_64 for emulators)
+        working-directory: apps/android/android
+        run: >
+          ./gradlew --no-daemon assembleDebug
+          -PdcVersionName=${{ steps.version.outputs.name }} -PdcVersionCode=${{ steps.version.outputs.code }}
+          -PdcAbis=arm64-v8a,x86_64
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: deskconversations-debug-apk
+          path: apps/android/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      # ── release (tags only) ──
+      - name: Decode release keystore
+        id: signing
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::ANDROID_KEYSTORE_B64 is not set: the release asset will be DEBUG-SIGNED (not for distribution)."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Release APK (arm64)
+        if: startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.signed == 'true'
+        working-directory: apps/android/android
+        env:
+          DC_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          DC_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          DC_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          DC_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: >
+          ./gradlew --no-daemon assembleRelease
+          -PdcVersionName=${{ steps.version.outputs.name }} -PdcVersionCode=${{ steps.version.outputs.code }}
+
+      - name: Release asset
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mkdir -p release
+          v='${{ steps.version.outputs.name }}'
+          if [ '${{ steps.signing.outputs.signed }}' = 'true' ]; then
+            cp apps/android/android/app/build/outputs/apk/release/app-release.apk "release/deskconversations-$v.apk"
+          else
+            # no release keystore configured: ship the debug-signed build under a name that says so
+            cp apps/android/android/app/build/outputs/apk/debug/app-debug.apk "release/deskconversations-$v-DEBUG-SIGNED-not-for-distribution.apk"
+          fi
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging release/*.apk | head -20
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs release/*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-apk
+          path: release/*.apk
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+          path: release
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.apk
+          fail_on_unmatched_files: true
+          body: ${{ needs.build.outputs.signed == 'true' && 'Signed release APK.' || '**DEBUG-SIGNED build, not for distribution** — no release keystore is configured for this repository (see README → Android app → Release signing).' }}
