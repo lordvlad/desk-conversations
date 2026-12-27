@@ -100,7 +100,15 @@
       "unknown": "The download failed: {{message}}",
       "delete": "Couldn't delete the model: {{message}}"
     },
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "catalog": {
+      "zipformer-en-20m": "Streaming zipformer, int8. Fast on any phone; the default for English.",
+      "zipformer-en-2023-06-26": "Streaming zipformer (2023-06-26), int8 encoder. More accurate than the small model, needs a recent phone.",
+      "zipformer-de-kroko": "Streaming zipformer (Kroko 2025-08-06) for German.",
+      "zipformer-fr-kroko": "Streaming zipformer (Kroko 2025-08-06) for French.",
+      "speaker-wespeaker-resnet34": "Compact voice-embedding model (VoxCeleb).",
+      "speaker-3dspeaker-campplus": "Voice-embedding model trained on Chinese and English speech."
+    }
   },
   "speechPack": {
     "title": "On-device speech pack",

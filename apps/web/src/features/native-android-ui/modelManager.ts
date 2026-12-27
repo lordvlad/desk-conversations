@@ -8,7 +8,6 @@ export type CatalogModel = {
   id: string;
   kind: ModelKind;
   label: string;
-  description?: string;
   languages: readonly string[];
   files: readonly (ModelFile & { sha256: string })[];
   bytes: number;

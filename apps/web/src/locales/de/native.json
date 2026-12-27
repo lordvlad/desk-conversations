@@ -16,7 +16,7 @@
     "sherpa-onnx": {
       "label": "Modelle auf dem Gerät (Sherpa-ONNX)",
       "description": "Spracherkennung, die komplett auf deinem Handy läuft – mit Modellen, die du einmal herunterlädst. Kann auch Sprecher unterscheiden.",
-      "privacy": "Das Audio verlässt dein Handy nie. Nur die Modelldateien werden einmalig von Hugging Face heruntergeladen.",
+      "privacy": "Das Audio verlässt dein Handy nie. Nur die Modelldateien werden einmalig von Hugging Face und GitHub heruntergeladen.",
       "config": {
         "asrModelId": "Sprachmodell",
         "asrModelIdHint": "Leer lassen, um ein installiertes Modell passend zu deiner Sprache zu nutzen.",

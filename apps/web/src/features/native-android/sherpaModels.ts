@@ -10,7 +10,6 @@ export interface SherpaModelEntry {
   id: string;
   kind: 'asr' | 'speaker';
   label: string;
-  description: string;
   /** BCP 47 base tags; empty for language-independent models */
   languages: readonly string[];
   files: readonly SherpaModelFile[];
@@ -51,7 +50,6 @@ export const SHERPA_ASR_MODELS: readonly SherpaAsrModelEntry[] = [
   asr({
     id: 'zipformer-en-20m',
     label: 'English · small (20M)',
-    description: 'Streaming zipformer, int8. Fast on any phone; the default for English.',
     languages: ['en'],
     files: [
       { name: 'encoder-epoch-99-avg-1.int8.onnx', url: en20m('encoder-epoch-99-avg-1.int8.onnx'), sha256: '3810755ce7c3ab26b42a8bcf39d191308fa27fb0f53358823ba46141d03b7eb3', bytes: 42845182 },
@@ -63,7 +61,6 @@ export const SHERPA_ASR_MODELS: readonly SherpaAsrModelEntry[] = [
   asr({
     id: 'zipformer-en-2023-06-26',
     label: 'English · accurate',
-    description: 'Streaming zipformer (2023-06-26), int8 encoder. More accurate than the small model, needs a recent phone.',
     languages: ['en'],
     files: [
       { name: 'encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx', url: en2023('encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx'), sha256: '563fde436d16cf7607cf408cd6b30909819d03162652ef389c2450ced3f45ac1', bytes: 71083163 },
@@ -75,7 +72,6 @@ export const SHERPA_ASR_MODELS: readonly SherpaAsrModelEntry[] = [
   asr({
     id: 'zipformer-de-kroko',
     label: 'Deutsch · Kroko',
-    description: 'Streaming zipformer (Kroko 2025-08-06) for German.',
     languages: ['de'],
     files: [
       { name: 'encoder.onnx', url: deKroko('encoder.onnx'), sha256: '6e83993d6967ec7a3498b055b7e85ace85b5d64d1b1e8773cb29a43a11f5edb5', bytes: 70091557 },
@@ -87,7 +83,6 @@ export const SHERPA_ASR_MODELS: readonly SherpaAsrModelEntry[] = [
   asr({
     id: 'zipformer-fr-kroko',
     label: 'Français · Kroko',
-    description: 'Streaming zipformer (Kroko 2025-08-06) for French.',
     languages: ['fr'],
     files: [
       { name: 'encoder.onnx', url: frKroko('encoder.onnx'), sha256: 'e02facae1daf6f1f13da67ea3ace7c722516d0868d1768d78c0580bc22cc0c5b', bytes: 70092599 },
@@ -103,7 +98,6 @@ export const SHERPA_SPEAKER_MODELS: readonly SherpaSpeakerModelEntry[] = [
   speaker({
     id: 'speaker-wespeaker-resnet34',
     label: 'WeSpeaker ResNet34',
-    description: 'Compact voice-embedding model (VoxCeleb).',
     languages: [],
     files: [
       {
@@ -117,7 +111,6 @@ export const SHERPA_SPEAKER_MODELS: readonly SherpaSpeakerModelEntry[] = [
   speaker({
     id: 'speaker-3dspeaker-campplus',
     label: '3D-Speaker CAM++',
-    description: 'Voice-embedding model trained on Chinese and English speech.',
     languages: [],
     files: [
       {

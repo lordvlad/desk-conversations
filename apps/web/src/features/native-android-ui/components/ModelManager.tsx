@@ -74,7 +74,7 @@ function ModelRow({ row, op, busy, onDownload, onDelete }: ModelRowProps) {
               {formatBytes(row.bytes, lang)}
               {langs && ` · ${t('models.languages', { list: langs })}`}
             </Text>
-            {row.model?.description && <Text size="sm">{row.model.description}</Text>}
+            {row.model && <Text size="sm">{tr(`models.catalog.${row.model.id}`)}</Text>}
           </div>
           <Text size="sm" fw={600} className="dc-android-model-state" data-installed={row.installed ? '' : undefined}>
             {row.installed && <IconCheck size={16} aria-hidden style={{ verticalAlign: '-3px', marginInlineEnd: 4 }} />}

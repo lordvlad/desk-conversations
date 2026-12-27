@@ -16,7 +16,7 @@
     "sherpa-onnx": {
       "label": "On-device models (Sherpa-ONNX)",
       "description": "Speech recognition that runs completely on your phone with models you download once. Can also tell speakers apart.",
-      "privacy": "Audio never leaves your phone. Only the model files are downloaded, once, from Hugging Face.",
+      "privacy": "Audio never leaves your phone. Only the model files are downloaded, once, from Hugging Face and GitHub.",
       "config": {
         "asrModelId": "Speech model",
         "asrModelIdHint": "Leave empty to use an installed model that matches your speech language.",

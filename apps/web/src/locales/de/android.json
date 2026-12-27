@@ -100,7 +100,15 @@
       "unknown": "Der Download ist fehlgeschlagen: {{message}}",
       "delete": "Das Modell konnte nicht gelöscht werden: {{message}}"
     },
-    "dismiss": "Schließen"
+    "dismiss": "Schließen",
+    "catalog": {
+      "zipformer-en-20m": "Streaming-Zipformer, int8. Läuft auf jedem Handy flott; Standard für Englisch.",
+      "zipformer-en-2023-06-26": "Streaming-Zipformer (2023-06-26), int8-Encoder. Genauer als das kleine Modell, braucht ein neueres Handy.",
+      "zipformer-de-kroko": "Streaming-Zipformer (Kroko 2025-08-06) für Deutsch.",
+      "zipformer-fr-kroko": "Streaming-Zipformer (Kroko 2025-08-06) für Französisch.",
+      "speaker-wespeaker-resnet34": "Kompaktes Modell für Stimm-Einbettungen (VoxCeleb).",
+      "speaker-3dspeaker-campplus": "Modell für Stimm-Einbettungen, trainiert mit chinesischer und englischer Sprache."
+    }
   },
   "speechPack": {
     "title": "Sprachpaket auf dem Gerät",
