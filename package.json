@@ -10,7 +10,8 @@
     "build": "bun scripts/gen.ts && bun scripts/build.ts",
     "serve:dist": "bun scripts/serve-dist.ts",
     "typecheck": "bun scripts/gen.ts && tsc --noEmit -p tsconfig.json",
-    "test": "bun scripts/gen.ts && bun test"
+    "test": "bun scripts/gen.ts && bun test",
+    "eval:p3": "bun scripts/p3/eval.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
