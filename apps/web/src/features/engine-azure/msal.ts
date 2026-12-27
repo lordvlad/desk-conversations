@@ -62,6 +62,9 @@ export async function signInWithMicrosoft(): Promise<void> {
   try {
     const { setup, app } = getClient(cfg);
     const instance = await app;
+    // an earlier attempt that was abandoned on the Microsoft page (back button, closed tab) leaves MSAL's
+    // "interaction in progress" marker behind; processing a URL without a response clears it
+    await instance.handleRedirectPromise({ navigateToLoginRequestUrl: false });
     sessionStorage.setItem(RETURN_KEY, window.location.hash || DEFAULT_RETURN);
     await instance.loginRedirect({ scopes: setup.scopes, redirectStartPage: setup.redirectUri });
   } catch (e) {
