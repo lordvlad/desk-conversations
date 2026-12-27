@@ -162,6 +162,8 @@ export function createNativeFetch(deps: NativeFetchDeps = {}): (input: string | 
     let onAbort: (() => void) | undefined;
     const aborted = new Promise<never>((_, reject) => {
       if (!signal) return;
+      // the signal may have fired while the body was being prepared: no event will come for that
+      if (signal.aborted) return reject(abortError(signal));
       onAbort = () => reject(abortError(signal));
       signal.addEventListener('abort', onAbort, { once: true });
     });
