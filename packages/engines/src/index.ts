@@ -13,3 +13,4 @@ export * from './assemblyai';
 export * from './speechmatics';
 export * from './gladia';
 export * from './google';
+export * from './local';

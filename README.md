@@ -19,7 +19,7 @@ organised and how to extend it by adding files is in [CONTRIBUTING-ARCH.md](CONT
 | P4 Alerts & sources | Name alert, sound events, tab/system audio | Not started |
 | P5 QR guests | WebRTC guests, per-guest sessions | Not started |
 | P6 Relay + more engines | Hono relay, more providers | Done: `relay/` (Hono on Bun and Cloudflare Workers: token mint, QR-room relay, Google gRPC proxy), AssemblyAI / Speechmatics / Gladia / Google Cloud STT engines, relay URL in Settings → Advanced (see [Relay](#relay-optional)) |
-| P7 Local models | Whisper/Moonshine on WebGPU/WASM | Not started |
+| P7 Local models | Whisper/Moonshine on WebGPU/WASM | Done: `whisper-local` engine (Transformers.js in a worker, WebGPU or WASM, voice-activity-chunked pseudo-streaming: Moonshine/Whisper-base live text, Whisper small / large-v3-turbo re-decode finished utterances, de/en and all Whisper languages, word timestamps), Settings → On-device models (tiers by device capability, explicit-consent download with sizes and progress, SHA-256-pinned revisions, Cache API + persistent storage, delete / verify, offline indicator). See [On-device models](#on-device-models) |
 | P8 Android app | Capacitor shell, native engines | Not started |
 
 ## Using it
@@ -138,6 +138,16 @@ scripts/         dev server, production build, dist server, icon generator
 
 Later phases add files (engines, features, locales) rather than editing shared barrels; see
 [CONTRIBUTING-ARCH.md](CONTRIBUTING-ARCH.md).
+
+## On-device models
+
+Engine `whisper-local` (`packages/engines/src/local/`, UI in `apps/web/src/features/engine-whisper-local/`) runs speech models on the device; audio never leaves it.
+
+- **Tiers** (`tiers.ts`): *Light* (Moonshine tiny for English, Whisper base otherwise; WASM), *Balanced* (fast interim model + Whisper small re-decoding finished utterances; needs ≥4 GB and WebGPU or ≥4 cores), *Best accuracy* (Whisper large-v3-turbo q4 on WebGPU; needs ≥8 GB). Unsupported tiers are dimmed with the reason. Setting `localModels.tier` (`auto` picks the best downloaded set the device can run), `localModels.wordTimestamps`.
+- **Hosting**: nothing is bundled. Model files come from Hugging Face at commits pinned in `packages/engines/src/local/manifest.json`, the ONNX Runtime WASM from jsDelivr at a pinned version. Every file is size- and SHA-256-checked while streaming into the Cache API (`dc-models-v1`); a mismatch stores nothing. Re-pin with `bun scripts/pin-models.ts` and review the diff.
+- **Sizes** (download, binary MB, runtime 26 MB shared): Moonshine tiny 31, Moonshine base 64, Whisper base 76, Whisper small 313 (WASM) / 288 (WebGPU), Whisper large-v3-turbo 727 (WebGPU).
+- **Pipeline** (`session.ts`): energy gate (or an injected `VoiceActivityLike`, e.g. P3's Silero) → `UtteranceSegmenter` (interim every 500 ms of speech, final after 650 ms of silence, long utterances split) → worker decodes → `TranscriptMerger` (interim→final replacement, overlap de-duplication, hallucination/loop cleanup).
+- The WASM backend uses several threads only when the page is cross-origin isolated (the service worker provides that on the deployed site); otherwise it runs on one thread.
 
 ## Privacy
 

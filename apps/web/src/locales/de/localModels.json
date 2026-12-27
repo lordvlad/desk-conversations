@@ -1,0 +1,144 @@
+{
+  "section": {
+    "title": "Modelle auf dem Gerät",
+    "description": "Sprachmodelle laden und ohne Internet mitschreiben"
+  },
+  "intro": "Die Erkennung auf dem Gerät führt Sprachmodelle direkt hier aus. Audio verlässt das Gerät nie, und nach dem Download funktioniert sie ohne Internet. Die Modelle sind groß, deshalb wird nichts geladen, bevor du zustimmst.",
+  "offline": {
+    "online": "Online",
+    "offline": "Offline",
+    "ready": "Offline bereit für {{language}}",
+    "notReady": "Für {{language}} noch nicht geladen",
+    "hintOnline": "Für Downloads brauchst du eine Internetverbindung. Geladene Modelle laufen auch ohne.",
+    "hintOffline": "Du bist offline. Geladene Modelle funktionieren weiter; neue Downloads warten auf eine Verbindung."
+  },
+  "settings": {
+    "title": "Einstellungen der Erkennung",
+    "tier": {
+      "label": "Modellgröße",
+      "hint": "Automatisch nimmt das beste geladene Paket, das dein Gerät schafft. Pakete, die dein Gerät nicht schafft, sind ausgegraut.",
+      "auto": "Automatisch"
+    },
+    "wordTimestamps": {
+      "label": "Wortzeiten",
+      "hint": "Fertiger Text bekommt die Zeit jedes einzelnen Worts. Kostet etwas mehr Rechenleistung."
+    }
+  },
+  "tiers": {
+    "title": "Modellpakete für {{language}}",
+    "hint": "Dieses Gerät: {{cores}} Prozessorkerne, {{memory}} GB Speicher, WebGPU: {{webgpu}}.",
+    "yes": "ja",
+    "no": "nein",
+    "lite": {
+      "name": "Leicht",
+      "description": "Klein und schnell. Läuft auf fast jedem Gerät, mit der geringsten Genauigkeit."
+    },
+    "balanced": {
+      "name": "Ausgewogen",
+      "description": "Ein schnelles Modell zeigt Live-Text; ein größeres Whisper-Modell korrigiert jeden fertigen Satz. Braucht etwa 4 GB Speicher."
+    },
+    "max": {
+      "name": "Beste Genauigkeit",
+      "description": "Whisper large-v3-turbo auf dem Grafikchip. Braucht WebGPU und mindestens 8 GB Speicher."
+    }
+  },
+  "badge": {
+    "recommended": "Empfohlen",
+    "downloaded": "Geladen",
+    "unavailable": "Nicht verfügbar"
+  },
+  "problem": {
+    "unsupported": "Dieser Browser kann Modelle auf dem Gerät nicht ausführen: Es fehlen Web Workers, WebAssembly oder die Cache API, oder die Seite wird nicht über HTTPS geladen.",
+    "low-memory": "Dieses Gerät hat nicht genug Speicher für dieses Modellpaket.",
+    "no-webgpu": "Dieses Modellpaket braucht WebGPU, das dieses Gerät nicht hat.",
+    "memory-unknown": "Dieses Modellpaket braucht mindestens 8 GB Speicher, und dein Browser verrät nicht, wie viel das Gerät hat.",
+    "few-cores": "Dieses Modellpaket braucht ohne WebGPU mindestens 4 Prozessorkerne.",
+    "no-model": "Dieses Paket enthält kein Modell für {{language}}."
+  },
+  "models": {
+    "label": "Modelle für {{language}}"
+  },
+  "packs": {
+    "moonshine-tiny": "Moonshine tiny (Englisch)",
+    "moonshine-base": "Moonshine base (Englisch)",
+    "whisper-base": "Whisper base",
+    "whisper-small": "Whisper small",
+    "whisper-large-v3-turbo": "Whisper large-v3-turbo"
+  },
+  "role": {
+    "interim": "Live-Text",
+    "final": "korrigiert fertige Sätze",
+    "both": "Live-Text und fertiger Text"
+  },
+  "device": {
+    "wasm": "Prozessor",
+    "webgpu": "Grafikchip"
+  },
+  "state": {
+    "downloaded": "geladen",
+    "notDownloaded": "nicht geladen"
+  },
+  "download": {
+    "button": "Herunterladen ({{size}})",
+    "needsConnection": "Für den Download brauchst du eine Internetverbindung.",
+    "cancel": "Download abbrechen",
+    "progressLabel": "Download-Fortschritt",
+    "progress": "{{loaded}} von {{total}} (Datei {{index}} von {{count}})",
+    "done": "Download abgeschlossen und geprüft.",
+    "error": {
+      "http": "Der Download-Server hat eine Datei abgelehnt. Versuche es später noch einmal.",
+      "network": "Die Verbindung ist abgebrochen. Versuche es erneut; fertige Dateien bleiben erhalten.",
+      "integrity": "Eine geladene Datei passte nicht zu ihrem Fingerabdruck und wurde verworfen. Versuche es erneut.",
+      "size": "Eine geladene Datei hatte eine unerwartete Größe und wurde verworfen. Versuche es erneut.",
+      "quota": "Für diese Modelle ist nicht genug Speicherplatz frei.",
+      "aborted": "Der Download wurde abgebrochen.",
+      "unknown": "Der Download ist fehlgeschlagen. Versuche es erneut; fertige Dateien bleiben erhalten."
+    }
+  },
+  "consent": {
+    "title": "{{name}} herunterladen?",
+    "intro": "Dabei werden {{size}} auf dieses Gerät geladen:",
+    "source": "Die Dateien kommen von {{hf}} und {{cdn}}. Diese Server sehen deine IP-Adresse; Audio oder Text werden nicht gesendet.",
+    "verify": "Jede Datei wird vor dem Speichern gegen einen festen Fingerabdruck geprüft. Die Modelle bleiben auf diesem Gerät, bis du sie löschst.",
+    "cancel": "Abbrechen",
+    "confirm": "{{size}} laden"
+  },
+  "installed": {
+    "title": "Geladene Modelle",
+    "empty": "Es ist nichts geladen.",
+    "runtime": "Sprach-Laufzeit (gemeinsam)",
+    "delete": "Löschen",
+    "deleteOne": "{{name}} löschen",
+    "deleteTitle": "Dieses Modell löschen?",
+    "deleteBody": "{{name}} wird von diesem Gerät entfernt. Du kannst es später wieder laden.",
+    "deleteAll": "Alle Modelle löschen",
+    "deleteAllTitle": "Alle Modelle auf dem Gerät löschen?",
+    "deleteAllBody": "Alle geladenen Modelle und die Sprach-Laufzeit werden von diesem Gerät entfernt. Die Erkennung auf dem Gerät funktioniert erst wieder, wenn du sie neu lädst."
+  },
+  "verify": {
+    "button": "Dateien prüfen",
+    "progress": "Dateien werden geprüft",
+    "ok": "Alle Dateien sind in Ordnung.",
+    "bad": "{{count}} beschädigte Datei(en) entfernt. Lade die Modelle erneut.",
+    "failed": "Die Dateien konnten nicht geprüft werden."
+  },
+  "storage": {
+    "title": "Speicher",
+    "usage": "{{used}} von {{quota}} von dieser App belegt",
+    "persisted": "Der Speicher ist geschützt: Der Browser löscht die Modelle nicht, wenn der Platz knapp wird.",
+    "notPersisted": "Der Speicher ist nicht geschützt: Der Browser kann die Modelle löschen, wenn der Platz knapp wird.",
+    "persist": "Speicher schützen",
+    "persistGranted": "Der Speicher ist jetzt geschützt.",
+    "persistDenied": "Der Browser hat geschützten Speicher nicht erlaubt.",
+    "unsupported": "Dieser Browser zeigt die Speichernutzung nicht an.",
+    "sources": "Die Modelle sind nie Teil der App selbst. Sie werden in einer festen Version von Hugging Face geladen und im Speicher dieses Browsers aufbewahrt."
+  },
+  "card": {
+    "title": "Modelle auf diesem Gerät",
+    "checking": "Geladene Modelle werden geprüft …",
+    "ready": "Geladen: ohne Internet nutzbar.",
+    "notReady": "Noch nicht geladen.",
+    "stored": "{{size}} gespeichert",
+    "manage": "Modelle verwalten"
+  }
+}

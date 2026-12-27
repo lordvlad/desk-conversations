@@ -136,5 +136,10 @@
       "hint": "Der Browser lädt das Paket im Hintergrund herunter; das kann eine Minute dauern.",
       "failed": "Das Sprachpaket konnte nicht installiert werden. Prüfe deine Verbindung und versuche es noch einmal."
     }
+  },
+  "whisper-local": {
+    "label": "Whisper & Moonshine auf dem Gerät",
+    "description": "Spracherkennung, die komplett auf diesem Gerät mit herunterladbaren Modellen läuft. Funktioniert ohne Internet, sobald die Modelle geladen sind.",
+    "privacy": "Das Audio bleibt auf diesem Gerät. Nur die Modelldateien werden einmalig geladen, nachdem du zugestimmt hast."
   }
 }
