@@ -90,6 +90,7 @@ dependencies {
     testImplementation "junit:junit:$junitVersion"
     testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:${rootProject.ext.kotlinCoroutinesVersion}"
     testImplementation "org.json:json:20250517"
+    testImplementation "io.grpc:grpc-inprocess:$grpcVersion"
 }
 
 apply from: 'capacitor.build.gradle'

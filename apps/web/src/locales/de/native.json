@@ -1,0 +1,47 @@
+{
+  "engines": {
+    "native-speech": {
+      "label": "Android-Spracherkennung",
+      "description": "Die Spracherkennung, die in deinem Handy eingebaut ist. Nutzt den Google-Sprachdienst oder einen anderen Dienst, den du installiert hast.",
+      "privacy": "Das Audio verarbeitet der Sprachdienst deines Handys. Bei der Erkennung auf dem Gerät bleibt es auf dem Handy, sonst verarbeitet der Dienst (meist Google) es eventuell online.",
+      "config": {
+        "preferOffline": "Offline-Erkennung bevorzugen",
+        "preferOfflineHint": "Nutzt das Sprachmodell auf deinem Handy, wenn es eines für deine Sprache gibt. Sonst wird der Online-Dienst genutzt.",
+        "onDeviceOnly": "Nur auf diesem Handy",
+        "onDeviceOnlyHint": "Sendet nie Audio an einen Server. Braucht Android 12 oder neuer und ein heruntergeladenes Sprachpaket.",
+        "suppressBeep": "Startton stummschalten",
+        "suppressBeepHint": "Schaltet den Piepton aus, den die Erkennung bei jedem Neustart abspielt."
+      }
+    },
+    "sherpa-onnx": {
+      "label": "Modelle auf dem Gerät (Sherpa-ONNX)",
+      "description": "Spracherkennung, die komplett auf deinem Handy läuft – mit Modellen, die du einmal herunterlädst. Kann auch Sprecher unterscheiden.",
+      "privacy": "Das Audio verlässt dein Handy nie. Nur die Modelldateien werden einmalig von Hugging Face heruntergeladen.",
+      "config": {
+        "asrModelId": "Sprachmodell",
+        "asrModelIdHint": "Leer lassen, um ein installiertes Modell passend zu deiner Sprache zu nutzen.",
+        "diarize": "Sprecher trennen",
+        "diarizeHint": "Zeigt mit einem kleinen Stimmmodell auf deinem Handy, wer spricht. Braucht das Sprechermodell.",
+        "speakerModelId": "Sprechermodell",
+        "speakerModelIdHint": "Leer lassen, um das erste installierte Sprechermodell zu nutzen.",
+        "numThreads": "CPU-Threads",
+        "numThreadsHint": "Mehr Threads verkürzen die Verzögerung auf schnellen Handys, brauchen aber mehr Akku."
+      }
+    },
+    "reasons": {
+      "no-recognizer": "Dieses Handy hat keinen Spracherkennungsdienst. Installiere oder aktiviere einen, zum Beispiel Google.",
+      "no-model": "Lade zuerst ein Sprachmodell herunter, um die Erkennung auf dem Gerät zu nutzen.",
+      "sherpa-missing": "Die Spracherkennung auf dem Gerät konnte auf diesem Handy nicht gestartet werden."
+    }
+  },
+  "errors": {
+    "engine": {
+      "busy": "Die Spracherkennung des Handys ist belegt. Schließe andere Apps, die Spracherkennung nutzen, und versuche es noch einmal.",
+      "no-recognizer": "Dieses Handy hat keinen Spracherkennungsdienst. Installiere oder aktiviere einen, zum Beispiel Google.",
+      "no-model": "Kein heruntergeladenes Sprachmodell unterstützt diese Sprache. Lade in den Android-Einstellungen eines herunter.",
+      "no-speaker-model": "Die Sprechertrennung ist aus, weil das Sprechermodell nicht heruntergeladen ist.",
+      "audio-backlog": "Die Spracherkennung kommt nicht hinterher, deshalb wurde etwas Audio übersprungen.",
+      "audio-bridge": "Das Audio konnte nicht an die Spracherkennung übergeben werden."
+    }
+  }
+}

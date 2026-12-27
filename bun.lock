@@ -41,6 +41,9 @@
     "apps/web": {
       "name": "@dc/web",
       "version": "0.0.0",
+      "dependencies": {
+        "@capacitor/core": "^9.2.1",
+      },
     },
     "packages/analysis": {
       "name": "@dc/analysis",

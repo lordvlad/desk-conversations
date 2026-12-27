@@ -1,0 +1,183 @@
+{
+  "title": "Android",
+  "description": "Keep capturing in the background, permissions and speech models on this phone",
+  "permissions": {
+    "title": "Permissions",
+    "intro": "Android asks for these so captioning can work. Nothing is recorded or sent unless you start a session.",
+    "microphone": {
+      "title": "Microphone",
+      "prompt": "Desk Conversations needs the microphone to turn speech into captions. It only listens while a session is running.",
+      "promptAgain": "Without the microphone there are no captions. Please allow it – the app only listens while a session is running.",
+      "denied": "Microphone access is blocked, so captioning can't start. Open the app settings, choose Permissions → Microphone and allow it. You'll come back here automatically.",
+      "allow": "Allow microphone",
+      "openSettings": "Open app settings",
+      "failed": "Couldn't ask for the permission. Open the app settings and allow the microphone there."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "prompt": "While a session keeps running with the screen off, Android shows a notification with a Stop button. Allow notifications so you can see and stop it.",
+      "promptAgain": "Notifications show that captioning is running and let you stop it from the lock screen. Captioning also works without them.",
+      "denied": "Notifications are blocked. Captioning still works with the screen off, but you won't see the “running” notification or its Stop button. You can allow them in the app settings.",
+      "allow": "Allow notifications",
+      "openSettings": "Open app settings",
+      "failed": "Couldn't ask for the permission. Open the app settings to allow notifications."
+    }
+  },
+  "settings": {
+    "background": {
+      "title": "Background and screen"
+    },
+    "keepRunning": {
+      "label": "Keep capturing with the screen off",
+      "hint": "Shows a notification while a session runs, so Android doesn't stop the microphone when you lock the phone or switch apps."
+    },
+    "keepScreenOn": {
+      "label": "Keep the screen on while captioning",
+      "hint": "Stops the display from turning off during a session. Uses more battery."
+    },
+    "notificationState": {
+      "granted": "Notifications are allowed.",
+      "unknown": "Notification permission unknown."
+    }
+  },
+  "fgs": {
+    "title": "Desk Conversations",
+    "text": "Captioning is running",
+    "textPlayback": "Captioning microphone and call audio",
+    "stop": "Stop"
+  },
+  "models": {
+    "title": "Local speech models",
+    "intro": "These models run entirely on your phone, so audio never leaves the device. They are downloaded once and stored in the app's private storage.",
+    "freeSpace": "Free space: {{size}}",
+    "freeSpaceUnknown": "Free space unknown",
+    "loading": "Looking up installed models…",
+    "loadFailed": "Couldn't read the installed models: {{message}}",
+    "retry": "Try again",
+    "groups": {
+      "asr": "Speech recognition",
+      "speaker": "Speaker recognition"
+    },
+    "empty": "No models are available.",
+    "size": "{{size}}",
+    "installed": "Installed",
+    "notInstalled": "Not installed",
+    "download": "Download",
+    "downloadModel": "Download {{name}}",
+    "cancel": "Cancel download",
+    "cancelModel": "Cancel download of {{name}}",
+    "cancelling": "Cancelling…",
+    "delete": "Delete",
+    "deleteModel": "Delete {{name}}",
+    "deleting": "Deleting…",
+    "languages": "Languages: {{list}}",
+    "progress": "Downloading {{name}}: {{percent}} % ({{loaded}} of {{total}})",
+    "progressFile": "File {{index}} of {{count}}",
+    "progressLabel": "Download progress of {{name}}",
+    "installedNow": "{{name}} is ready to use.",
+    "cancelledNow": "Download of {{name}} was cancelled.",
+    "deletedNow": "{{name}} was deleted.",
+    "consent": {
+      "title": "Download {{name}}?",
+      "size": "Download size: {{size}}",
+      "source": "Source: {{host}}",
+      "storage": "The files are stored in the app's private storage on this phone. You can delete them again here at any time.",
+      "wifi": "This is a large download. Use Wi-Fi if you can, so it doesn't use up your mobile data.",
+      "space": "Free space: {{size}}",
+      "confirm": "Download",
+      "cancel": "Not now"
+    },
+    "deleteConfirm": {
+      "title": "Delete {{name}}?",
+      "text": "The model is removed from this phone ({{size}}). You can download it again later.",
+      "confirm": "Delete"
+    },
+    "errors": {
+      "checksum": "The downloaded file is damaged (checksum mismatch). It was discarded – please try again.",
+      "network": "The download was interrupted by a network problem. Check your connection and try again – it continues where it stopped.",
+      "space": "Not enough free space on this phone. Free up some storage and try again.",
+      "cancelled": "The download was cancelled.",
+      "unknown": "The download failed: {{message}}",
+      "delete": "Couldn't delete the model: {{message}}"
+    },
+    "dismiss": "Dismiss"
+  },
+  "speechPack": {
+    "title": "On-device speech pack",
+    "intro": "Android's own speech recognizer can work offline once the language pack is installed.",
+    "language": "Language: {{language}}",
+    "checking": "Checking…",
+    "state": {
+      "supported": "Installed – works offline.",
+      "downloadable": "Not installed. Download the pack to use it offline.",
+      "downloading": "Downloading… this can take a few minutes.",
+      "unsupported": "Not available for this language on this phone.",
+      "unknown": "Status unknown."
+    },
+    "download": "Download pack",
+    "downloading": "Downloading…",
+    "failed": "Couldn't start the download: {{message}}",
+    "needsApi": "Not supported on this Android version – language packs need Android 13 or newer.",
+    "refresh": "Check again",
+    "unavailable": "This phone has no speech recognizer service."
+  },
+  "status": {
+    "title": "This device",
+    "loading": "Checking…",
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown",
+    "apiLevel": "Android API level",
+    "recognizer": "System speech recognizer available",
+    "onDevice": "On-device recognition available",
+    "keystore": "Keystore is hardware-backed",
+    "playback": "Call audio capture supported"
+  },
+  "engine": {
+    "sherpa": {
+      "asrModel": "Speech model",
+      "asrModelHint": "Only installed models are listed.",
+      "speakerModel": "Speaker model",
+      "speakerNone": "None (no speaker separation)",
+      "noModels": "No speech model is installed yet. Download one to use this engine.",
+      "noSpeakerModels": "No speaker model installed.",
+      "manage": "Manage local models",
+      "missing": "The chosen model is no longer installed."
+    },
+    "native": {
+      "label": "On-device recognition for {{language}}",
+      "supported": "Installed – works offline.",
+      "downloadable": "Language pack not installed yet. You can download it under Settings → Android.",
+      "downloading": "Language pack is downloading…",
+      "unsupported": "Not available for this language on this phone.",
+      "unknown": "Availability couldn't be determined.",
+      "checking": "Checking…",
+      "manage": "Open speech pack settings"
+    }
+  },
+  "playback": {
+    "button": "Call audio",
+    "starting": "Starting…",
+    "description": "Caption audio playing on this phone",
+    "descriptionActive": "Captioning phone audio. Activate to stop.",
+    "sourceLabel": "Phone audio",
+    "dialog": {
+      "title": "Caption audio from this phone?",
+      "text": "Android will ask you to allow screen capture. Desk Conversations only listens to the sound that other apps play – for example a video call or a voice message – and never records your screen.",
+      "limits": "Some apps (many banking and streaming apps, and cellular phone calls) block this capture. You'll hear them but they can't be captioned.",
+      "confirm": "Continue",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "denied": "Screen capture wasn't allowed, so phone audio can't be captioned.",
+      "tooManySources": "The current speech engine can't caption a second audio source. Pick an engine that supports several sources in the settings.",
+      "unsupported": "Capturing phone audio isn't supported on this Android version.",
+      "ended": "Phone audio capture ended: {{message}}",
+      "endedPlain": "Phone audio capture ended.",
+      "noSession": "Start a session first.",
+      "failed": "Couldn't capture phone audio: {{message}}"
+    },
+    "limitsHint": "Apps that opt out of capture and cellular calls can't be captioned.",
+    "dismiss": "Dismiss"
+  }
+}
