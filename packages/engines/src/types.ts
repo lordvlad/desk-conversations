@@ -91,6 +91,8 @@ export interface SttEngine {
   label: string;
   /** API-key style credentials the engine needs; the generic credential editor renders them (stored encrypted in the vault). */
   credentialFields?: EngineCredentialField[];
+  /** `false` = for this config no stored key is used (e.g. Azure with Entra sign-in), so the card hides the key editor; default `true` */
+  usesStoredKey?(config?: Record<string, unknown>): boolean;
   /** `true` = the engine card shows the 5 s loopback *Test* button (credentials + latency check against the real service). */
   loopbackTest?: boolean;
   /** price hint per audio minute and source for the current config; `undefined` = unknown/free */

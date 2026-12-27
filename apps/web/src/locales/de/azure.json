@@ -1,0 +1,67 @@
+{
+  "label": "Azure Speech",
+  "description": "Spracherkennung in der Microsoft-Cloud mit Live-Zwischentext, Wortzeiten und Sprecherlabels. Mit dem Schlüssel einer Speech-Ressource oder per Microsoft-Entra-ID-Anmeldung.",
+  "privacy": "Audio wird zur Transkription an Microsoft Azure gestreamt ({{host}}, Region {{region}}).",
+  "config": {
+    "authMode": "Anmeldeart",
+    "authModeHint": "key: ein Schlüssel deiner Speech-Ressource. entra: Anmeldung mit Microsoft Entra ID (braucht eine eigene App-Registrierung und den Endpunkt mit eigener Domäne).",
+    "region": "Region",
+    "regionHint": "Region deiner Speech-Ressource, z. B. westeurope. Entfällt, wenn ein Endpunkt gesetzt ist.",
+    "diarize": "Sprecherlabels",
+    "diarizeHint": "Nutzt die Echtzeit-Sprechererkennung von Azure (Konversationstranskription). Zusatzkosten; Sitzungen sind auf 240 Minuten begrenzt.",
+    "endpoint": "Endpunkt",
+    "endpointHint": "Endpunkt der Ressource mit eigener Domäne, z. B. https://my-speech.cognitiveservices.azure.com/. Für Entra ID erforderlich.",
+    "tenantId": "Mandanten-ID",
+    "tenantIdHint": "ID oder Domäne deines Microsoft-Entra-Mandanten (Verzeichnisses). Nur für Entra ID.",
+    "clientId": "Anwendungs-ID (Client-ID)",
+    "clientIdHint": "Client-ID deiner eigenen Single-Page-Anwendung mit dem unten angezeigten Umleitungs-URI. Nur für Entra ID.",
+    "resourceId": "Speech-Ressourcen-ID",
+    "resourceIdHint": "Vollständige Azure-Ressourcen-ID. Nur für das ältere aad#-Tokenformat; sonst leer lassen.",
+    "authority": "Autorität (erweitert)",
+    "authorityHint": "Ersetzt https://login.microsoftonline.com/<Mandant>, für Sovereign Clouds und Testserver.",
+    "segmentationSilenceMs": "Stille für Satzende (ms, erweitert)",
+    "segmentationSilenceMsHint": "Stille, die einen Satz beendet. Leer lassen für den Standardwert des Dienstes."
+  },
+  "credentials": {
+    "apiKey": "Azure-Speech-Schlüssel",
+    "apiKeyHint": "Schlüssel 1 oder 2 deiner Speech-Ressource (Azure-Portal → Schlüssel und Endpunkt). Nutze eine Ressource mit Ausgabenlimit."
+  },
+  "pricing": {
+    "note": "Richtpreis: Echtzeit-Spracherkennung pro Audiostunde, plus Zusatzpreis für die Sprechererkennung, wenn Sprecherlabels an sind. Siehe azure.microsoft.com/pricing/details/speech."
+  },
+  "signin": {
+    "title": "Microsoft-Anmeldung",
+    "intro": "Melde dich mit dem Microsoft-Konto an, das auf deiner Speech-Ressource die Rolle „Cognitive Services Speech User“ hat. Das Token bleibt verschlüsselt auf diesem Gerät und läuft nach etwa einer Stunde ab.",
+    "missing": "Fülle zuerst diese Einstellungen aus: {{fields}}.",
+    "field": {
+      "tenantId": "Mandanten-ID",
+      "clientId": "Anwendungs-ID (Client-ID)",
+      "endpoint": "Endpunkt"
+    },
+    "redirectTitle": "Umleitungs-URIs, die in deiner App-Registrierung einzutragen sind (Plattform: Single-Page-Anwendung):",
+    "signedOut": "Nicht angemeldet.",
+    "signedIn": "Angemeldet. Das Token ist gültig bis {{date}}.",
+    "expired": "Die gespeicherte Anmeldung ist abgelaufen. Melde dich erneut an, um Azure Speech zu nutzen.",
+    "signIn": "Mit Microsoft anmelden",
+    "signInAgain": "Erneut anmelden",
+    "signOut": "Abmelden",
+    "working": "Microsoft-Anmeldung wird abgeschlossen …",
+    "done": "Mit Microsoft angemeldet.",
+    "failed": "Die Microsoft-Anmeldung ist fehlgeschlagen: {{message}}",
+    "storeFailed": "Angemeldet, aber das Token konnte nicht gespeichert werden, weil der Schlüsseltresor gesperrt blieb. Melde dich nach dem Entsperren erneut an.",
+    "starting": "Microsoft-Anmeldeseite wird geöffnet …"
+  },
+  "errors": {
+    "no-credentials": "Gib zuerst deinen Azure-Speech-Schlüssel in den Engine-Einstellungen ein (oder wechsle zur Microsoft-Anmeldung).",
+    "auth": "Azure Speech hat die Zugangsdaten abgelehnt. Prüfe Schlüssel und Region und ob der Schlüssel zu dieser Ressource gehört.",
+    "forbidden": "Azure Speech hat den Zugriff verweigert. Prüfe die Rollenzuweisung oder die Netzwerkregeln der Ressource.",
+    "bad-request": "Azure Speech hat die Anfrage abgelehnt. Prüfe Sprache und Einstellungen dieser Engine.",
+    "bad-config": "Die Azure-Speech-Einstellungen sind unvollständig: {{message}}",
+    "quota": "Das Kontingent oder die Parallelitätsgrenze von Azure Speech ist erreicht. Versuche es später erneut oder nutze weniger Quellen.",
+    "connection-failed": "Azure Speech ist nicht erreichbar. Prüfe deine Verbindung sowie Region oder Endpunkt.",
+    "connect-failed": "Azure Speech konnte nicht gestartet werden: {{message}}",
+    "sdk-load-failed": "Die Azure-Speech-Komponente konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "oauth-expired": "Das Microsoft-Anmelde-Token ist abgelaufen. Verbindung wird neu aufgebaut.",
+    "oauth-signin-required": "Deine Microsoft-Anmeldung ist abgelaufen. Melde dich in Einstellungen → Engines erneut an."
+  }
+}

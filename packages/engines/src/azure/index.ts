@@ -501,9 +501,10 @@ export function createAzureEngine(deps: AzureDeps = {}): SttEngine {
     id: 'azure',
     label: 'Azure Speech',
     credentialFields: [
-      // key mode only: in Entra mode nothing is stored here (the vault holds the sign-in token instead)
-      { key: 'apiKey', kind: 'secret', labelKey: 'azure:credentials.apiKey', descriptionKey: 'azure:credentials.apiKeyHint', required: false },
+      // key mode only (`usesStoredKey`): in Entra mode the card shows the sign-in instead and the vault holds its token
+      { key: 'apiKey', kind: 'secret', labelKey: 'azure:credentials.apiKey', descriptionKey: 'azure:credentials.apiKeyHint' },
     ],
+    usesStoredKey: (config) => parseAzureConfig(config).authMode !== 'entra',
     loopbackTest: true,
     pricing: (config): EnginePricing => azurePricing(parseAzureConfig(config)),
     privacy: (config): EnginePrivacy => ({ key: 'azure:privacy', params: azurePrivacyParams(parseAzureConfig(config)) }),
@@ -512,6 +513,3 @@ export function createAzureEngine(deps: AzureDeps = {}): SttEngine {
     open,
   };
 }
-
-/** Registered by `apps/web/src/features/engine-azure` with the MSAL-backed token provider. */
-export const azureEngine: SttEngine = createAzureEngine();

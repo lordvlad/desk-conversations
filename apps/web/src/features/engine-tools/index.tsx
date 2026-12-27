@@ -8,7 +8,7 @@ registerEngineCardExtra({
   id: 'credentials',
   order: 10,
   component: CredentialEditor,
-  visible: (engine) => (engine.credentialFields?.length ?? 0) > 0,
+  visible: (engine, config) => (engine.credentialFields?.length ?? 0) > 0 && (engine.usesStoredKey?.(config) ?? true),
 });
 registerEngineCardExtra({
   id: 'loopback-test',

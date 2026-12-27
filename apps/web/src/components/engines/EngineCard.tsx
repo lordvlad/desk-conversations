@@ -54,7 +54,7 @@ export function EngineCard({ engine, env, language }: EngineCardProps) {
   const summary = languageSummary(cap.languages);
   const languageOk = supportsLanguage(cap.languages, language);
   const showLocalPack = engine.id === 'webspeech' && env.speechRecognition.onDevice && config.processLocally === true;
-  const visibleExtras = compat.ok ? extras.filter((x) => (!x.engineIds || x.engineIds.includes(engine.id)) && (x.visible?.(engine) ?? true)) : [];
+  const visibleExtras = compat.ok ? extras.filter((x) => (!x.engineIds || x.engineIds.includes(engine.id)) && (x.visible?.(engine, config) ?? true)) : [];
   const configurable = compat.ok && hasConfigFields(engine.configSchema);
 
   const saveConfig = (next: EngineConfig) => {
