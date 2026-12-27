@@ -1,0 +1,42 @@
+{
+  "label": "Deepgram",
+  "description": "Fast cloud speech recognition with live partial text, speaker labels and custom terms.",
+  "privacy": {
+    "us": "Audio is streamed to Deepgram ({{host}}, USA) for transcription.",
+    "eu": "Audio is streamed to Deepgram's EU endpoint ({{host}}) for transcription.",
+    "custom": "Audio is streamed to your own endpoint ({{host}}) for transcription."
+  },
+  "config": {
+    "model": "Model",
+    "modelHint": "Nova-3 is the most accurate and supports custom terms (names). Nova-2 is the previous generation.",
+    "multilingual": "Multilingual (language switching)",
+    "multilingualHint": "Detects the language per sentence instead of using the session language. Costs a little more.",
+    "diarize": "Speaker labels",
+    "diarizeHint": "Lets Deepgram tell speakers apart within one audio source. Billed as an add-on.",
+    "smartFormat": "Smart formatting",
+    "smartFormatHint": "Formats numbers, dates and similar. Included in the price.",
+    "endpointingMs": "Pause before text is final (ms)",
+    "endpointingMsHint": "Shorter pauses finalize text faster but may split sentences. 10 to 2000 ms.",
+    "region": "Region",
+    "regionHint": "EU keeps processing inside the European Union. Needs a Deepgram project with EU access.",
+    "endpoint": "Custom endpoint",
+    "endpointHint": "For self-hosted Deepgram or a proxy, e.g. wss://deepgram.example.org. Replaces the region."
+  },
+  "credentials": {
+    "apiKey": "Deepgram API key",
+    "apiKeyHint": "Create a key in the Deepgram console under API Keys. Use a key with limited scope and a spend limit, not your admin key."
+  },
+  "pricing": {
+    "note": "Pay-as-you-go streaming price: Nova-3 transcription plus speaker labels (if on) and custom-term prompting. Deepgram currently runs promotional prices; check deepgram.com/pricing."
+  },
+  "errors": {
+    "no-credentials": "Enter your Deepgram API key in the engine settings first.",
+    "auth": "Deepgram rejected the API key. Check that it is correct, active and allowed to transcribe.",
+    "connect-failed": "Couldn't connect to Deepgram. Check your network, region and endpoint settings.",
+    "connection-closed": "The connection to Deepgram was interrupted. Reconnecting.",
+    "provider-error": "Deepgram reported a problem: {{message}}",
+    "language-not-supported": "Deepgram Nova-3 doesn't support the selected language. Pick another language or enable multilingual mode.",
+    "invalid-endpoint": "The custom endpoint isn't a valid address. Use something like wss://deepgram.example.org.",
+    "unsupported": "This browser can't open WebSocket connections."
+  }
+}

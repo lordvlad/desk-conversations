@@ -1,0 +1,43 @@
+{
+  "credentials": {
+    "title": "Access key",
+    "stored": "A key is stored, encrypted on this device (saved {{date}}).",
+    "storedOauth": "A sign-in token is stored, encrypted on this device.",
+    "none": "No key stored yet.",
+    "save": "Save key",
+    "cancel": "Cancel",
+    "replace": "Replace key",
+    "remove": "Remove key",
+    "saved": "Saved. The key is encrypted in your key vault.",
+    "removed": "Key removed.",
+    "missing": "Enter the key first.",
+    "saveFailed": "Couldn't update the key vault. Check Settings → Key vault.",
+    "vaultCancelled": "Not saved: the key vault stays locked.",
+    "encryptionNote": "The key is stored encrypted in this browser and only ever sent to the provider you picked."
+  },
+  "test": {
+    "title": "Connection test",
+    "button": "Test connection",
+    "hint": "Plays a 5 s sample to the provider and measures the delay. Usage is billed by the provider.",
+    "running": "Testing…",
+    "okTitle": "Connection works",
+    "connected": "Connected after {{seconds}} s.",
+    "firstText": "First text appeared after {{seconds}} s.",
+    "noText": "Connected, but the sample produced no text. Check the speech language and the provider's model settings.",
+    "failTitle": "Test failed"
+  },
+  "cost": {
+    "label": "Price",
+    "single": "About {{price}} per minute ({{hour}} per hour).",
+    "multi_one": "{{count}} source × {{price}}/min = {{total}}/min ({{hour}} per hour).",
+    "multi_other": "{{count}} sources × {{price}}/min = {{total}}/min ({{hour}} per hour)."
+  },
+  "errors": {
+    "auth": "The provider rejected the credentials. Check the key in Settings → Engines.",
+    "no-credentials": "No key is set for this engine. Add it in Settings → Engines.",
+    "connect-failed": "Couldn't reach the provider. Check your connection; trying again.",
+    "vault-locked": "The key vault is locked. Unlock it to use this engine.",
+    "quota": "The provider's quota or rate limit is exhausted.",
+    "oauth-signin-required": "Your Microsoft sign-in expired. Sign in again in Settings → Engines."
+  }
+}

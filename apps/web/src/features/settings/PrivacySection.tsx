@@ -3,6 +3,7 @@ import { IconShieldLock } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { requestPersistentStorage } from '@dc/core';
+import { getEngine } from '@dc/engines';
 import { deleteAllCredentials, deleteAllHistory, deleteAllVoiceProfiles, settingsStore } from '@dc/store';
 import { formatBytes } from '../../components/appearance/files';
 import { ConfirmDialog } from '../../lib/ConfirmDialog';
@@ -22,8 +23,19 @@ export function PrivacySection() {
   const [confirm, setConfirm] = useState<Danger | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const lang = i18n.language;
-  const engineLabel = i18n.exists(`engines:${engineId}.label`) ? tr(`engines:${engineId}.label`) : engineId;
-  const enginePrivacy = i18n.exists(`engines:${engineId}.privacy`) ? tr(`engines:${engineId}.privacy`) : t('engines:privacy.generic');
+  const engineLabel = i18n.exists(`${engineId}:label`)
+    ? tr(`${engineId}:label`)
+    : i18n.exists(`engines:${engineId}.label`)
+      ? tr(`engines:${engineId}.label`)
+      : engineId;
+  const engineConfig = useSettings((s) => s.engineConfigs[s.engineId]);
+  const dynamic = getEngine(engineId)?.privacy?.(engineConfig);
+  const enginePrivacy =
+    dynamic && i18n.exists(dynamic.key)
+      ? tr(dynamic.key, dynamic.params)
+      : i18n.exists(`engines:${engineId}.privacy`)
+        ? tr(`engines:${engineId}.privacy`)
+        : t('engines:privacy.generic');
 
   const fail = () => setStatus({ kind: 'error', text: t('privacy.delete.failed') });
 

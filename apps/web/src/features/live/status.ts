@@ -1,3 +1,4 @@
+import { resolveEngineErrorKey } from '../../lib/engineErrors';
 import type { SessionStatus } from '../../session/status';
 
 /** What the top bar shows: derived from the capture phase plus the per-source connection states. */
@@ -33,7 +34,12 @@ export type ErrorMessageRef = { key: string; params: { message: string } };
 export function errorMessage(
   error: { code: string; message: string; scope: 'audio' | 'engine' },
   exists: (key: string) => boolean,
+  /** the session's engine: its own `<engineId>:errors.<code>` / `cloud:errors.<code>` texts take precedence */
+  engineId?: string,
 ): ErrorMessageRef {
+  if (error.scope === 'engine') {
+    return { key: resolveEngineErrorKey(error.code, engineId, exists), params: { message: error.message } };
+  }
   const key = `errors:${error.scope}.${error.code}`;
   return { key: exists(key) ? key : 'errors:engine.unknown', params: { message: error.message } };
 }

@@ -96,7 +96,7 @@ export function HomeScreen() {
       navigate('/live');
     } catch (e) {
       const err = e as Partial<CaptureError> & Error;
-      setError(captureErrorMessage(te, { code: err.code, scope: err.scope, message: err.message }));
+      setError(captureErrorMessage(te, { code: err.code, scope: err.scope, message: err.message, engineId: settingsStore.getState().engineId }, (k) => i18n.exists(k)));
     } finally {
       setLocalStarting(false);
     }

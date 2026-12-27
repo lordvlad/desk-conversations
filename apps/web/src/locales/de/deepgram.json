@@ -1,0 +1,42 @@
+{
+  "label": "Deepgram",
+  "description": "Schnelle Cloud-Spracherkennung mit Live-Zwischentext, Sprecherlabels und eigenen Begriffen.",
+  "privacy": {
+    "us": "Audio wird zur Transkription an Deepgram ({{host}}, USA) gesendet.",
+    "eu": "Audio wird zur Transkription an den EU-Endpunkt von Deepgram ({{host}}) gesendet.",
+    "custom": "Audio wird zur Transkription an deinen eigenen Endpunkt ({{host}}) gesendet."
+  },
+  "config": {
+    "model": "Modell",
+    "modelHint": "Nova-3 ist am genauesten und unterstützt eigene Begriffe (Namen). Nova-2 ist die Vorgängergeneration.",
+    "multilingual": "Mehrsprachig (Sprachwechsel)",
+    "multilingualHint": "Erkennt die Sprache pro Satz, statt die Sitzungssprache zu nehmen. Kostet etwas mehr.",
+    "diarize": "Sprecherlabels",
+    "diarizeHint": "Deepgram unterscheidet Sprecher innerhalb einer Audioquelle. Wird als Zusatz berechnet.",
+    "smartFormat": "Intelligente Formatierung",
+    "smartFormatHint": "Formatiert Zahlen, Daten und Ähnliches. Im Preis enthalten.",
+    "endpointingMs": "Pause bis zum endgültigen Text (ms)",
+    "endpointingMsHint": "Kürzere Pausen schließen Text schneller ab, teilen aber eher Sätze. 10 bis 2000 ms.",
+    "region": "Region",
+    "regionHint": "EU hält die Verarbeitung innerhalb der Europäischen Union. Braucht ein Deepgram-Projekt mit EU-Zugang.",
+    "endpoint": "Eigener Endpunkt",
+    "endpointHint": "Für selbst gehostetes Deepgram oder einen Proxy, z. B. wss://deepgram.example.org. Ersetzt die Region."
+  },
+  "credentials": {
+    "apiKey": "Deepgram-API-Schlüssel",
+    "apiKeyHint": "Erstelle in der Deepgram-Konsole unter API Keys einen Schlüssel. Nimm einen Schlüssel mit eingeschränkten Rechten und Ausgabenlimit, nicht deinen Admin-Schlüssel."
+  },
+  "pricing": {
+    "note": "Pay-as-you-go-Preis für Streaming: Nova-3-Transkription plus Sprecherlabels (falls an) und eigene Begriffe. Deepgram hat gerade Aktionspreise; prüfe deepgram.com/pricing."
+  },
+  "errors": {
+    "no-credentials": "Gib zuerst deinen Deepgram-API-Schlüssel in den Engine-Einstellungen ein.",
+    "auth": "Deepgram hat den API-Schlüssel abgelehnt. Prüfe, ob er richtig, aktiv und zum Transkribieren berechtigt ist.",
+    "connect-failed": "Verbindung zu Deepgram nicht möglich. Prüfe Netzwerk, Region und Endpunkt.",
+    "connection-closed": "Die Verbindung zu Deepgram wurde unterbrochen. Verbinde neu.",
+    "provider-error": "Deepgram meldet ein Problem: {{message}}",
+    "language-not-supported": "Deepgram Nova-3 unterstützt die gewählte Sprache nicht. Wähle eine andere Sprache oder aktiviere den mehrsprachigen Modus.",
+    "invalid-endpoint": "Der eigene Endpunkt ist keine gültige Adresse. Nutze z. B. wss://deepgram.example.org.",
+    "unsupported": "Dieser Browser kann keine WebSocket-Verbindungen öffnen."
+  }
+}

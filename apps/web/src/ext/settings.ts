@@ -20,6 +20,8 @@ export type EngineCardExtraDef = RegistryItem & {
   component: ComponentType<{ engine: SttEngine }>;
   /** only render for these engine ids (default: all) */
   engineIds?: string[];
+  /** further per-engine filter (e.g. "engine declares credential fields"); default: always */
+  visible?: (engine: SttEngine) => boolean;
 };
 export const engineCardExtras = createRegistry<EngineCardExtraDef>();
 export const registerEngineCardExtra = engineCardExtras.register;

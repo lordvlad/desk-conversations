@@ -1,0 +1,135 @@
+{
+  "title": "Schlüsseltresor",
+  "description": "Wie deine API-Schlüssel und Stimmprofile geschützt sind",
+  "status": {
+    "heading": "Aktueller Schutz",
+    "protection": "Schutz",
+    "mode": {
+      "passkey": "Passkey",
+      "passphrase": "Passphrase",
+      "local": "Nur dieses Gerät"
+    },
+    "state": {
+      "unlocked": "Entsperrt",
+      "locked": "Gesperrt"
+    },
+    "unlockedSince": "Entsperrt seit {{time}}",
+    "lockNow": "Jetzt sperren",
+    "unlock": "Entsperren…",
+    "lockHint": "Beim Sperren wird nur der Schlüssel im Arbeitsspeicher vergessen. Eine laufende Sitzung funktioniert weiter.",
+    "localNote": "Dieser Schutz ist immer offen, deshalb gibt es nichts zu sperren."
+  },
+  "protection": {
+    "heading": "Schutz wählen",
+    "intro": "Gespeicherte API-Schlüssel und Stimmprofile sind immer verschlüsselt. Hier legst du fest, woher der Schlüssel kommt. Beim Wechsel wird alles in einem Schritt neu verschlüsselt. Geht etwas schief, bleibt alles wie vorher.",
+    "active": "Aktiv",
+    "passkey": {
+      "title": "Passkey",
+      "description": "Der Schlüssel kommt von einem Passkey auf diesem Gerät oder deinem Sicherheitsschlüssel (WebAuthn). Du entsperrst per Fingerabdruck, Gesicht oder PIN. Nichts zu merken.",
+      "setup": "Passkey einrichten",
+      "replace": "Neuen Passkey verwenden",
+      "unknown": "Dein Browser kann vorab nicht sagen, ob dein Passkey das unterstützt. Wir prüfen es bei der Einrichtung.",
+      "unsupported": "Dieser Browser oder dieses Gerät kann dafür keine Passkeys nutzen."
+    },
+    "passphrase": {
+      "title": "Passphrase",
+      "description": "Der Schlüssel wird aus einer Passphrase abgeleitet, die du zum Entsperren eingibst. Sie wird nie gespeichert.",
+      "current": "Aktuelle Passphrase",
+      "new": "Neue Passphrase",
+      "confirm": "Neue Passphrase wiederholen",
+      "hint": "Mindestens {{min}} Zeichen. Sie lässt sich nicht wiederherstellen: Wenn du sie vergisst, musst du den Tresor löschen.",
+      "set": "Passphrase festlegen",
+      "change": "Passphrase ändern",
+      "mismatch": "Die beiden Passphrasen sind verschieden."
+    },
+    "local": {
+      "title": "Nur dieses Gerät",
+      "description": "Der Schlüssel liegt in diesem Browser-Profil und fragt nie nach. Bequem, aber weniger geschützt.",
+      "ack": "Ich habe verstanden: Die Schlüssel sind verschlüsselt gespeichert, aber der Schlüssel selbst liegt ungeschützt in diesem Browser-Profil. Wer Zugriff auf dieses Profil hat, kann sie lesen.",
+      "use": "Nur dieses Gerät verwenden",
+      "ackedAt": "Bestätigt am {{date}}"
+    }
+  },
+  "idle": {
+    "heading": "Automatisch sperren",
+    "label": "Nach Inaktivität sperren",
+    "hint": "Gilt auch, wenn dieser Tab so lange im Hintergrund bleibt.",
+    "disabled": "Bei „Nur dieses Gerät“ nicht nötig: Dieser Schlüssel lässt sich nicht sperren.",
+    "never": "Nie",
+    "minutes_one": "{{count}} Minute",
+    "minutes_other": "{{count}} Minuten"
+  },
+  "credentials": {
+    "heading": "Gespeicherte Schlüssel",
+    "empty": "Es sind keine Schlüssel gespeichert.",
+    "engine": "Engine",
+    "kind": "Art",
+    "created": "Gespeichert",
+    "expires": "Läuft ab",
+    "noExpiry": "–",
+    "actions": "Aktionen",
+    "delete": "Löschen",
+    "deleteLabel": "Schlüssel von {{engine}} löschen",
+    "kinds": {
+      "apiKey": "API-Schlüssel",
+      "oauth": "Anmelde-Token"
+    }
+  },
+  "danger": {
+    "heading": "Löschen",
+    "deleteAll": {
+      "button": "Alle Schlüssel löschen",
+      "title": "Alle Schlüssel löschen?",
+      "confirm": "Alle gespeicherten API-Schlüssel und Anmelde-Token werden gelöscht. Stimmprofile und die Schutz-Einstellung bleiben erhalten.",
+      "done": "Alle Schlüssel wurden gelöscht."
+    },
+    "erase": {
+      "hint": "Entsperren geht nicht?",
+      "button": "Passphrase vergessen? Tresor löschen",
+      "title": "Tresor löschen?",
+      "confirm": "Damit werden alle gespeicherten Schlüssel UND alle Stimmprofile endgültig gelöscht und der Schutz auf „Nur dieses Gerät“ zurückgesetzt. Das lässt sich nicht rückgängig machen.",
+      "confirmButton": "Alles löschen",
+      "done": "Der Tresor wurde gelöscht."
+    }
+  },
+  "unlock": {
+    "title": "Schlüsseltresor entsperren",
+    "passphraseHint": "Gib deine Passphrase ein, um gespeicherte Schlüssel und Stimmprofile zu nutzen.",
+    "passphraseLabel": "Passphrase",
+    "submit": "Entsperren",
+    "passkeyHint": "Bestätige mit deinem Passkey, um gespeicherte Schlüssel und Stimmprofile zu nutzen.",
+    "usePasskey": "Passkey verwenden",
+    "cancel": "Abbrechen",
+    "forgot": "Vergessen? Du kannst den Tresor unter Einstellungen → Schlüsseltresor löschen."
+  },
+  "ack": {
+    "title": "Schlüssel liegen in diesem Browser-Profil",
+    "body": "Schlüssel werden verschlüsselt gespeichert, aber der Schlüssel selbst liegt in diesem Browser-Profil. Wer Zugriff auf dieses Profil hat, kann sie lesen.",
+    "hint": "Für besseren Schutz wähle unter Einstellungen → Schlüsseltresor einen Passkey oder eine Passphrase.",
+    "confirm": "Verstanden",
+    "cancel": "Abbrechen"
+  },
+  "feedback": {
+    "passphraseSet": "Passphrase festgelegt. Deine Schlüssel sind neu verschlüsselt.",
+    "passphraseChanged": "Passphrase geändert.",
+    "passkeySet": "Passkey eingerichtet. Deine Schlüssel sind neu verschlüsselt.",
+    "localSet": "Schutz auf „Nur dieses Gerät“ umgestellt.",
+    "locked": "Tresor gesperrt.",
+    "working": "Einen Moment…"
+  },
+  "errors": {
+    "locked": "Der Schlüsseltresor ist gesperrt. Entsperre ihn, um deine gespeicherten Schlüssel zu nutzen, und starte dann neu.",
+    "passphrase-too-short": "Die Passphrase ist zu kurz.",
+    "wrong-passphrase": "Diese Passphrase ist falsch.",
+    "wrong-mode": "Das passt nicht zum aktuellen Schutz. Lade die Seite neu und versuche es noch einmal.",
+    "ack-required": "Bitte bestätige zuerst, dass du das Risiko verstanden hast.",
+    "passkey-unsupported": "Dieser Passkey oder Browser kann hier nicht genutzt werden (es fehlt die nötige WebAuthn-PRF-Unterstützung). Es wurde nichts geändert.",
+    "passkey-cancelled": "Die Passkey-Abfrage wurde abgebrochen oder ist abgelaufen. Es wurde nichts geändert.",
+    "passkey-failed": "Der Passkey hat nicht funktioniert. Es wurde nichts geändert.",
+    "reseal-failed": "Ein gespeicherter Eintrag konnte nicht neu verschlüsselt werden. Es wurde nichts geändert. Lösche die unlesbaren Schlüssel oder den ganzen Tresor und versuche es erneut.",
+    "reseal-conflict": "Gespeicherte Schlüssel wurden in einem anderen Tab geändert. Es wurde nichts geändert. Versuche es erneut.",
+    "bad-meta": "Die Tresor-Einstellungen sind beschädigt. Du kannst den Tresor löschen und neu beginnen.",
+    "storage-failed": "Die Tresor-Einstellungen konnten nicht gespeichert werden. Es wurde nichts geändert.",
+    "unknown": "Etwas ist schiefgegangen. Es wurde nichts geändert."
+  }
+}

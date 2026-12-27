@@ -1,7 +1,8 @@
 import type { TFunction } from 'i18next';
 import errors from '../locales/en/errors.json';
+import { resolveEngineErrorKey } from './engineErrors';
 
-export type CaptureErrorLike = { code?: string; scope?: 'audio' | 'engine'; message?: string };
+export type CaptureErrorLike = { code?: string; scope?: 'audio' | 'engine'; message?: string; engineId?: string };
 
 type ErrorKey =
   | `audio.${keyof typeof errors.audio}`
@@ -22,7 +23,18 @@ export function captureErrorKey(scope: 'audio' | 'engine', code: string | undefi
 }
 
 /** Localized, user-facing text for a capture failure. */
-export function captureErrorMessage(t: TFunction<'errors'>, e: CaptureErrorLike): string {
+export function captureErrorMessage(
+  t: TFunction<'errors'>,
+  e: CaptureErrorLike,
+  /** i18n key lookup; enables the engine-specific texts (`<engineId>:errors.<code>`, `cloud:errors.<code>`) */
+  exists?: (key: string) => boolean,
+): string {
+  if (exists && (e.scope ?? 'engine') === 'engine' && e.code) {
+    const key = resolveEngineErrorKey(e.code, e.engineId, exists);
+    if (key !== 'errors:engine.unknown' && !key.startsWith('errors:engine.')) {
+      return (t as unknown as (k: string, o: object) => string)(key, { message: e.message ?? e.code });
+    }
+  }
   const key = captureErrorKey(e.scope ?? 'engine', e.code);
   return t(key, { message: e.message ?? e.code ?? '' });
 }

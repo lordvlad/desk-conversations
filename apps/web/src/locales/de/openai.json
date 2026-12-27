@@ -1,0 +1,47 @@
+{
+  "label": "OpenAI Realtime-Transkription",
+  "description": "Live-Untertitel mit den Streaming-Sprachmodellen von OpenAI. Du brauchst einen eigenen OpenAI-API-Schlüssel; keine Sprecherlabels.",
+  "privacy": {
+    "default": "Der Ton der Sätze, die du sprichst, wird zur Transkription an OpenAI ({{host}}, USA) gestreamt. Stille wird nicht gesendet.",
+    "custom": "Der Ton der Sätze, die du sprichst, wird zur Transkription an deinen eigenen Endpunkt ({{host}}) gestreamt. Stille wird nicht gesendet."
+  },
+  "config": {
+    "model": "Modell",
+    "modelHint": "gpt-live-transcribe zeigt Text schon beim Sprechen. gpt-transcribe ist günstiger, zeigt Text aber erst nach jedem Satz. Die gpt-4o-Modelle sind veraltet und werden am 26.02.2027 abgeschaltet.",
+    "delay": "Tempo oder Genauigkeit",
+    "delayHint": "Nur für gpt-live-transcribe. „low“ zeigt Text schnell; höhere Werte warten auf mehr Kontext und machen weniger Fehler.",
+    "authMode": "Anmeldung",
+    "authModeHint": "ephemeral: Für jede Verbindung wird mit deinem Schlüssel ein kurzlebiges Client-Secret angefordert. direct: Dein Schlüssel wird direkt für die Verbindung genutzt (auch der Ersatz, wenn das Secret nicht angefordert werden kann).",
+    "silenceMs": "Pause, die einen Satz beendet (ms)",
+    "silenceMsHint": "Wie lange du still sein musst, bis der aktuelle Satz abgeschlossen wird. 300 bis 3000 ms.",
+    "maxTurnSeconds": "Längster Satz (Sekunden)",
+    "maxTurnSecondsHint": "Sprache ohne Pause wird in Teile dieser Länge zerlegt. 5 bis 60 Sekunden.",
+    "endpoint": "Eigener Endpunkt",
+    "endpointHint": "Für ein Gateway oder einen kompatiblen Dienst, z. B. wss://gateway.example.org/v1/realtime. Unverändert lassen, um OpenAI direkt zu nutzen."
+  },
+  "credentials": {
+    "apiKey": "OpenAI-API-Schlüssel",
+    "apiKeyHint": "Erstelle einen Schlüssel auf platform.openai.com unter API keys. Nimm einen Projektschlüssel mit Ausgabenlimit, nicht deinen Admin-Schlüssel."
+  },
+  "pricing": {
+    "note": "OpenAI rechnet die Realtime-Transkription pro gesendeter Audiominute ab. Es wird nur Sprache gesendet, ruhige Phasen kosten nichts.",
+    "noteLegacy": "Schätzung: OpenAI rechnet die gpt-4o-Transkriptionsmodelle pro Token ab; das hier ist die Minutenschätzung von OpenAI. Es wird nur Sprache gesendet."
+  },
+  "errors": {
+    "no-credentials": "Gib zuerst deinen OpenAI-API-Schlüssel in den Engine-Einstellungen ein.",
+    "auth": "OpenAI hat den API-Schlüssel abgelehnt. Prüfe, ob er richtig und aktiv ist und die Realtime-API nutzen darf.",
+    "quota": "Dein OpenAI-Konto hat kein Guthaben mehr oder das Ausgabenlimit ist erreicht.",
+    "rate-limit": "OpenAI meldet, dass du gerade zu viel sendest. Teile der Sprache können fehlen.",
+    "model-not-available": "Dein OpenAI-Projekt kann das gewählte Modell nicht nutzen. Wähle in den Engine-Einstellungen ein anderes Modell.",
+    "invalid-request": "OpenAI hat die Transkriptionseinstellungen abgelehnt: {{message}}",
+    "invalid-endpoint": "Der eigene Endpunkt ist keine gültige Adresse. Nutze etwas wie wss://gateway.example.org/v1/realtime.",
+    "connect-failed": "Die Verbindung zu OpenAI ist fehlgeschlagen. Prüfe dein Netzwerk und die Endpunkt-Einstellungen.",
+    "connection-closed": "Die Verbindung zu OpenAI wurde unterbrochen. Sie wird neu aufgebaut.",
+    "session-expired": "Die OpenAI-Sitzung hat ihre Zeitgrenze erreicht. Sie wird neu aufgebaut.",
+    "server-error": "Bei OpenAI gab es ein Serverproblem. Die Verbindung wird neu aufgebaut.",
+    "rejected": "OpenAI hat die Verbindung beendet und lehnt sie weiter ab. Prüfe deinen Schlüssel und die Projekteinstellungen.",
+    "provider-error": "OpenAI meldet ein Problem: {{message}}",
+    "transcription-failed": "Ein Satz konnte nicht transkribiert werden und wurde übersprungen.",
+    "unsupported": "Dieser Browser kann keine WebSocket-Verbindungen öffnen."
+  }
+}

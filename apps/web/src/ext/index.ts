@@ -5,6 +5,7 @@ export * from './router';
 export * from './settings';
 export * from './live';
 export * from './home';
+export * from './hosts';
 export { registerSessionHook, sessionHooks, type SessionHookDef } from '../session/hooks';
 export { registerEngine } from '@dc/engines';
 export { registerAttributorFactory } from '@dc/analysis';

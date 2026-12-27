@@ -20,6 +20,7 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
+    "@azure/msal-browser": "^5.32.0",
     "@fontsource-variable/inter": "^6.0.0",
     "@fontsource-variable/lexend": "^6.0.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
@@ -29,6 +30,7 @@
     "@tabler/icons-react": "^3.62.0",
     "dexie": "^4.4.7",
     "i18next": "^27.2.17",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.5",
