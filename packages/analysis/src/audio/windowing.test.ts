@@ -38,7 +38,7 @@ describe('WindowScheduler', () => {
     ]);
   });
 
-  test('tail window = last 1.5 s of the region when ≥ 400 ms are uncovered, marked short', () => {
+  test('tail window = last 1.5 s of the region when ≥ 300 ms are uncovered, marked short', () => {
     const w = simulate(0, 2700); // full: [0,1500] [750,2250]; uncovered 450 ms
     expect(w).toEqual([
       { regionId: 1, t0: 0, t1: 1500, short: false },
@@ -47,8 +47,8 @@ describe('WindowScheduler', () => {
     ]);
   });
 
-  test('no tail window when less than 400 ms is uncovered', () => {
-    const w = simulate(0, 2600); // uncovered 350 ms
+  test('no tail window when less than 300 ms is uncovered', () => {
+    const w = simulate(0, 2540); // uncovered 290 ms
     expect(w.map((x) => x.short)).toEqual([false, false]);
   });
 
@@ -57,9 +57,10 @@ describe('WindowScheduler', () => {
     expect(simulate(0, 600)).toEqual([{ regionId: 1, t0: 0, t1: 600, short: true }]);
   });
 
-  test('regions shorter than 600 ms produce nothing', () => {
-    expect(simulate(0, 599)).toEqual([]);
-    expect(simulate(0, 320)).toEqual([]);
+  test('regions shorter than 300 ms produce nothing, a one-word answer of 0.4 s gets a short window', () => {
+    expect(simulate(0, 299)).toEqual([]);
+    expect(simulate(0, 256)).toEqual([]);
+    expect(simulate(0, 400)).toEqual([{ regionId: 1, t0: 0, t1: 400, short: true }]);
   });
 
   test('state resets per region (ids), also after a short region', () => {

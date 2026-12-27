@@ -13,11 +13,17 @@ export type RegionConfig = {
   frameMs: number;
 };
 
+/**
+ * `closeSilenceMs` is deliberately short: the gap between two people taking turns is 0.2–0.6 s, and an embedding window
+ * never leaves its region, so a region that bridges a speaker change gives mixed-voice windows that the fusion engine
+ * cannot tell apart from a real voice (measured on the P3 eval set: ≥ 2-window turns 100 % right either way, but with a
+ * 500 ms bridge the short turns that follow another speaker came out confidently wrong; docs/speaker-eval.md).
+ */
 export const DEFAULT_REGION_CONFIG: RegionConfig = {
   onThreshold: 0.5,
   offThreshold: 0.35,
   minSpeechMs: 250,
-  closeSilenceMs: 500,
+  closeSilenceMs: 150,
   frameMs: 32,
 };
 

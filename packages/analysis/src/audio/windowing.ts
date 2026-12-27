@@ -10,7 +10,11 @@ export type WindowConfig = {
   minWindowMs: number;
 };
 
-export const DEFAULT_WINDOW_CONFIG: WindowConfig = { windowMs: 1500, hopMs: 750, minTailMs: 400, minWindowMs: 600 };
+/**
+ * Regions down to 0.3 s still get a (short, down-weighted, tempered) window so that one-word answers ("Okay.", "Really?")
+ * carry *some* acoustic evidence of their own instead of falling back to the previous speaker (P3 eval set).
+ */
+export const DEFAULT_WINDOW_CONFIG: WindowConfig = { windowMs: 1500, hopMs: 750, minTailMs: 300, minWindowMs: 300 };
 
 /** A window that should be embedded (audio ms). `short` = shorter than nominal or a tail window. */
 export type WindowSpec = { regionId: number; t0: number; t1: number; short: boolean };

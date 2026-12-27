@@ -34,6 +34,8 @@ import {
   type EnrolledSpeaker,
   type FusionEngineApi,
   type PipelineEvent,
+  type RegionConfig,
+  type WindowConfig,
   type RetrainMonitorApi,
   type Suggestion,
   type VoiceFrame,
@@ -62,6 +64,8 @@ let outFile: string | undefined;
 let noReport = false;
 let useCache = true;
 let dumpFile: string | undefined;
+const regionOverrides: Partial<RegionConfig> = {};
+const windowOverrides: Partial<WindowConfig> = {};
 let cacheDir = process.env.DC_P3_EVAL_CACHE ?? join(dirname(DATASET_DIR), 'eval-cache');
 let modelsDir = process.env.DC_P3_MODELS ?? '/data/cache/dc/p3/models';
 for (let i = 0; i < args.length; i++) {
@@ -74,6 +78,12 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--no-cache') useCache = false;
   else if (a === '--cache-dir') cacheDir = args[++i] ?? cacheDir;
   else if (a === '--dump') dumpFile = args[++i];
+  else if (a === '--close-silence-ms') regionOverrides.closeSilenceMs = Number(args[++i]);
+  else if (a === '--min-speech-ms') regionOverrides.minSpeechMs = Number(args[++i]);
+  else if (a === '--window-ms') windowOverrides.windowMs = Number(args[++i]);
+  else if (a === '--hop-ms') windowOverrides.hopMs = Number(args[++i]);
+  else if (a === '--min-window-ms') windowOverrides.minWindowMs = Number(args[++i]);
+  else if (a === '--min-tail-ms') windowOverrides.minTailMs = Number(args[++i]);
   else if (a === '--models-dir') modelsDir = args[++i] ?? modelsDir;
   else {
     console.error(`unknown argument ${a}\nusage: bun scripts/p3/eval.ts [--minutes N] [--scenario a,b] [--int8] [--out FILE] [--no-report] [--no-cache] [--cache-dir DIR] [--dump FILE]`);
@@ -129,6 +139,8 @@ const recCache = new Map<string, Promise<Rec[]>>();
 async function recordPipeline(sourceId: string, pcm: Float32Array): Promise<Rec[]> {
   const t0 = performance.now();
   const pipeline = analysis.createPipeline(sourceId, {
+    regions: regionOverrides,
+    windows: windowOverrides,
     onError: (e) => {
       pipelineErrors++;
       console.error(`[eval] pipeline ${sourceId} error`, e);
@@ -170,7 +182,7 @@ function recordedFile(sourceId: string, relFile: string, maxMs: number): Promise
     p = (async () => {
       const file = Bun.file(datasetPath(relFile));
       const h = new Bun.CryptoHasher('sha256');
-      h.update(`${cacheSalt}|${sourceId}|${relFile}|${maxMs}|${file.size}|${file.lastModified}|${FRAME_SAMPLES}`);
+      h.update(`${cacheSalt}|${sourceId}|${relFile}|${maxMs}|${file.size}|${file.lastModified}|${FRAME_SAMPLES}|${JSON.stringify([regionOverrides, windowOverrides])}`);
       const cacheFile = join(cacheDir, `${h.digest('hex').slice(0, 24)}.v8`);
       if (useCache && (await Bun.file(cacheFile).exists())) {
         log(`cached  ${relFile}`);

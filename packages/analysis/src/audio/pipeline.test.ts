@@ -97,7 +97,7 @@ describe('createSpeakerPipelineCore', () => {
     expect(r.errors).toEqual([]);
   });
 
-  test('tail window when the region closes with ≥ 400 ms uncovered; flush() closes a still-open region', async () => {
+  test('tail window when the region closes with ≥ 300 ms uncovered; flush() closes a still-open region', async () => {
     const r = rig();
     r.feed(audio([SPEECH, 2688], [QUIET, 1000])); // 84 frames: 438 ms beyond the last full window
     await r.pipeline.flush();
@@ -116,13 +116,13 @@ describe('createSpeakerPipelineCore', () => {
 
   test('speechRatio is the share of VAD speech frames inside the window', async () => {
     const r = rig();
-    // 1.0 s speech, 0.4 s silence (bridged), 1.0 s speech → one region 0–2.4 s; window [0,1500] has 0.4 s silence
-    r.feed(audio([SPEECH, 1000], [QUIET, 400], [SPEECH, 1000], [QUIET, 1000]));
+    // 1.0 s speech, 0.1 s silence (bridged), 1.0 s speech → one region 0–2.1 s; window [0,1500] has 0.1 s silence
+    r.feed(audio([SPEECH, 1000], [QUIET, 100], [SPEECH, 1000], [QUIET, 1000]));
     await r.pipeline.flush();
     const first = r.windows()[0]!;
     expect([first.t0, first.t1]).toEqual([0, 1500]);
-    expect(first.speechRatio).toBeGreaterThan(0.6);
-    expect(first.speechRatio).toBeLessThan(0.8); // ≈ 31 speech frames of 46 → 0.67… (0.4 s of silence is bridged only after 500 ms)
+    expect(first.speechRatio).toBeGreaterThan(0.85);
+    expect(first.speechRatio).toBeLessThan(0.98); // ≈ 43 speech frames of 46 → 0.93 (a 100 ms gap is bridged, silence ≥ 150 ms would split)
   });
 
   test('frame events: 32 ms grid, hysteresis-smoothed speech flag, p and rms', async () => {
