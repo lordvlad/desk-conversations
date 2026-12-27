@@ -1,0 +1,4 @@
+/* banner action buttons must never be squeezed by a long message (e.g. "Share again" at 360 px) */
+.dc-banner > .mantine-Button-root {
+  flex: none;
+}

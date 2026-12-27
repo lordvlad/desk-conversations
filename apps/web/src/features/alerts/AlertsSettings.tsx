@@ -216,7 +216,7 @@ function SoundsSection() {
               />
               {c.enabled ? (
                 <Stack gap={4} pl={44}>
-                  <Text size="sm" id={`dc-thr-${def.id}`}>
+                  <Text size="sm">
                     {tr('sounds.threshold', { value: Math.round(c.threshold * 100) })}
                   </Text>
                   <Slider
@@ -225,11 +225,10 @@ function SoundsSection() {
                     step={5}
                     value={Math.round(c.threshold * 100)}
                     label={null}
-                    aria-labelledby={`dc-thr-${def.id}`}
                     onChange={(v) => setCategory(def.id, { threshold: v / 100 })}
-                    thumbProps={{ 'aria-label': tr('sounds.thresholdAria', { category: name }) }}
+                    thumbLabel={tr('sounds.thresholdAria', { category: name })}
                   />
-                  <Text size="sm" id={`dc-hold-${def.id}`}>
+                  <Text size="sm">
                     {tr('sounds.hold', { value: Math.round(c.holdMs / 1000) })}
                   </Text>
                   <Slider
@@ -238,9 +237,8 @@ function SoundsSection() {
                     step={1}
                     value={Math.round(c.holdMs / 1000)}
                     label={null}
-                    aria-labelledby={`dc-hold-${def.id}`}
                     onChange={(v) => setCategory(def.id, { holdMs: v * 1000 })}
-                    thumbProps={{ 'aria-label': tr('sounds.holdAria', { category: name }) }}
+                    thumbLabel={tr('sounds.holdAria', { category: name })}
                   />
                 </Stack>
               ) : null}

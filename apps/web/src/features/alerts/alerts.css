@@ -81,8 +81,9 @@
   white-space: nowrap;
 }
 .dc-bubble:has(.dc-name-hit) {
+  /* inside the bubble: the transcript's scroll container would clip an outer outline */
   outline: 4px solid #ffb000;
-  outline-offset: 2px;
+  outline-offset: -4px;
 }
 .dc-seg:has(.dc-name-hit) {
   box-decoration-break: clone;

@@ -1,0 +1,70 @@
+{
+  "participant": "Remote",
+  "label": {
+    "remote": "Remote",
+    "room": "Room"
+  },
+  "home": {
+    "button": "Remote call",
+    "hint": "Caption a video or phone call on this computer: the other side as “Remote”, the room as “Room”.",
+    "unsupportedHint": "Not available in this browser. Tap to see why."
+  },
+  "button": {
+    "add": "Remote call",
+    "stop": "Stop remote audio"
+  },
+  "dialog": {
+    "title": "Caption a remote call",
+    "intro": "The sound of the call (the other person) and your microphone (the room) are captioned separately, so each side gets its own name.",
+    "start": "Choose what to share",
+    "startCall": "Choose what to share and start"
+  },
+  "howto": {
+    "pick": "In the window that opens, pick the browser tab (or screen) with the call.",
+    "audioTab": "Switch on “Also share tab audio”. Only a browser tab can share its sound here.",
+    "audioSystem": "Switch on “Also share tab audio” or “Share system audio”.",
+    "share": "Press “Share”. The captions start right away.",
+    "headphones": "Wear headphones. Otherwise your microphone also picks up the call from the speakers and every sentence appears twice."
+  },
+  "unsupported": {
+    "mobile": {
+      "why": "Phones and tablets don’t let websites capture the sound of other apps or tabs.",
+      "what": "Put the call on speakerphone and caption it with the microphone, or use the Android app, which can capture call audio."
+    },
+    "firefox": {
+      "why": "Firefox can share a screen, but never its sound.",
+      "what": "Open this page in Chrome or Edge on your computer."
+    },
+    "safari": {
+      "why": "Safari can share a screen, but never its sound.",
+      "what": "Open this page in Chrome or Edge on your computer."
+    },
+    "noApi": {
+      "why": "This browser can’t share a tab or screen at all.",
+      "what": "Open this page in a current version of Chrome or Edge on your computer."
+    },
+    "insecure": {
+      "why": "Sharing a tab needs a secure (https) connection.",
+      "what": "Open the https address of this app."
+    },
+    "unknownBrowser": {
+      "why": "We can’t tell whether this browser can share a tab’s sound.",
+      "what": "Use Chrome or Edge on your computer."
+    },
+    "fallback": "You can still caption the room with the microphone."
+  },
+  "banner": {
+    "endedTitle": "Remote audio stopped",
+    "ended": "Sharing was stopped, so the other side is no longer captioned. The room microphone keeps going.",
+    "errorTitle": "Remote audio",
+    "again": "Share again",
+    "waiting": "Waiting…"
+  },
+  "error": {
+    "noAudio": "No sound was shared. Choose a browser tab and switch on “Also share tab audio”.",
+    "unsupported": "This browser can’t capture the sound of a tab or screen.",
+    "noTrackInput": "The selected speech engine can only listen to the microphone. Pick another engine in Settings → Engines to caption the remote side.",
+    "tooMany": "The selected speech engine can’t run a second audio source at the same time. Pick another engine in Settings → Engines.",
+    "unknown": "Remote audio could not be started. {{message}}"
+  }
+}

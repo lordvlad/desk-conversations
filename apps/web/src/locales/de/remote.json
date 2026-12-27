@@ -1,0 +1,70 @@
+{
+  "participant": "Gegenüber",
+  "label": {
+    "remote": "Anruf",
+    "room": "Raum"
+  },
+  "home": {
+    "button": "Anruf untertiteln",
+    "hint": "Untertitele ein Video- oder Telefongespräch auf diesem Computer: die Gegenseite als „Anruf“, den Raum als „Raum“.",
+    "unsupportedHint": "In diesem Browser nicht verfügbar. Tippe, um zu sehen, warum."
+  },
+  "button": {
+    "add": "Anruf",
+    "stop": "Anruf-Ton beenden"
+  },
+  "dialog": {
+    "title": "Anruf untertiteln",
+    "intro": "Der Ton des Anrufs (die andere Person) und dein Mikrofon (der Raum) werden getrennt untertitelt, so bekommt jede Seite ihren eigenen Namen.",
+    "start": "Auswählen, was geteilt wird",
+    "startCall": "Auswählen und starten"
+  },
+  "howto": {
+    "pick": "Wähle im Fenster, das sich öffnet, den Browser-Tab (oder Bildschirm) mit dem Anruf.",
+    "audioTab": "Schalte „Auch Tab-Audio freigeben“ ein. Hier kann nur ein Browser-Tab seinen Ton teilen.",
+    "audioSystem": "Schalte „Auch Tab-Audio freigeben“ oder „Systemaudio freigeben“ ein.",
+    "share": "Drücke „Teilen“. Die Untertitel starten sofort.",
+    "headphones": "Trag Kopfhörer. Sonst nimmt dein Mikrofon den Anruf auch über die Lautsprecher auf und jeder Satz erscheint doppelt."
+  },
+  "unsupported": {
+    "mobile": {
+      "why": "Handys und Tablets lassen Webseiten den Ton anderer Apps oder Tabs nicht aufnehmen.",
+      "what": "Stell den Anruf auf Lautsprecher und untertitele ihn mit dem Mikrofon, oder nimm die Android-App, die Anruf-Audio aufnehmen kann."
+    },
+    "firefox": {
+      "why": "Firefox kann einen Bildschirm teilen, aber nie dessen Ton.",
+      "what": "Öffne diese Seite auf deinem Computer in Chrome oder Edge."
+    },
+    "safari": {
+      "why": "Safari kann einen Bildschirm teilen, aber nie dessen Ton.",
+      "what": "Öffne diese Seite auf deinem Computer in Chrome oder Edge."
+    },
+    "noApi": {
+      "why": "Dieser Browser kann gar keinen Tab oder Bildschirm teilen.",
+      "what": "Öffne diese Seite auf deinem Computer in einer aktuellen Version von Chrome oder Edge."
+    },
+    "insecure": {
+      "why": "Zum Teilen eines Tabs braucht es eine sichere Verbindung (https).",
+      "what": "Öffne die https-Adresse dieser App."
+    },
+    "unknownBrowser": {
+      "why": "Wir können nicht sagen, ob dieser Browser den Ton eines Tabs teilen kann.",
+      "what": "Nutze Chrome oder Edge auf deinem Computer."
+    },
+    "fallback": "Den Raum kannst du trotzdem mit dem Mikrofon untertiteln."
+  },
+  "banner": {
+    "endedTitle": "Anruf-Ton beendet",
+    "ended": "Die Freigabe wurde beendet, die Gegenseite wird nicht mehr untertitelt. Das Raum-Mikrofon läuft weiter.",
+    "errorTitle": "Anruf-Ton",
+    "again": "Erneut teilen",
+    "waiting": "Moment …"
+  },
+  "error": {
+    "noAudio": "Es wurde kein Ton geteilt. Wähle einen Browser-Tab und schalte „Auch Tab-Audio freigeben“ ein.",
+    "unsupported": "Dieser Browser kann den Ton eines Tabs oder Bildschirms nicht aufnehmen.",
+    "noTrackInput": "Die gewählte Spracherkennung hört nur auf das Mikrofon. Wähle unter Einstellungen → Engines eine andere, um die Gegenseite zu untertiteln.",
+    "tooMany": "Die gewählte Spracherkennung kann keine zweite Tonquelle gleichzeitig verarbeiten. Wähle unter Einstellungen → Engines eine andere.",
+    "unknown": "Der Anruf-Ton konnte nicht gestartet werden. {{message}}"
+  }
+}

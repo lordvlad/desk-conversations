@@ -324,13 +324,19 @@ export async function createMicSource(opts: MicSourceOptions = {}): Promise<Live
   return fromOwnedStream(stream, { kind: 'mic', label: opts.label ?? stream.getAudioTracks()[0]?.label ?? 'Microphone', id: opts.id });
 }
 
-/** Tab / system audio via `getDisplayMedia`. Throws {@link NoAudioTrackError} when no audio was shared. */
-export async function createTabSource(opts: { label?: string; id?: string } = {}): Promise<LiveAudioSource> {
+/**
+ * Tab / system audio via `getDisplayMedia`. Throws {@link NoAudioTrackError} when no audio was shared.
+ * `constraints` replaces the default `{ audio: true, video: true }` (e.g. to switch off audio processing or hint
+ * `systemAudio: 'include'`); the video track is always discarded.
+ */
+export async function createTabSource(
+  opts: { label?: string; id?: string; constraints?: DisplayMediaStreamOptions } = {},
+): Promise<LiveAudioSource> {
   const md = typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined;
   if (!md?.getDisplayMedia) throw new NoAudioInputError('unsupported', 'getDisplayMedia is not available');
   let stream: MediaStream;
   try {
-    stream = await md.getDisplayMedia({ audio: true, video: true });
+    stream = await md.getDisplayMedia(opts.constraints ?? { audio: true, video: true });
   } catch (e) {
     throw mapCaptureError(e);
   }
