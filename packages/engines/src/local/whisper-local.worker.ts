@@ -37,13 +37,21 @@ async function load(msg: Extract<WorkerRequest, { type: 'load' }>): Promise<void
 
   const cache = await caches.open(MODEL_CACHE_NAME);
   const byUrl = new Map<string, string>();
-  for (const r of [...variantResources({ pack: msg.pack, device: msg.device }), ...runtimeResources()]) byUrl.set(r.url, r.key);
-  for (const key of byUrl.values()) {
+  const revision = pinnedRevision(msg.pack);
+  for (const r of [...variantResources({ pack: msg.pack, device: msg.device }), ...runtimeResources()]) {
+    byUrl.set(r.url, r.key);
+    // `pipeline()` looks up the file list of `main` before it honours `revision`; the cache only ever holds the
+    // pinned commit, so `main` is answered with exactly those bytes (never a moving target)
+    byUrl.set(r.url.replace(`/resolve/${revision}/`, '/resolve/main/'), r.key);
+  }
+  for (const key of new Set(byUrl.values())) {
     if (!(await cache.match(key))) throw new NotInstalled(`${key} is not in the model cache`);
   }
 
   env.allowLocalModels = false;
-  env.allowRemoteModels = false;
+  // the library refuses to start with both disabled; "remote" files are served from the custom cache, and `env.fetch`
+  // below turns every cache miss into an error instead of a request
+  env.allowRemoteModels = true;
   env.useBrowserCache = false;
   env.useCustomCache = true;
   env.customCache = {
@@ -55,8 +63,12 @@ async function load(msg: Extract<WorkerRequest, { type: 'load' }>): Promise<void
       // nothing is ever written by the library: the model manager owns the cache
     },
   };
-  // the runtime and weights must come from the cache: any other fetch is a bug, not a fallback
-  env.fetch = () => Promise.reject(new Error('network access is disabled for on-device models'));
+  // everything the engine needs is in the cache; whatever it asks for beyond that (optional files such as
+  // `added_tokens.json`) simply does not exist — there is never a network fallback
+  env.fetch = (input) => {
+    console.debug('[whisper-local] not in the model cache:', String(input));
+    return Promise.resolve(new Response(null, { status: 404, statusText: 'not in the offline model cache' }));
+  };
 
   const wasm = env.backends.onnx.wasm;
   if (!wasm) throw new Error('onnxruntime-web WASM backend missing');
@@ -75,7 +87,7 @@ async function load(msg: Extract<WorkerRequest, { type: 'load' }>): Promise<void
 
   const make = pipeline as unknown as (task: string, model: string, options: Record<string, unknown>) => Promise<Transcriber>;
   transcriber = await make('automatic-speech-recognition', spec.repo, {
-    revision: pinnedRevision(msg.pack),
+    revision,
     device: msg.device,
     dtype: variant,
   });
@@ -90,7 +102,7 @@ async function transcribe(msg: Extract<WorkerRequest, { type: 'transcribe' }>): 
   if (!transcriber || !loadedPack) throw new Error('model not loaded');
   const spec = getPack(loadedPack)!;
   const seconds = msg.audio.length / 16000;
-  const options: Record<string, unknown> = { max_new_tokens: Math.ceil(seconds * 8) + 16 };
+  const options: Record<string, unknown> = { max_new_tokens: Math.ceil(seconds * 6) + 8 };
   const wantWords = msg.words && spec.wordTimestamps && loadedDevice !== undefined;
   if (spec.family === 'whisper') {
     options.language = msg.language;

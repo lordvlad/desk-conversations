@@ -9,7 +9,7 @@ import { WHISPER_LANGUAGES } from './languages';
 import { variantId, type VariantRef } from './manifest';
 import { primaryLanguage, planTier, planVariants, recommendedTier, tierSupport, TIERS_BEST_FIRST, TIER_IDS, type DeviceProfile, type TierId, type TierPlan } from './tiers';
 import { acquireRunner, type PackRunner, type WorkerFactory } from './recognizer';
-import { LocalSession, type VoiceActivityLike } from './session';
+import { LocalSession, type LocalSessionOptions, type VoiceActivityLike } from './session';
 import { getPack } from './packs';
 import { readInstalled, type InstalledState, type StoreDeps } from './store';
 import type { AudioSourceHandle } from '@dc/audio';
@@ -32,8 +32,10 @@ export type LocalEngineDeps = {
   workerFactory?: WorkerFactory;
   /** injected voice activity detector for a source (P3's Silero); default: built-in energy gate */
   vad?: (source: AudioSourceHandle) => VoiceActivityLike | undefined;
-  /** called with every recognizer decision for diagnostics/tests */
+  /** diagnostics: the tier plan chosen for a session */
   onPlan?: (plan: TierPlan) => void;
+  /** diagnostics: every finished decode */
+  onDecode?: LocalSessionOptions['onDecode'];
 };
 
 const DEFAULT_SETTINGS: LocalEngineSettings = { tier: 'auto', wordTimestamps: true };
@@ -174,6 +176,7 @@ export function createLocalEngine(deps: LocalEngineDeps = {}): SttEngine {
         vad: deps.vad?.(opts.source),
         wordTimestamps: s.wordTimestamps && finalSpec?.wordTimestamps === true,
         signal: opts.signal,
+        onDecode: deps.onDecode,
       });
       session.start();
       return session;

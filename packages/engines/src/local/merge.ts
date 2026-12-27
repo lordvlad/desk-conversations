@@ -81,7 +81,12 @@ function sameRun(words: string[], a: number, b: number, n: number): boolean {
 
 /** Strips annotations like `[BLANK_AUDIO]` / `(music)`, collapses decoder loops, and drops silence hallucinations. */
 export function cleanTranscript(text: string, opts: { speechMs?: number } = {}): string {
-  const stripped = text.replace(BRACKETED, ' ').replace(/\s+/g, ' ').trim();
+  const stripped = text
+    .replace(BRACKETED, ' ')
+    // hyphen-chained decoder loops ("high-high-high-high-…") are a single "word" for the splitter below
+    .replace(/([\p{L}\p{N}']+)(?:-\1){3,}-?/giu, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (stripped === '') return '';
   const words = collapseRepeats(splitWords(stripped));
   const out = words.join(' ');

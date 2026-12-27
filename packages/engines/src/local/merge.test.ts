@@ -33,6 +33,7 @@ describe('cleanTranscript', () => {
   test('collapses decoder loops but keeps natural repetition', () => {
     expect(cleanTranscript('and the and the and the and the and the end')).toBe('and the end');
     expect(cleanTranscript('no no no really')).toBe('no no no really');
+    expect(cleanTranscript('but I had a high-high-high-high-high-high-')).toBe('but I had a high');
   });
   test('drops silence hallucinations only on very short utterances', () => {
     expect(cleanTranscript('Thank you.', { speechMs: 600 })).toBe('');

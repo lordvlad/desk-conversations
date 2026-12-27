@@ -35,6 +35,8 @@ export type LocalSessionOptions = {
   signal: AbortSignal;
   segmenter?: SegmenterOptions;
   maxFinalBacklog?: number;
+  /** diagnostics: every finished decode (also shown in the developer console of the app when `localStorage.dc.debug` is set) */
+  onDecode?: (d: { role: 'interim' | 'final'; audioMs: number; decodeMs: number; turnaroundMs: number }) => void;
   /** wait this long for running final decodes on `close()` (default 6 s) */
   drainMs?: number;
 };
@@ -138,10 +140,13 @@ export class LocalSession implements SttSession {
   private decodeInterim(ev: Extract<SegmenterEvent, { type: 'interim' }>): void {
     const runner = this.o.interim;
     if (!this.live || runner.pending > 0) return;
+    const asked = performance.now();
+    const audioMs = Math.round(ev.audio.length / 16);
     this.track(
       runner
         .transcribe(ev.audio, this.language, false)
         .then((r) => {
+          this.o.onDecode?.({ role: 'interim', audioMs, decodeMs: r.decodeMs, turnaroundMs: Math.round(performance.now() - asked) });
           const out = this.merger.interim(ev.utt, ev.seq, r.text, this.ms(ev.t1));
           if (out && !this.closed) this.channel.push(out);
         })
@@ -159,10 +164,13 @@ export class LocalSession implements SttSession {
       if (out) this.channel.push(out);
       return;
     }
+    const asked = performance.now();
+    const audioMs = Math.round(ev.audio.length / 16);
     this.track(
       runner
         .transcribe(ev.audio, this.language, this.o.wordTimestamps)
         .then((r) => {
+          this.o.onDecode?.({ role: 'final', audioMs, decodeMs: r.decodeMs, turnaroundMs: Math.round(performance.now() - asked) });
           const out = this.merger.final(ev.utt, { text: r.text, words: this.o.wordTimestamps ? chunksToWords(r.chunks, t0) : undefined, t1, speechMs: ev.speechMs });
           if (out && !this.closed) this.channel.push(out);
         })
