@@ -8,6 +8,7 @@ import { formatBytes } from '../../components/appearance/files';
 import { ConfirmDialog } from '../../lib/ConfirmDialog';
 import { usagePercent } from '../settings/storage';
 import { TierCard, languageName } from './TierCard';
+import './localModels.css';
 import { saveLocalEngineSettings, useLocalEngineSettings, isTierSetting } from './settings';
 import { useLocalModels, useOnline } from './useLocalModels';
 
@@ -143,13 +144,14 @@ export function LocalModelsSection() {
         ) : (
           <Stack gap="xs" role="list">
             {packs.map((p) => (
-              <Group key={p.pack} gap="sm" justify="space-between" wrap="nowrap" role="listitem">
-                <Text size="sm" style={{ minWidth: 0 }}>
+              <Group key={p.pack} gap="xs" justify="space-between" wrap="wrap" role="listitem">
+                <Text size="sm" style={{ flex: '1 1 12rem', minWidth: 0 }}>
                   <strong>{tr(`packs.${p.pack}`)}</strong> · {p.devices.map((d) => tr(`device.${d}`)).join(', ')} · {formatBytes(p.bytes, lang)}
                 </Text>
                 <Button
                   variant="default"
                   mih={44}
+                  style={{ flex: 'none' }}
                   leftSection={<IconTrash size={16} aria-hidden="true" />}
                   onClick={() => setConfirmPack(p.pack)}
                   aria-label={t('installed.deleteOne', { name: tr(`packs.${p.pack}`) })}

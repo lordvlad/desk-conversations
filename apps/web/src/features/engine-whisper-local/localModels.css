@@ -1,0 +1,12 @@
+/* tiers this device can't run: dashed, flat, and their text dimmed (the reason stays at full contrast) */
+.dc-local-tier[data-unavailable] {
+  background: transparent;
+  border-style: dashed;
+}
+.dc-local-tier[data-unavailable] > .mantine-Stack-root > :not(.mantine-Alert-root) {
+  opacity: 0.75;
+}
+.dc-local-models {
+  margin: 0;
+  padding: 0;
+}
