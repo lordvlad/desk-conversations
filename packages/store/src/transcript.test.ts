@@ -111,6 +111,23 @@ describe('ops', () => {
     expect(store.getState().segments.b).toMatchObject({ final: true, t1: 3200 });
   });
 
+  test('remove drops segments from state and timeline, is announced once and ignores unknown ids', () => {
+    const store = createTranscriptStore();
+    const seen: TranscriptOp[] = [];
+    store.getState().subscribeOps((op) => seen.push(op));
+    for (const id of ['a', 'b', 'c']) store.getState().append(seg(id, 0));
+    expect(store.getState().remove(['b', 'nope'])).toBe(true);
+    expect(store.getState().remove(['nope'])).toBe(false);
+    expect(Object.keys(store.getState().segments)).toEqual(['a', 'c']);
+    expect(store.getState().timeline.map((r) => r.id)).toEqual(['a', 'c']);
+    expect(store.getState().snapshot().segments.map((x) => x.id)).toEqual(['a', 'c']);
+    expect(seen.filter((o) => o.op === 'remove')).toHaveLength(1);
+    // a remote view applying the op ends up in the same state
+    const guest = createTranscriptStore();
+    for (const op of seen) guest.getState().apply(op, 'remote');
+    expect(Object.keys(guest.getState().segments)).toEqual(['a', 'c']);
+  });
+
   test('reattribute updates all ids; edited only for manual', () => {
     const store = createTranscriptStore();
     for (const id of ['a', 'b', 'c']) store.getState().append(seg(id, 0, { speakerId: 'p1' }));

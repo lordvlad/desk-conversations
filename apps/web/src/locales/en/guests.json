@@ -162,5 +162,28 @@
     "saveFailed": "Couldn't save: {{message}}",
     "close": "Close",
     "noCopy": "Nothing to save."
+  },
+  "crosstalk": {
+    "label": "Duplicate filter",
+    "off": "Off",
+    "normal": "Normal",
+    "strict": "Strict",
+    "offHint": "Every microphone's text is shown, even when it only heard someone else.",
+    "normalHint": "Removes text a phone only picked up from another speaker. Overlapping speech stays.",
+    "strictHint": "Removes more aggressively when two microphones hear the same voice. May drop a very short interjection.",
+    "debug": "Removed text ({{count}})",
+    "clear": "Clear",
+    "none": "Nothing was removed.",
+    "kind": {
+      "dropped": "Not shown",
+      "retracted": "Removed later"
+    },
+    "reason": {
+      "text": "same words",
+      "audio+text": "same voice and words",
+      "audio": "same voice"
+    },
+    "metrics": "{{cover}} % same words · correlation {{corr}} · delay {{lag}} ms",
+    "against": "Kept instead: {{name}}: {{text}}"
   }
 }

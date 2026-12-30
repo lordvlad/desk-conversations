@@ -43,6 +43,8 @@ export type TranscriptOp =
       p1?: number;
       margin?: number;
     }
+  /** retracts segments that turned out to be acoustic duplicates (cross-talk); the ids leave the transcript entirely */
+  | { op: 'remove'; ids: string[] }
   | { op: 'soundEvent'; event: SoundEvent }
   | { op: 'participants'; participants: Participant[] }
   /** replaces everything (guest join / sharing re-enabled) */

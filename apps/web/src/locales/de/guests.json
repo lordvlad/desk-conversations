@@ -162,5 +162,28 @@
     "saveFailed": "Speichern fehlgeschlagen: {{message}}",
     "close": "Schließen",
     "noCopy": "Nichts zu speichern."
+  },
+  "crosstalk": {
+    "label": "Dubletten-Filter",
+    "off": "Aus",
+    "normal": "Normal",
+    "strict": "Streng",
+    "offHint": "Der Text jedes Mikrofons wird angezeigt, auch wenn es nur jemand anderen gehört hat.",
+    "normalHint": "Entfernt Text, den ein Handy nur von einer anderen Person aufgeschnappt hat. Gleichzeitiges Sprechen bleibt erhalten.",
+    "strictHint": "Entfernt aggressiver, wenn zwei Mikrofone dieselbe Stimme hören. Kann ein sehr kurzes Einwerfen verlieren.",
+    "debug": "Entfernter Text ({{count}})",
+    "clear": "Leeren",
+    "none": "Es wurde nichts entfernt.",
+    "kind": {
+      "dropped": "Nicht angezeigt",
+      "retracted": "Nachträglich entfernt"
+    },
+    "reason": {
+      "text": "gleiche Wörter",
+      "audio+text": "gleiche Stimme und Wörter",
+      "audio": "gleiche Stimme"
+    },
+    "metrics": "{{cover}} % gleiche Wörter · Korrelation {{corr}} · Versatz {{lag}} ms",
+    "against": "Stattdessen behalten: {{name}}: {{text}}"
   }
 }

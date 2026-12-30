@@ -53,6 +53,8 @@ export class SessionRecorder {
   private readonly pending = new Map<string, Pending>();
   private sessionDirty = false;
   private participantsDirty = false;
+  /** segments retracted since the last flush (their recovery rows are deleted) */
+  private removed = new Set<string>();
   private timer: unknown;
   private chain: Promise<void> = Promise.resolve();
   private detach: (() => void)[] = [];
@@ -76,6 +78,10 @@ export class SessionRecorder {
             break;
           case 'reattribute':
             for (const id of op.ids) this.mark('segment', id);
+            break;
+          case 'remove':
+            for (const id of op.ids) this.removed.add(id);
+            this.schedule();
             break;
           case 'soundEvent':
             this.mark('sound', op.event.id);
@@ -168,7 +174,9 @@ export class SessionRecorder {
     const pending = [...this.pending.values()];
     const sessionDirty = this.sessionDirty;
     const participantsDirty = this.participantsDirty;
-    if (pending.length === 0 && !sessionDirty && !participantsDirty) return;
+    const removed = [...this.removed];
+    this.removed.clear();
+    if (pending.length === 0 && !sessionDirty && !participantsDirty && removed.length === 0) return;
     this.pending.clear();
     this.sessionDirty = false;
     this.participantsDirty = false;
@@ -211,11 +219,13 @@ export class SessionRecorder {
             .primaryKeys();
           if (stale.length > 0) await db.recovery.bulkDelete(stale);
         }
+        if (removed.length > 0) await db.recovery.bulkDelete(removed.map((id) => rowId(sessionId, 'segment', id)));
         if (rows.length > 0) await db.recovery.bulkPut(rows);
       });
     } catch (e) {
       // keep the work for the next attempt
       for (const p of pending) if (!this.pending.has(`${p.kind}:${p.entityId}`)) this.pending.set(`${p.kind}:${p.entityId}`, p);
+      for (const id of removed) this.removed.add(id);
       this.sessionDirty ||= sessionDirty;
       this.participantsDirty ||= participantsDirty;
       this.schedule(); // retry in the next window

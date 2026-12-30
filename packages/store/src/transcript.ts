@@ -42,6 +42,8 @@ export type TranscriptActions = {
     attribution: AttributionKind,
     extra?: { candidates?: Candidate[]; p1?: number; margin?: number },
   ): boolean;
+  /** drops segments from the transcript (late cross-talk retraction); unknown ids are ignored */
+  remove(ids: string[]): boolean;
   addSoundEvent(event: SoundEvent): boolean;
   setParticipants(participants: Participant[]): boolean;
   /** clears everything, then sets session/roster/sources (not an op: sessions are bootstrapped locally) */
@@ -149,6 +151,16 @@ export function createTranscriptStore(options: TranscriptStoreOptions = {}): Tra
           }
           return segments ? { segments } : null;
         }
+        case 'remove': {
+          let segments: Record<string, Segment> | undefined;
+          for (const id of op.ids) {
+            if (!(id in (segments ?? s.segments))) continue;
+            segments ??= { ...s.segments };
+            delete segments[id];
+          }
+          if (!segments) return null;
+          return { segments, timeline: s.timeline.filter((r) => r.kind !== 'segment' || r.id in segments!) };
+        }
         case 'soundEvent': {
           const known = op.event.id in s.soundEvents;
           return {
@@ -225,6 +237,7 @@ export function createTranscriptStore(options: TranscriptStoreOptions = {}): Tra
       finalize: (id, patch) => apply({ op: 'finalize', id, ...(patch ? { patch } : {}) }),
       reattribute: (ids, speakerId, attribution, extra) =>
         apply({ op: 'reattribute', ids, speakerId, attribution, ...extra }),
+      remove: (ids) => apply({ op: 'remove', ids }),
       addSoundEvent: (event) => apply({ op: 'soundEvent', event }),
       setParticipants: (participants) => apply({ op: 'participants', participants }),
       beginSession: (session, participants = [], sources = []) => {

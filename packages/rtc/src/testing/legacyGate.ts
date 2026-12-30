@@ -1,6 +1,19 @@
-import { DUPLICATE_JACCARD, jaccard, tokenize } from './similarity';
+import { tokenize } from '../similarity';
 
 /**
+ * The cross-talk gate as it shipped before the rework (dominance bins on arrival time + token Jaccard > 0.6, sticky
+ * verdicts). Kept ONLY as the baseline of the simulation test that reports before/after duplicate counts.
+ */
+const DUPLICATE_JACCARD = 0.6;
+function jaccard(a: ReadonlySet<string>, b: ReadonlySet<string>): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  let inter = 0;
+  for (const x of a) if (b.has(x)) inter++;
+  return inter / (a.size + b.size - inter);
+}
+
+
+/*
  * Cross-talk handling for guest phones that also hear other people (DESIGN §5.7 "Cross-talk / bleed").
  *
  * 1. Dominance gating: every source reports VAD-gated RMS; time is cut into aligned 100 ms bins and the loudest

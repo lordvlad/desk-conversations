@@ -6,6 +6,7 @@ import { getRuntimeEnv } from '@dc/core';
 import { SHARING_MODES, type GuestRecord, type SharingMode, type TransportKind, type TransportStatus } from '@dc/rtc';
 import { getActiveSession } from '../../session';
 import { useSessionStatus, useSettings } from '../../state/hooks';
+import { CrosstalkPanel } from './CrosstalkPanel';
 import { Qr } from './Qr';
 import { guestsManager, retryRoom, setPanelOpen, setSharing } from './hostManager';
 import { engineCostLine } from './cost';
@@ -144,6 +145,7 @@ function InvitePanel() {
   const transports = useHostRoom((s) => s.transports);
   const guests = useHostRoom((s) => s.guests);
   const sharing = useHostRoom((s) => s.sharing);
+  const sourceStates = useSessionStatus((s) => s.sources);
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   // every mic guest is one more parallel engine session; pending and listener-only guests are not billed
@@ -232,6 +234,8 @@ function InvitePanel() {
           {t(`sharing.${sharing}Hint`)}
         </Text>
       </Stack>
+
+      <CrosstalkPanel names={(id) => sourceStates[id]?.label ?? id} />
 
       <EngineNotes guestCount={connected} />
 

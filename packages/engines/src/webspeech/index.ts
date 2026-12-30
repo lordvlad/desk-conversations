@@ -148,6 +148,7 @@ export function createWebSpeechEngine(deps: WebSpeechDeps = {}): SttEngine {
       diarization: 'none',
       wordTimestamps: false,
       trackInput,
+      timeBase: 'open',
       // without start(track) only the default microphone can be recognized → no guests
       maxConcurrentSessions: trackInput ? 2 : 1,
       auth: ['none'],
