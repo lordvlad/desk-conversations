@@ -6,6 +6,16 @@ bring-your-own-key cloud engines and on-device models later, and an optional Cap
 
 **Live app:** <https://lordvlad.github.io/desk-conversations/>
 
+## Screenshots
+
+| Home | Bubbles, light | Bubbles, dark |
+|---|---|---|
+| <img src="docs/screenshots/home-light.png" alt="Home screen with participants, speech engine, appearance and a Start button" width="240"> | <img src="docs/screenshots/live-bubbles-light.png" alt="Live captions as speech bubbles in the light theme, each speaker named and colour-marked" width="240"> | <img src="docs/screenshots/live-bubbles-dark.png" alt="Live captions as speech bubbles in the dark theme" width="240"> |
+
+| High contrast | Script | Big caption |
+|---|---|---|
+| <img src="docs/screenshots/live-bubbles-hc-dark.png" alt="Live captions in the high-contrast dark theme" width="240"> | <img src="docs/screenshots/live-script-light.png" alt="Live captions as a running script with speaker names" width="240"> | <img src="docs/screenshots/live-big-dark.png" alt="The current sentence in very large type" width="240"> |
+
 The full design (goals, engines, speaker separation, data model, phases) is in [DESIGN.md](DESIGN.md). How the code is
 organised and how to extend it by adding files is in [CONTRIBUTING-ARCH.md](CONTRIBUTING-ARCH.md).
 
@@ -69,7 +79,7 @@ be imported as text (`with { type: 'text' }`) and loaded from a Blob URL, as the
 
 Developer handle: `localStorage.setItem('dc.debug','1')` and reload exposes `window.__dc` (transcript/settings/session stores) for manual debugging and browser smoke tests. Nothing is sent anywhere.
 
-Screenshots of the display modes and themes are in [docs/screenshots](docs/screenshots).
+More screenshots of the display modes and themes are in [docs/screenshots](docs/screenshots).
 
 `scripts/make-icons.ts` regenerates the PNG/SVG icons with headless Chrome; the results are committed.
 
