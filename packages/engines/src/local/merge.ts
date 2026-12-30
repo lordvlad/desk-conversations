@@ -55,8 +55,25 @@ const HALLUCINATIONS = new Set(
     'vielen dank fürs zuschauen',
     'vielen dank.',
     'tschüss',
+    'danke',
+    'danke schön',
+    'vielen dank für ihre aufmerksamkeit',
+    'bis zum nächsten mal',
+    'untertitel von stephanie geiges',
+    'subtitles by the amara.org community',
   ].map((s) => normalizeWord(s.replace(/\s+/g, ''))),
 );
+
+/**
+ * Credits Whisper learned from subtitle files and emits for noise or silence ("Untertitel im Auftrag des ZDF für funk,
+ * 2017"). Nobody says these in a conversation, so they are dropped whatever the utterance length.
+ */
+const CREDIT_LINES = [
+  /^(untertitel(ung|n)?|(sub)?titles?|captions?|sous-titr\p{L}*|subt[ií]tulos|sottotitoli|ondertitel\p{L}*)\b.*\b(zdf|ard|swr|ndr|orf|funk|amara|auftrag|by|von|de|par|por|door)\b/iu,
+  /\bamara\.org\b/iu,
+  /^(transcribed|subtitled|captioned) by\b/iu,
+];
+const CREDIT_MAX_WORDS = 14;
 
 const BRACKETED = /\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|[♪♫]+/g;
 
@@ -90,6 +107,7 @@ export function cleanTranscript(text: string, opts: { speechMs?: number } = {}):
   if (stripped === '') return '';
   const words = collapseRepeats(splitWords(stripped));
   const out = words.join(' ');
+  if (words.length <= CREDIT_MAX_WORDS && CREDIT_LINES.some((re) => re.test(out))) return '';
   if ((opts.speechMs ?? Infinity) < 1500 && HALLUCINATIONS.has(normalizeWord(out.replace(/\s+/g, '')))) return '';
   return out;
 }

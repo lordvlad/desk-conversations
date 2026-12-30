@@ -40,6 +40,13 @@ describe('cleanTranscript', () => {
     expect(cleanTranscript('Thank you.', { speechMs: 3000 })).toBe('Thank you.');
     expect(cleanTranscript('Untertitel der Amara.org-Community', { speechMs: 900 })).toBe('');
   });
+  test('drops subtitle credits at any length, keeps sentences that merely mention subtitles', () => {
+    expect(cleanTranscript('Untertitel im Auftrag des ZDF für funk, 2017', { speechMs: 8000 })).toBe('');
+    expect(cleanTranscript('Subtitles by the Amara.org community')).toBe('');
+    expect(cleanTranscript('Sous-titres réalisés par la communauté d’Amara.org')).toBe('');
+    expect(cleanTranscript('Ich lese gern Untertitel von alten Filmen')).toBe('Ich lese gern Untertitel von alten Filmen');
+    expect(cleanTranscript('The subtitles were late again')).toBe('The subtitles were late again');
+  });
 });
 
 describe('TranscriptMerger', () => {
