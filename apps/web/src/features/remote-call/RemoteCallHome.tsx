@@ -6,6 +6,7 @@ import { useStore } from 'zustand';
 import { settingsStore } from '@dc/store';
 import { navigate } from '../../ext';
 import { defaultSpeechLanguage } from '../../i18n';
+import { ListRow } from '../../lib/ListRow';
 import { captureErrorMessage } from '../../lib/captureError';
 import { defaultSessionTitle } from '../../lib/format';
 import { whenRosterLoaded } from '../../lib/rosterReady';
@@ -75,22 +76,15 @@ export function RemoteCallHome() {
   };
 
   return (
-    <Stack gap="xs">
-      <Button
-        variant="default"
-        size="md"
-        mih={56}
-        fullWidth
+    <>
+      <ListRow
+        icon={<IconDeviceLaptop size={22} />}
+        title={t('home.button')}
+        hint={support.supported ? t('home.hint') : t('home.unsupportedHint')}
         loading={busy || remote.state === 'requesting'}
-        leftSection={<IconDeviceLaptop size={24} aria-hidden="true" />}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-      >
-        {t('home.button')}
-      </Button>
-      <Text ta="center" size="sm" c="dimmed">
-        {support.supported ? t('home.hint') : t('home.unsupportedHint')}
-      </Text>
+      />
       {error ? (
         <Alert color="red" icon={<IconAlertTriangle aria-hidden="true" />} title={th('startFailed')} withCloseButton onClose={() => setError(undefined)}>
           {error}
@@ -120,6 +114,6 @@ export function RemoteCallHome() {
           )}
         </Stack>
       </Modal>
-    </Stack>
+    </>
   );
 }

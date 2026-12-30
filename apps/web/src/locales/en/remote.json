@@ -10,7 +10,7 @@
     "unsupportedHint": "Not available in this browser. Tap to see why."
   },
   "button": {
-    "add": "Remote call",
+    "add": "Call",
     "stop": "Stop remote audio"
   },
   "dialog": {

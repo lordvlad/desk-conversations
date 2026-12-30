@@ -1,6 +1,5 @@
 {
   "preview": {
-    "title": "Preview",
     "alt": "Preview of how captions will look with your settings",
     "anna": "Anna",
     "ben": "Ben",
@@ -23,8 +22,6 @@
     "speakers": "Speaker colors",
     "background": "Background",
     "transcript": "Transcript behavior",
-    "theme": "Theme",
-    "textSize": "Text size",
     "font": "Font",
     "mode": "Display mode",
     "textDetails": "Spacing & weight"
@@ -42,7 +39,11 @@
   },
   "mode": {
     "label": "Display mode",
-    "options": { "bubbles": "Bubbles", "script": "Script", "big": "Big caption" },
+    "options": {
+      "bubbles": "Bubbles",
+      "script": "Script",
+      "big": "Big caption"
+    },
     "hint": {
       "bubbles": "Chat bubbles with a color and side for each speaker.",
       "script": "Dense \"Name: text\" lines, good for lectures.",
@@ -94,7 +95,12 @@
   "bubble": {
     "style": {
       "label": "Bubble style",
-      "options": { "rounded": "Rounded", "square": "Square", "borderless": "Borderless", "outline": "Outline" }
+      "options": {
+        "rounded": "Rounded",
+        "square": "Square",
+        "borderless": "Borderless",
+        "outline": "Outline"
+      }
     },
     "padding": "Padding",
     "maxWidth": "Maximum width",
@@ -105,12 +111,21 @@
     "palette": {
       "label": "Color palette",
       "hint": "The default palette is safe for common types of color blindness.",
-      "options": { "okabe-ito": "Color-blind safe (default)", "bright": "Bright", "pastel": "Pastel" }
+      "options": {
+        "okabe-ito": "Color-blind safe (default)",
+        "bright": "Bright",
+        "pastel": "Pastel"
+      }
     },
     "mode": {
       "label": "How colors are used",
-      "options": { "fill": "Filled bubble", "accent-bar": "Accent bar" },
+      "options": {
+        "tint": "Color edge",
+        "fill": "Filled bubble",
+        "accent-bar": "Accent bar"
+      },
       "hint": {
+        "tint": "A light tint with a colored edge. The text keeps full contrast.",
         "fill": "The whole bubble is in the speaker's color.",
         "accent-bar": "A neutral bubble with a colored bar at its edge."
       }
@@ -119,12 +134,21 @@
     "showNamesHint": "Names are shown at the start of each turn, so color is never the only cue."
   },
   "background": {
-    "type": { "label": "Background type", "solid": "Solid", "gradient": "Gradient", "image": "Image" },
+    "type": {
+      "label": "Background type",
+      "solid": "Solid",
+      "gradient": "Gradient",
+      "image": "Image"
+    },
     "color": "Background color",
     "baseColor": "Color behind the gradient or image",
     "themeDefault": "Theme default",
     "useThemeDefault": "Use theme color",
-    "gradient": { "from": "From", "to": "To", "angle": "Angle" },
+    "gradient": {
+      "from": "From",
+      "to": "To",
+      "angle": "Angle"
+    },
     "image": {
       "label": "Background image",
       "hint": "PNG, JPEG, WebP, GIF or AVIF, up to {{max}}. The image stays on this device.",
@@ -146,7 +170,12 @@
   "transcript": {
     "interim": {
       "label": "Partial text (not final yet)",
-      "options": { "italic": "Italic", "dim": "Faded", "dotted": "Dotted underline", "hidden": "Hidden until final" },
+      "options": {
+        "italic": "Italic",
+        "dim": "Faded",
+        "dotted": "Dotted underline",
+        "hidden": "Hidden until final"
+      },
       "hint": {
         "italic": "Text that may still change is shown in italics.",
         "dim": "Text that may still change is shown fainter.",
@@ -158,11 +187,18 @@
     "lowConfidenceHint": "A wavy line marks words the engine wasn't sure about, if the engine reports it.",
     "timestamps": {
       "label": "Timestamps",
-      "options": { "off": "Off", "turn": "Per turn", "bubble": "Per bubble" }
+      "options": {
+        "off": "Off",
+        "turn": "Per turn",
+        "bubble": "Per bubble"
+      }
     },
     "autoScroll": {
       "label": "Auto-scroll",
-      "options": { "always": "Always", "pause-on-scroll": "Pause when scrolled up" },
+      "options": {
+        "always": "Always",
+        "pause-on-scroll": "Pause when scrolled up"
+      },
       "hint": {
         "always": "The view always jumps to the newest text.",
         "pause-on-scroll": "Scrolling up pauses it. A \"jump to live\" button brings you back."

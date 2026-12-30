@@ -6,6 +6,7 @@ import {
   migrateSettings,
   readUiLanguage,
   SETTINGS_KEY,
+  SETTINGS_VERSION,
   UI_LANGUAGE_KEY,
   type StorageLike,
 } from './settings';
@@ -67,7 +68,7 @@ describe('persistence', () => {
     const storage = new MemoryStorage();
     make(storage).getState().update({ keepAwake: false });
     const saved = JSON.parse(storage.getItem(SETTINGS_KEY)!);
-    expect(saved.version).toBe(1);
+    expect(saved.version).toBe(SETTINGS_VERSION);
     expect(Object.values(saved.state).some((v) => typeof v === 'function')).toBe(false);
     expect(Object.keys(saved.state).sort()).toEqual(Object.keys(defaultSettings()).sort());
   });
@@ -125,6 +126,15 @@ describe('migration and garbage tolerance', () => {
     expect(data.userTerms).toEqual(['Anna', 'Bob']);
     expect(data.audio).toEqual({ echoCancellation: true, noiseSuppression: false, autoGainControl: true });
     expect(data.extras).toEqual({});
+  });
+
+  test('v1 appearance: untouched old defaults follow the new ones, choices stay', () => {
+    const appearance = { fontFamily: 'system', speakerColorMode: 'accent-bar', interimStyle: 'italic', bigCaptionSize: 120 };
+    const migrated = migrateSettings({ activePresetId: 'default', appearance }, 1).appearance;
+    expect(migrated).toMatchObject({ fontFamily: 'atkinson', speakerColorMode: 'accent-bar', interimStyle: 'dim', bigCaptionSize: 120 });
+    // another preset is an explicit choice, and current-version data is never rewritten
+    expect(migrateSettings({ activePresetId: 'high-contrast', appearance }, 1).appearance.interimStyle).toBe('italic');
+    expect(migrateSettings({ activePresetId: 'default', appearance }, SETTINGS_VERSION).appearance.fontFamily).toBe('system');
   });
 
   test('older/unknown versions are accepted and sanitised', () => {

@@ -323,11 +323,11 @@ transcript list, and IndexedDB writes batched every 2 s so the store survives a 
 | Setting | Range / options |
 |---|---|
 | Theme | Light / Dark / System / High-contrast light / High-contrast dark (WCAG AAA preset) |
-| Font family | System, Atkinson Hyperlegible, Inter, Lexend, OpenDyslexic, monospace, *custom Google Font / local file* |
+| Font family | Atkinson Hyperlegible (default), system, Inter, Lexend, OpenDyslexic, monospace, *custom Google Font / local file* |
 | Text size | 14–120 px slider + pinch-to-zoom in live view |
 | Line height / letter spacing / weight | sliders |
 | Bubble style | rounded / square / borderless / outline; padding; max width %; corner radius |
-| Speaker colors | auto palette (color-blind-safe Okabe-Ito default) or per speaker; bubble fill vs. accent-bar mode |
+| Speaker colors | auto palette (color-blind-safe Okabe-Ito default) or per speaker; colored edge on a light tint (default), filled bubble or accent bar |
 | Background | solid, gradient, image (local), opacity |
 | Interim text | italic / 60% opacity / underline-dotted / hidden until final |
 | Low-confidence words | optional wavy underline |

@@ -6,30 +6,33 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--dc-surface);
+}
+.dc-settings-nav li + li {
+  border-top: 1px solid var(--dc-border);
 }
 .dc-settings-nav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 56px;
-  padding: 10px 14px;
-  border: 1px solid var(--dc-border);
-  border-radius: 12px;
-  background: var(--dc-surface);
+  min-height: 60px;
+  padding: 10px 14px 10px 16px;
   color: var(--dc-fg);
   text-decoration: none;
 }
 .dc-settings-nav-item:hover {
-  border-color: var(--dc-accent);
+  background: color-mix(in srgb, var(--dc-accent) 8%, transparent);
 }
 .dc-settings-nav-item:focus-visible {
   outline: 3px solid var(--dc-focus);
-  outline-offset: 2px;
+  outline-offset: -3px;
+}
+:root[data-dc-theme^='hc-'] .dc-settings-nav ul {
+  border: 2px solid var(--dc-fg);
 }
 .dc-settings-nav-icon {
   display: inline-flex;
@@ -52,9 +55,9 @@
 .dc-settings-content {
   min-width: 0;
 }
-.dc-settings-section-title:focus-visible {
-  outline: 3px solid var(--dc-focus);
-  outline-offset: 4px;
+/* focused only by script, to move screen readers to the new section: no ring around a plain heading */
+html:root .dc-settings-section-title:focus-visible {
+  outline: none;
 }
 
 /* wide: left navigation + content */
@@ -68,19 +71,22 @@
   position: sticky;
   top: calc(var(--dc-sticky-top) + 16px);
 }
+.dc-settings[data-wide] .dc-settings-nav ul {
+  background: transparent;
+  border: 0;
+}
+.dc-settings[data-wide] .dc-settings-nav li + li {
+  border-top: 0;
+  margin-top: 2px;
+}
 .dc-settings[data-wide] .dc-settings-nav-item {
   min-height: 48px;
-  border-color: transparent;
-  background: transparent;
+  border-radius: 12px;
 }
 .dc-settings[data-wide] .dc-settings-nav-item[data-current] {
   background: var(--dc-surface);
-  border-color: var(--dc-accent);
   box-shadow: inset 4px 0 0 var(--dc-accent);
   font-weight: 700;
-}
-.dc-settings[data-wide] .dc-settings-nav ul {
-  gap: 4px;
 }
 
 .dc-diag-table th {

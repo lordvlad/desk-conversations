@@ -1,4 +1,4 @@
-/* tappable rows (summary rows, history preview): whole row is the link, ≥ 56px tall, visible focus */
+/* tappable rows elsewhere (history list): whole row is the link, visible focus */
 .dc-row-link {
   display: block;
   color: inherit;
@@ -12,12 +12,58 @@
   outline: 3px solid var(--dc-focus);
   outline-offset: 2px;
 }
+
+.dc-screen__main:has(.dc-home) {
+  padding-bottom: 0;
+}
+.dc-home {
+  flex: 1 0 auto;
+}
+.dc-home-intro {
+  padding-top: 8px;
+}
+.dc-home-headline {
+  max-width: 18ch;
+  margin: 0 0 8px;
+  font-size: clamp(1.875rem, 1.2rem + 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.dc-home-lead {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--dc-muted);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+/* each person as they will appear in the captions: their colour on the edge, their name */
+.dc-home-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+  color: var(--dc-fg);
+  font-size: 1rem;
+}
+.dc-home-person {
+  padding-inline-start: 7px;
+  border-inline-start: 4px solid;
+}
+.dc-home-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding: 12px 0 calc(14px + var(--dc-safe-bottom));
+  background: var(--dc-bg);
+  /* the list fades out under the dock instead of being cut */
+  box-shadow: 0 -16px 16px -4px var(--dc-bg);
+}
 .dc-home-start {
   font-size: 1.35rem;
-  letter-spacing: 0.01em;
-}
-@media (max-width: 36em) {
-  .dc-home-start {
-    min-height: 72px;
-  }
+  border-radius: 18px;
 }

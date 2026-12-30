@@ -5,7 +5,7 @@ import { defaultAppearance, sanitizeAppearance } from './appearance';
 export const SETTINGS_KEY = 'dc.settings.v1';
 /** Plain mirror of `uiLanguage`, readable synchronously by i18n before anything else loads. */
 export const UI_LANGUAGE_KEY = 'dc.uiLanguage';
-export const SETTINGS_VERSION = 1;
+export const SETTINGS_VERSION = 2;
 
 export type UiLanguage = 'auto' | 'de' | 'en';
 export const UI_LANGUAGES: readonly UiLanguage[] = ['auto', 'de', 'en'];
@@ -153,12 +153,29 @@ export function sanitizeSettings(input: unknown): SettingsData {
   };
 }
 
+/** Appearance defaults of settings version 1 that version 2 changed. */
+const V1_APPEARANCE_DEFAULTS: Record<string, unknown> = {
+  fontFamily: 'system',
+  speakerColorMode: 'fill',
+  interimStyle: 'italic',
+  bigCaptionLines: 2,
+  bigCaptionSize: 96,
+};
+
 /**
- * Upgrades a persisted payload to the current `SettingsData`. Version 1 is the only version so far; future versions
- * add `if (fromVersion < n)` steps here before the final sanitising pass (which also tolerates garbage).
+ * Upgrades a persisted payload to the current `SettingsData` (the final sanitising pass also tolerates garbage).
+ * v2: values still equal to an old default were never chosen, so they follow the new default. Only for the
+ * `default` preset; another preset is an explicit choice.
  */
 export function migrateSettings(persisted: unknown, fromVersion: number): SettingsData {
-  void fromVersion;
+  if (fromVersion < 2 && isRecord(persisted) && isRecord(persisted.appearance)) {
+    if (persisted.activePresetId === undefined || persisted.activePresetId === 'default') {
+      const appearance = Object.fromEntries(
+        Object.entries(persisted.appearance).filter(([key, value]) => V1_APPEARANCE_DEFAULTS[key] !== value),
+      );
+      return sanitizeSettings({ ...persisted, appearance });
+    }
+  }
   return sanitizeSettings(persisted);
 }
 

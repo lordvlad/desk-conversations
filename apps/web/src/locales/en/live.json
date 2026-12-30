@@ -52,8 +52,8 @@
   },
   "bottom": {
     "label": "Live controls",
-    "participants": "Participants",
-    "appearance": "Appearance"
+    "participants": "People",
+    "appearance": "Display"
   },
   "panel": {
     "title": "Appearance",

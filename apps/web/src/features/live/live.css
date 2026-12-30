@@ -78,9 +78,6 @@
 .dc-status-dot[data-state='reconnecting'] svg {
   animation: dc-spin 1.2s linear infinite;
 }
-.dc-status-dot[data-state='live'] svg {
-  animation: dc-pulse 2s ease-in-out infinite;
-}
 :root[data-dc-theme='dark'] .dc-status-dot[data-state='live'] {
   color: #69db7c;
 }
@@ -98,7 +95,7 @@
 }
 .dc-status-state {
   font-weight: 700;
-  font-size: 15px;
+  font-size: 17px;
   white-space: nowrap;
 }
 .dc-status-engine {
@@ -121,12 +118,6 @@
     transform: rotate(360deg);
   }
 }
-@keyframes dc-pulse {
-  50% {
-    opacity: 0.45;
-  }
-}
-
 .dc-meters {
   display: flex;
   align-items: center;
@@ -186,21 +177,55 @@
     margin-inline: 0;
   }
   .dc-meter-label,
-  .dc-status-engine {
+  .dc-status-engine,
+  .dc-status-latency {
     display: none;
   }
   .dc-meter-track {
     width: 44px;
   }
 }
-@media (max-width: 400px) {
-  .dc-status-state {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+/* phones: the bottom bar is one row of equal tabs (icon over label), so captions keep the screen */
+@media (max-width: 40em) {
+  .dc-live-bottom {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 2px;
   }
+  .dc-live-bottom > .mantine-Button-root {
+    position: relative;
+    height: auto;
+    min-height: 58px;
+    padding: 6px 1px;
+  }
+  .dc-live-bottom .mantine-Button-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .dc-live-bottom .mantine-Button-section {
+    margin: 0;
+  }
+  .dc-live-bottom .mantine-Button-section[data-position='right'] {
+    position: absolute;
+    top: 2px;
+    left: calc(50% + 6px);
+  }
+  .dc-live-bottom .mantine-Button-label {
+    height: auto;
+    overflow: visible;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+/* controls recede: ink, not accent, so the captions stay the loudest thing on screen */
+.dc-live-bottom > .mantine-Button-root[data-variant='subtle'] {
+  color: var(--dc-fg);
 }
 
 /* ───────── banners ───────── */

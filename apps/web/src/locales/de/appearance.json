@@ -1,6 +1,5 @@
 {
   "preview": {
-    "title": "Vorschau",
     "alt": "Vorschau, wie Untertitel mit deinen Einstellungen aussehen",
     "anna": "Anna",
     "ben": "Ben",
@@ -23,8 +22,6 @@
     "speakers": "Farben der Sprechenden",
     "background": "Hintergrund",
     "transcript": "Verhalten des Verlaufs",
-    "theme": "Design",
-    "textSize": "Textgröße",
     "font": "Schrift",
     "mode": "Anzeigemodus",
     "textDetails": "Abstände & Strichstärke"
@@ -42,7 +39,11 @@
   },
   "mode": {
     "label": "Anzeigemodus",
-    "options": { "bubbles": "Sprechblasen", "script": "Skript", "big": "Große Untertitel" },
+    "options": {
+      "bubbles": "Sprechblasen",
+      "script": "Skript",
+      "big": "Große Untertitel"
+    },
     "hint": {
       "bubbles": "Chat-Blasen mit eigener Farbe und Seite für jede sprechende Person.",
       "script": "Dichte Zeilen im Format „Name: Text“, gut für Vorträge.",
@@ -94,7 +95,12 @@
   "bubble": {
     "style": {
       "label": "Stil der Sprechblasen",
-      "options": { "rounded": "Abgerundet", "square": "Eckig", "borderless": "Ohne Rahmen", "outline": "Nur Rahmen" }
+      "options": {
+        "rounded": "Abgerundet",
+        "square": "Eckig",
+        "borderless": "Ohne Rahmen",
+        "outline": "Nur Rahmen"
+      }
     },
     "padding": "Innenabstand",
     "maxWidth": "Maximale Breite",
@@ -105,12 +111,21 @@
     "palette": {
       "label": "Farbpalette",
       "hint": "Die Standardpalette ist für die häufigsten Formen der Farbsehschwäche geeignet.",
-      "options": { "okabe-ito": "Farbsehschwäche-tauglich (Standard)", "bright": "Leuchtend", "pastel": "Pastell" }
+      "options": {
+        "okabe-ito": "Farbsehschwäche-tauglich (Standard)",
+        "bright": "Leuchtend",
+        "pastel": "Pastell"
+      }
     },
     "mode": {
       "label": "Wie Farben verwendet werden",
-      "options": { "fill": "Gefüllte Blase", "accent-bar": "Farbbalken" },
+      "options": {
+        "tint": "Farbkante",
+        "fill": "Gefüllte Blase",
+        "accent-bar": "Farbbalken"
+      },
       "hint": {
+        "tint": "Leicht getönt mit farbiger Kante. Der Text behält vollen Kontrast.",
         "fill": "Die ganze Blase hat die Farbe der sprechenden Person.",
         "accent-bar": "Eine neutrale Blase mit einem farbigen Balken am Rand."
       }
@@ -119,12 +134,21 @@
     "showNamesHint": "Namen stehen am Anfang jedes Redebeitrags, sodass die Farbe nie das einzige Merkmal ist."
   },
   "background": {
-    "type": { "label": "Art des Hintergrunds", "solid": "Einfarbig", "gradient": "Farbverlauf", "image": "Bild" },
+    "type": {
+      "label": "Art des Hintergrunds",
+      "solid": "Einfarbig",
+      "gradient": "Farbverlauf",
+      "image": "Bild"
+    },
     "color": "Hintergrundfarbe",
     "baseColor": "Farbe hinter Verlauf oder Bild",
     "themeDefault": "Standard des Designs",
     "useThemeDefault": "Farbe des Designs verwenden",
-    "gradient": { "from": "Von", "to": "Nach", "angle": "Winkel" },
+    "gradient": {
+      "from": "Von",
+      "to": "Nach",
+      "angle": "Winkel"
+    },
     "image": {
       "label": "Hintergrundbild",
       "hint": "PNG, JPEG, WebP, GIF oder AVIF, bis zu {{max}}. Das Bild bleibt auf diesem Gerät.",
@@ -146,7 +170,12 @@
   "transcript": {
     "interim": {
       "label": "Zwischentext (noch nicht endgültig)",
-      "options": { "italic": "Kursiv", "dim": "Abgeschwächt", "dotted": "Gepunktet unterstrichen", "hidden": "Verborgen bis zum Ende" },
+      "options": {
+        "italic": "Kursiv",
+        "dim": "Abgeschwächt",
+        "dotted": "Gepunktet unterstrichen",
+        "hidden": "Verborgen bis zum Ende"
+      },
       "hint": {
         "italic": "Text, der sich noch ändern kann, wird kursiv gezeigt.",
         "dim": "Text, der sich noch ändern kann, wird blasser gezeigt.",
@@ -158,11 +187,18 @@
     "lowConfidenceHint": "Eine Wellenlinie markiert Wörter, bei denen sich die Engine unsicher war, sofern sie das meldet.",
     "timestamps": {
       "label": "Zeitstempel",
-      "options": { "off": "Aus", "turn": "Pro Beitrag", "bubble": "Pro Blase" }
+      "options": {
+        "off": "Aus",
+        "turn": "Pro Beitrag",
+        "bubble": "Pro Blase"
+      }
     },
     "autoScroll": {
       "label": "Automatisch scrollen",
-      "options": { "always": "Immer", "pause-on-scroll": "Pause beim Hochscrollen" },
+      "options": {
+        "always": "Immer",
+        "pause-on-scroll": "Pause beim Hochscrollen"
+      },
       "hint": {
         "always": "Die Ansicht springt immer zum neuesten Text.",
         "pause-on-scroll": "Hochscrollen hält sie an. Mit „Zurück zu live“ geht es wieder nach unten."

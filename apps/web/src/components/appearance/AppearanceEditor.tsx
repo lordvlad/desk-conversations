@@ -2,7 +2,6 @@ import { Accordion, Select, Stack, Switch, Text } from '@mantine/core';
 import {
   IconAlignLeft,
   IconBackground,
-  IconBrush,
   IconLetterCase,
   IconMessageCircle,
   IconPalette,
@@ -159,9 +158,9 @@ function BubbleBlock() {
 
 function Swatches({ palette }: { palette: SpeakerPalette }) {
   return (
-    <span className="dc-swatches" aria-hidden="true">
+    <span className="dc-ae-swatches" aria-hidden="true">
       {PALETTES[palette].map((c) => (
-        <span key={c} className="dc-swatch" style={{ background: c }} />
+        <span key={c} className="dc-ae-swatch" style={{ background: c }} />
       ))}
     </span>
   );
@@ -284,10 +283,8 @@ const FULL_GROUPS: Group[] = [
   { id: 'transcript', titleKey: 'groups.transcript', icon: IconAlignLeft, body: <TranscriptBlock /> },
 ];
 
-/** Live quick panel order: the six most-used controls first, then the rest. */
+/** Live quick panel order, most used first. Theme and text size sit above it as direct controls. */
 const COMPACT_GROUPS: Group[] = [
-  { id: 'theme', titleKey: 'groups.theme', icon: IconBrush, body: <ThemeBlock /> },
-  { id: 'size', titleKey: 'groups.textSize', icon: IconLetterCase, body: <TextSizeBlock /> },
   { id: 'font', titleKey: 'groups.font', icon: IconTypography, body: <FontBlock /> },
   { id: 'bubble', titleKey: 'groups.bubbles', icon: IconMessageCircle, body: <BubbleBlock /> },
   { id: 'background', titleKey: 'groups.background', icon: IconBackground, body: <BackgroundBlock /> },
@@ -308,10 +305,12 @@ export type AppearanceEditorProps = {
  */
 export function AppearanceEditor({ compact = false }: AppearanceEditorProps) {
   const { t } = useTr();
-  const groups = compact ? COMPACT_GROUPS : FULL_GROUPS;
+  const big = useAppearanceValue('displayMode') === 'big';
+  // the quick panel has its own mode switch above; its mode group only adds the big-caption settings
+  const groups = compact ? COMPACT_GROUPS.filter((g) => big || g.id !== 'mode') : FULL_GROUPS;
 
   const accordion = compact ? (
-    <Accordion variant="separated" radius="md" chevronPosition="right" defaultValue="theme">
+    <Accordion variant="separated" radius="md" chevronPosition="right">
       {groups.map((g) => (
         <AccordionGroup key={g.id} group={g} t={t} />
       ))}
@@ -336,9 +335,6 @@ export function AppearanceEditor({ compact = false }: AppearanceEditorProps) {
   return (
     <div className="dc-ae" data-full="">
       <div className="dc-ae-side">
-        <Text size="xs" fw={700} tt="uppercase" c="dimmed" mb={4}>
-          {t('preview.title')}
-        </Text>
         <Preview />
       </div>
       <Stack gap="md" className="dc-ae-main">

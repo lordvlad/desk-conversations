@@ -50,12 +50,12 @@
   padding-block: 10px;
 }
 
-.dc-swatches {
+.dc-ae-swatches {
   display: inline-flex;
   gap: 2px;
   align-items: center;
 }
-.dc-swatch {
+.dc-ae-swatch {
   width: 11px;
   height: 22px;
   border-radius: 3px;

@@ -173,7 +173,7 @@ export type TimestampMode = 'off' | 'turn' | 'bubble';
 export type AutoScrollMode = 'always' | 'pause-on-scroll';
 export type BackgroundType = 'solid' | 'gradient' | 'image';
 export type SpeakerPalette = 'okabe-ito' | 'bright' | 'pastel';
-export type SpeakerColorMode = 'fill' | 'accent-bar';
+export type SpeakerColorMode = 'tint' | 'fill' | 'accent-bar';
 
 export type AppearanceSettings = {
   theme: ThemeSetting;

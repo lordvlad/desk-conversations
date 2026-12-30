@@ -1,9 +1,9 @@
 import { IconQrcode } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
-import { Button, Stack, Text } from '@mantine/core';
 import { settingsStore } from '@dc/store';
 import { registerAdvancedBlock, registerBanner, registerBottomBarItem, registerHomeAction, registerRoute, registerSessionHook, navigate } from '../../ext';
 import { defaultSpeechLanguage } from '../../i18n';
+import { ListRow } from '../../lib/ListRow';
 import { CaptionSession, getActiveSession } from '../../session';
 import { whenRosterLoaded } from '../../lib/rosterReady';
 import { defaultSessionTitle } from '../../lib/format';
@@ -44,15 +44,6 @@ function InviteHomeAction() {
     navigate('/live');
     setPanelOpen(true);
   };
-  return (
-    <Stack gap={4}>
-      <Button variant="default" size="md" mih={56} leftSection={<IconQrcode size={22} aria-hidden />} onClick={() => void invite()}>
-        {t('home.invite')}
-      </Button>
-      <Text size="xs" c="dimmed" ta="center">
-        {t('home.inviteHint')}
-      </Text>
-    </Stack>
-  );
+  return <ListRow icon={<IconQrcode size={22} />} title={t('home.invite')} hint={t('home.inviteHint')} onClick={() => void invite()} />;
 }
 registerHomeAction({ id: 'invite-guests', order: 30, component: InviteHomeAction });

@@ -92,6 +92,39 @@
   border-color: transparent;
   padding-inline: 0;
 }
+/* tinted mode: wash + edge in the speaker colour, mirrors transcript.css */
+:root[data-dc-colormode='tint'] .dc-pv-bubble {
+  background: color-mix(in oklab, var(--pv-bg) var(--dc-wash), var(--dc-bg));
+  color: var(--dc-fg);
+  border-color: transparent;
+  border-inline-start: 6px solid var(--pv-bg);
+}
+:root[data-dc-colormode='tint'] .dc-pv-turn[data-side='right'] .dc-pv-bubble {
+  border-inline-start: var(--dc-bubble-border-width) solid transparent;
+  border-inline-end: 6px solid var(--pv-bg);
+}
+:root[data-dc-colormode='tint'][data-dc-bubble='outline'] .dc-pv-bubble {
+  background: transparent;
+  border-block-color: var(--pv-bg);
+}
+:root[data-dc-colormode='tint'][data-dc-bubble='borderless'] .dc-pv-bubble {
+  background: transparent;
+}
+
+/* names carry the speaker colour, as in the transcript */
+:root[data-dc-colormode='tint'] .dc-pv-name,
+:root[data-dc-colormode='accent-bar'] .dc-pv-name {
+  color: color-mix(in oklab, var(--pv-bg) 45%, var(--dc-fg));
+  color: oklch(from var(--pv-bg) var(--dc-name-l) c h);
+}
+:root[data-dc-theme^='hc-'][data-dc-colormode] .dc-pv-name {
+  color: var(--dc-fg);
+}
+:root[data-dc-colormode='tint'] .dc-pv-name::before,
+:root[data-dc-colormode='accent-bar'] .dc-pv-name::before {
+  content: none;
+}
+
 /* accent-bar mode: neutral surface + a bar in the speaker colour (a second, non-colour cue is the name above) */
 :root[data-dc-colormode='accent-bar'] .dc-pv-bubble {
   background: var(--dc-surface);

@@ -20,14 +20,20 @@ html:root .dc-bubble[data-certainty='uncertain'] {
   border-width: max(2px, var(--dc-bubble-border-width));
   border-color: var(--dc-turn-fg);
 }
-html:root[data-dc-colormode='accent-bar'] .dc-bubble[data-certainty='uncertain'] {
+html:root[data-dc-colormode='tint'] .dc-bubble[data-certainty='uncertain'] {
+  border-color: var(--dc-turn-bg);
+}
+html:root:is([data-dc-colormode='accent-bar'], [data-dc-colormode='tint']) .dc-bubble[data-certainty='uncertain'] {
   border-left: 6px solid var(--dc-turn-bg);
 }
-html:root[data-dc-colormode='accent-bar'] .dc-turn[data-side='right'] .dc-bubble[data-certainty='uncertain'] {
+html:root:is([data-dc-colormode='accent-bar'], [data-dc-colormode='tint']) .dc-turn[data-side='right'] .dc-bubble[data-certainty='uncertain'] {
   border-left-style: dashed;
   border-left-width: max(2px, var(--dc-bubble-border-width));
   border-left-color: var(--dc-turn-fg);
   border-right: 6px solid var(--dc-turn-bg);
+}
+html:root[data-dc-colormode='tint'] .dc-turn[data-side='right'] .dc-bubble[data-certainty='uncertain'] {
+  border-left-color: var(--dc-turn-bg);
 }
 /* interim bubbles: subtle dotted rather than dashed */
 html:root .dc-bubble[data-certainty='uncertain'][data-final='false'] {
@@ -47,7 +53,7 @@ html:root[data-dc-bubble='borderless'] .dc-bubble[data-certainty='low'] {
   border-width: 2px;
   border-color: var(--dc-fg);
 }
-html:root[data-dc-colormode='accent-bar'] .dc-bubble[data-certainty='low'] {
+html:root:is([data-dc-colormode='accent-bar'], [data-dc-colormode='tint']) .dc-bubble[data-certainty='low'] {
   border-left: 6px solid var(--dc-unknown-bg);
 }
 html:root[data-dc-theme^='hc-'] .dc-bubble[data-certainty='low'] {

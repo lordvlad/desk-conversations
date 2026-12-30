@@ -27,6 +27,9 @@ export function EnginePicker() {
   const env = getRuntimeEnv();
   const language = speechLanguage ?? speechLanguageForLocale(i18n.language === 'de' ? 'de' : 'en');
   const known = engines.some((e) => e.id === selected);
+  // engines that work without an account come first (stable, so nothing moves when the selection changes)
+  const keyless = (e: (typeof engines)[number]) => (e.capabilities(env).auth.includes('none') ? 0 : 1);
+  const ordered = [...engines].sort((a, b) => keyless(a) - keyless(b));
 
   return (
     <Stack gap="md">
@@ -45,7 +48,7 @@ export function EnginePicker() {
         aria-label={t('picker.label')}
       >
         <Stack gap="md">
-          {engines.map((engine) => (
+          {ordered.map((engine) => (
             <EngineCard key={engine.id} engine={engine} env={env} language={language} />
           ))}
         </Stack>

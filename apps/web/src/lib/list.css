@@ -1,0 +1,72 @@
+/* One grouped surface with rows separated by rules, instead of a stack of look-alike cards. */
+.dc-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--dc-surface);
+}
+.dc-list:empty {
+  display: none;
+}
+.dc-list > * + * {
+  border-top: 1px solid var(--dc-border);
+}
+.dc-list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px 10px 16px;
+  color: var(--dc-fg);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+}
+.dc-list-row:hover {
+  background: color-mix(in srgb, var(--dc-accent) 8%, transparent);
+}
+html:root .dc-list-row:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+.dc-list-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--dc-accent);
+}
+.dc-list-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.dc-list-title {
+  font-weight: 700;
+}
+.dc-list-hint {
+  color: var(--dc-muted);
+  font-size: 0.875rem;
+}
+.dc-list-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+  overflow-wrap: anywhere;
+  color: var(--dc-muted);
+  text-align: end;
+}
+.dc-list-chevron {
+  flex: none;
+  color: var(--dc-muted);
+}
+:root[data-dc-theme^='hc-'] .dc-list {
+  border: 2px solid var(--dc-fg);
+}
+:root[data-dc-theme^='hc-'] .dc-list > * + * {
+  border-top: 2px solid var(--dc-fg);
+}

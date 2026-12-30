@@ -134,8 +134,8 @@
   border-radius: var(--dc-bubble-radius);
   background: var(--dc-turn-bg);
   color: var(--dc-turn-fg);
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: manual;
 }
 .dc-bubble:focus-visible,
 .dc-seg:focus-visible {
@@ -167,6 +167,38 @@ html[data-dc-bubble='borderless'] .dc-bubble {
   color: var(--dc-fg);
   border-color: transparent;
 }
+/*
+ * Tinted mode (default): the speaker is an edge in their colour, their name in that colour and a faint wash.
+ * The words themselves stay in the theme's ink, at full contrast.
+ */
+html[data-dc-colormode='tint'] .dc-bubble {
+  background: color-mix(in oklab, var(--dc-turn-bg) var(--dc-wash), var(--dc-bg));
+  color: var(--dc-fg);
+  border-color: transparent;
+  border-left: 6px solid var(--dc-turn-bg);
+}
+html[data-dc-colormode='tint'] .dc-turn[data-side='right'] .dc-bubble {
+  border-left: var(--dc-bubble-border-width) solid transparent;
+  border-right: 6px solid var(--dc-turn-bg);
+}
+html[data-dc-colormode='tint'][data-dc-bubble='outline'] .dc-bubble {
+  background: transparent;
+  border-top-color: var(--dc-turn-bg);
+  border-bottom-color: var(--dc-turn-bg);
+}
+html[data-dc-colormode='tint'][data-dc-bubble='outline'] .dc-turn:not([data-side='right']) .dc-bubble {
+  border-right-color: var(--dc-turn-bg);
+}
+html[data-dc-colormode='tint'][data-dc-bubble='outline'] .dc-turn[data-side='right'] .dc-bubble {
+  border-left-color: var(--dc-turn-bg);
+}
+html[data-dc-colormode='tint'][data-dc-bubble='borderless'] .dc-bubble {
+  background: transparent;
+}
+html[data-dc-theme^='hc-'][data-dc-colormode='tint'] .dc-bubble {
+  background: var(--dc-bg);
+}
+
 /* speaker colour mode: neutral bubble with a 6px bar in the speaker colour (right-hand speakers: bar on the right) */
 html[data-dc-colormode='accent-bar'] .dc-bubble {
   background: var(--dc-surface);
@@ -213,6 +245,23 @@ html[data-dc-theme^='hc-'] .dc-turn[data-unknown='true'] .dc-bubble {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* without a filled bubble the name itself carries the colour, lightness adjusted to stay readable */
+html[data-dc-colormode='tint'] .dc-name,
+html[data-dc-colormode='accent-bar'] .dc-name {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in oklab, var(--dc-turn-bg) 45%, var(--dc-fg));
+  color: oklch(from var(--dc-turn-bg) var(--dc-name-l) c h);
+  font-size: max(14px, calc(var(--dc-font-size) * 0.72));
+}
+html[data-dc-theme^='hc-'][data-dc-colormode] .dc-name {
+  color: var(--dc-fg);
+}
+html[data-dc-colormode='fill'][data-dc-theme^='hc-'] .dc-name {
+  color: var(--dc-turn-fg);
 }
 html[data-dc-names='off'] .dc-name {
   position: absolute;
@@ -262,6 +311,24 @@ html[data-dc-theme^='hc-'] .dc-bubble .dc-ts-bubble {
 .dc-text {
   min-width: 0;
 }
+/* a caret marks the line still being spoken: the only thing on screen that moves on its own */
+.dc-bubble[data-final='false'] .dc-text::after,
+.dc-seg[data-final='false'] .dc-text::after,
+.dc-big-text[data-final='false']::after {
+  content: '';
+  display: inline-block;
+  width: 0.14em;
+  height: 0.95em;
+  margin-inline-start: 0.14em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: dc-caret 1.1s steps(1, end) infinite;
+}
+@keyframes dc-caret {
+  50% {
+    opacity: 0.25;
+  }
+}
 html[data-dc-interim='italic'] .dc-bubble[data-final='false'] .dc-text,
 html[data-dc-interim='italic'] .dc-seg[data-final='false'] .dc-text,
 html[data-dc-interim='italic'] .dc-big-text[data-final='false'] {
@@ -270,7 +337,7 @@ html[data-dc-interim='italic'] .dc-big-text[data-final='false'] {
 html[data-dc-interim='dim'] .dc-bubble[data-final='false'] .dc-text,
 html[data-dc-interim='dim'] .dc-seg[data-final='false'] .dc-text,
 html[data-dc-interim='dim'] .dc-big-text[data-final='false'] {
-  opacity: 0.6;
+  opacity: 0.72;
 }
 html[data-dc-interim='dotted'] .dc-bubble[data-final='false'] .dc-text,
 html[data-dc-interim='dotted'] .dc-seg[data-final='false'] .dc-text,
@@ -329,8 +396,8 @@ html[data-dc-lowconf='on'] .dc-lowconf {
 .dc-script-turn {
   margin: 0;
   padding-inline: 2px;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: manual;
   content-visibility: auto;
   contain-intrinsic-block-size: auto calc(var(--dc-font-size) * var(--dc-line-height) * 1.6);
 }
@@ -397,8 +464,8 @@ html[data-dc-lowconf='on'] .dc-lowconf {
   margin: 0;
   font-size: var(--dc-big-size);
   line-height: var(--dc-line-height);
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: manual;
 }
 
 /* ───────── chrome around the list ───────── */

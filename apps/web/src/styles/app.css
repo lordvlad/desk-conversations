@@ -1,13 +1,21 @@
 /* Theme tokens. Resolved theme is set on <html data-dc-theme>; appearance overrides arrive as inline --dc-* custom properties. */
 :root {
+  /* light: white paper for glare-free contrast, one ultramarine for actions */
   --dc-bg: #ffffff;
-  --dc-fg: #1a1b1e;
-  --dc-muted: #5c5f66;
-  --dc-surface: #f1f3f5;
-  --dc-border: #ced4da;
-  --dc-accent: #1c7ed6;
-  --dc-focus: #1c7ed6;
-  --dc-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --dc-fg: #101828;
+  --dc-muted: #475467;
+  --dc-surface: #f2f4f8;
+  --dc-border: #d3d8e2;
+  --dc-accent: #2b3fd1;
+  --dc-accent-hover: #2232a8;
+  --dc-on-accent: #ffffff;
+  --dc-focus: #2b3fd1;
+  /* lightness of a speaker's name written in their own colour */
+  --dc-name-l: 0.46;
+  /* how much of a speaker's colour tints their bubble */
+  --dc-wash: 14%;
+  --dc-ui-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --dc-font-family: var(--dc-ui-font);
   --dc-font-size: 22px;
   --dc-line-height: 1.4;
   --dc-letter-spacing: 0em;
@@ -21,14 +29,19 @@
   --dc-safe-top: env(safe-area-inset-top, 0px);
   --dc-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
+/* dark follows broadcast subtitles: white on black, yellow for what you can act on */
 :root[data-dc-theme='dark'] {
-  --dc-bg: #141517;
-  --dc-fg: #f1f3f5;
-  --dc-muted: #adb5bd;
-  --dc-surface: #1f2023;
-  --dc-border: #373a40;
-  --dc-accent: #74c0fc;
-  --dc-focus: #74c0fc;
+  --dc-bg: #000000;
+  --dc-fg: #f4f5f7;
+  --dc-muted: #a9b1c0;
+  --dc-surface: #16181f;
+  --dc-border: #333744;
+  --dc-accent: #ffd84a;
+  --dc-accent-hover: #f0c52c;
+  --dc-on-accent: #000000;
+  --dc-focus: #ffd84a;
+  --dc-name-l: 0.82;
+  --dc-wash: 26%;
 }
 /* WCAG AAA (≥ 7:1) high-contrast variants */
 :root[data-dc-theme='hc-light'] {
@@ -38,6 +51,8 @@
   --dc-surface: #ffffff;
   --dc-border: #000000;
   --dc-accent: #002f8a;
+  --dc-accent-hover: #001f5c;
+  --dc-on-accent: #ffffff;
   --dc-focus: #002f8a;
 }
 :root[data-dc-theme='hc-dark'] {
@@ -47,11 +62,27 @@
   --dc-surface: #000000;
   --dc-border: #ffffff;
   --dc-accent: #ffd60a;
+  --dc-accent-hover: #ffe566;
+  --dc-on-accent: #000000;
   --dc-focus: #ffd60a;
+  --dc-name-l: 0.85;
 }
 
-/* Make Mantine follow the app tokens */
-:root[data-dc-theme] {
+/* Make Mantine follow the app tokens (`html` outranks the variables MantineProvider injects) */
+html:root[data-dc-theme] {
+  --mantine-color-ink-filled: var(--dc-accent);
+  --mantine-color-ink-filled-hover: var(--dc-accent-hover);
+  --mantine-color-ink-light: color-mix(in srgb, var(--dc-accent) 12%, transparent);
+  --mantine-color-ink-light-hover: color-mix(in srgb, var(--dc-accent) 20%, transparent);
+  --mantine-color-ink-light-color: var(--dc-accent);
+  --mantine-color-ink-outline: var(--dc-accent);
+  --mantine-color-ink-text: var(--dc-accent);
+  --mantine-primary-color-filled: var(--dc-accent);
+  --mantine-primary-color-filled-hover: var(--dc-accent-hover);
+  --mantine-primary-color-light: color-mix(in srgb, var(--dc-accent) 12%, transparent);
+  --mantine-primary-color-light-color: var(--dc-accent);
+  --mantine-primary-color-contrast: var(--dc-on-accent);
+  --mantine-color-anchor: var(--dc-accent);
   --mantine-color-body: var(--dc-bg);
   --mantine-color-text: var(--dc-fg);
   --mantine-color-dimmed: var(--dc-muted);
@@ -100,6 +131,9 @@ body {
   background-size: cover;
   background-position: center;
   opacity: var(--dc-bg-opacity);
+}
+.mantine-Checkbox-input:checked + .mantine-Checkbox-icon {
+  color: var(--dc-on-accent);
 }
 .dc-sr-only {
   position: absolute;

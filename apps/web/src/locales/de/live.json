@@ -52,8 +52,8 @@
   },
   "bottom": {
     "label": "Steuerung",
-    "participants": "Sprechende",
-    "appearance": "Darstellung"
+    "participants": "Personen",
+    "appearance": "Ansicht"
   },
   "panel": {
     "title": "Darstellung",

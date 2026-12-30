@@ -17,7 +17,8 @@ import type {
 export const defaultAppearance: AppearanceSettings = {
   theme: 'system',
   displayMode: 'bubbles',
-  fontFamily: 'system',
+  // designed by the Braille Institute for low-vision readers: unambiguous letter shapes
+  fontFamily: 'atkinson',
   customGoogleFont: '',
   customFontAssetId: '',
   fontSize: 22,
@@ -29,7 +30,7 @@ export const defaultAppearance: AppearanceSettings = {
   bubbleMaxWidth: 85,
   bubbleRadius: 16,
   speakerPalette: 'okabe-ito',
-  speakerColorMode: 'fill',
+  speakerColorMode: 'tint',
   showNames: true,
   backgroundType: 'solid',
   backgroundColor: '',
@@ -38,12 +39,12 @@ export const defaultAppearance: AppearanceSettings = {
   gradientAngle: 160,
   backgroundImageAssetId: '',
   backgroundOpacity: 1,
-  interimStyle: 'italic',
+  interimStyle: 'dim',
   lowConfidenceUnderline: false,
   timestamps: 'off',
   autoScroll: 'pause-on-scroll',
-  bigCaptionLines: 2,
-  bigCaptionSize: 96,
+  bigCaptionLines: 3,
+  bigCaptionSize: 64,
 };
 
 export type NumericLimit = { min: number; max: number; step?: number };
@@ -78,7 +79,7 @@ const ENUMS = {
   ] satisfies FontFamilySetting[],
   bubbleStyle: ['rounded', 'square', 'borderless', 'outline'] satisfies BubbleStyle[],
   speakerPalette: ['okabe-ito', 'bright', 'pastel'] satisfies SpeakerPalette[],
-  speakerColorMode: ['fill', 'accent-bar'] satisfies SpeakerColorMode[],
+  speakerColorMode: ['tint', 'fill', 'accent-bar'] satisfies SpeakerColorMode[],
   backgroundType: ['solid', 'gradient', 'image'] satisfies BackgroundType[],
   interimStyle: ['italic', 'dim', 'dotted', 'hidden'] satisfies InterimStyle[],
   timestamps: ['off', 'turn', 'bubble'] satisfies TimestampMode[],
