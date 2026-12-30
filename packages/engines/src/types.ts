@@ -63,6 +63,11 @@ export type OpenOptions = {
   signal: AbortSignal;
   /** engine-specific values validated against `configSchema` */
   config?: Record<string, unknown>;
+  /**
+   * Stops our own capture of a microphone source so the engine's recognizer is the only user of the device (the
+   * source's level meter and PCM consumers go silent). Offered for mic sources only; used by Web Speech as a last resort.
+   */
+  releaseSource?: () => Promise<void>;
 };
 
 /** One input of the generic credential editor (engine card). `key: 'apiKey'` maps to `Credential.apiKey`, any other key to `Credential.extra[key]`. */

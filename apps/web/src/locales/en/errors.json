@@ -35,6 +35,8 @@
     "not-found": "Google couldn't find the project, location or recognizer. Check the engine settings.",
     "native-unavailable": "The Google speech component of the app isn't available.",
     "network": "Network problem — trying to reconnect.",
+    "webspeech-no-text": "Speech was heard but the Web Speech service returned no text. Try Deepgram or another engine, or check that Chrome's speech service is available (on Android: Google app and Speech Services).",
+    "webspeech-mic-released": "Web Speech returned no text, so the microphone was handed over to it exclusively. The level gauge and speaker recognition stop working in this mode.",
     "unknown": "The speech engine stopped: {{message}}",
     "unknownEngine": "The selected engine isn't available.",
     "tooManySources": "This engine can't process another audio source at the same time.",
