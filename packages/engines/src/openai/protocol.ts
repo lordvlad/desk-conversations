@@ -260,16 +260,6 @@ export function classifyClose(code: number): { fatal: boolean; code: string } | 
   return undefined;
 }
 
-// ───────────────────────── pricing ─────────────────────────
-
-/** USD per audio minute (https://developers.openai.com/api/docs/pricing); the `gpt-4o*` rows are OpenAI's per-minute estimates of token pricing. */
-export const PRICE_PER_MINUTE: Record<OpenAiModel, number> = {
-  'gpt-live-transcribe': 0.017,
-  'gpt-transcribe': 0.0045,
-  'gpt-4o-transcribe': 0.006,
-  'gpt-4o-mini-transcribe': 0.003,
-};
-
 // ───────────────────────── client secret ─────────────────────────
 
 export type FetchLike = (input: string | URL, init?: RequestInit) => Promise<Response>;

@@ -108,6 +108,7 @@ function EngineNotes({ guestCount }: { guestCount: number }) {
   const { t, i18n } = useTranslation('guests');
   const engineId = useSessionStatus((s) => s.engineId);
   const engineConfig = useSettings((s) => (engineId ? s.engineConfigs[engineId] : undefined));
+  useSettings((s) => s.extras);
   const session = getActiveSession();
   if (!session) return null;
   const cap = session.engine.capabilities(getRuntimeEnv(), engineConfig);

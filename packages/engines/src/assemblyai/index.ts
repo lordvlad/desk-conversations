@@ -10,6 +10,7 @@ import { ConnectionClock, PcmChunker, SAMPLE_RATE } from '../cloud/pcm';
 import { classifyStatus, mintToken, MintHttpError, type DirectMinter, type HttpFetch, type KeyTestable, type MintParams } from '../cloud/mint';
 import { closed as socketClosed, frameText, openSocket, type WebSocketCtor } from '../cloud/ws';
 import { createResilientSession } from '../resilient';
+import { lookupPrice } from '../pricing';
 import type { Capability, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
 import { toAssemblyAiKeytermsPrompt } from '../vocabulary';
 import { mapAssemblyAiMessage } from './protocol';
@@ -134,6 +135,7 @@ export function createAssemblyAiEngine(deps: AssemblyAiDeps = {}): SttEngine & K
     id: 'assemblyai',
     label: 'AssemblyAI',
     privacyKey: 'assemblyai.privacy',
+    pricing: (config) => lookupPrice('assemblyai', config),
     capabilities(_env, config): Capability {
       return {
         streaming: true,

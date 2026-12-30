@@ -1,8 +1,11 @@
-import { Group, Text } from '@mantine/core';
+import { Anchor, Group, Text } from '@mantine/core';
 import { IconCoin } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import type { SttEngine } from '@dc/engines';
 import { engineCost, formatUsd, useEngineSourceCount } from '../../lib/engineCost';
+import { formatDate } from '../../lib/format';
+import { effectiveRate, getRateOverrides } from '../../session/billing';
+import { useSettings } from '../../state/hooks';
 
 type Tr = (key: string, opts?: Record<string, unknown>) => string;
 
@@ -14,8 +17,10 @@ export function CostLine({ engine, config }: { engine: SttEngine; config: Record
   const { t, i18n } = useTranslation('cloud');
   const tr = t as unknown as Tr;
   const sources = useEngineSourceCount();
-  const pricing = engine.pricing?.(config);
-  const cost = engineCost(pricing, sources);
+  useSettings((s) => s.extras);
+  const rate = effectiveRate(engine.id, config, getRateOverrides());
+  const quote = rate.quote;
+  const cost = engineCost(rate.perMinuteUsd === undefined ? undefined : { perMinuteUsd: rate.perMinuteUsd, noteKey: rate.override ? undefined : quote?.noteKey }, sources);
   if (!cost) return null;
   const f = (v: number) => formatUsd(v, i18n.language);
   const note = cost.noteKey && i18n.exists(cost.noteKey) ? tr(cost.noteKey) : undefined;
@@ -27,7 +32,15 @@ export function CostLine({ engine, config }: { engine: SttEngine; config: Record
         {cost.sources > 1
           ? t('cost.multi', { count: cost.sources, price: f(cost.perMinuteUsd), total: f(cost.totalPerMinuteUsd), hour: f(cost.totalPerHourUsd) })
           : t('cost.single', { price: f(cost.perMinuteUsd), hour: f(cost.totalPerHourUsd) })}
-        {note ? ` ${note}` : ''}
+        {note ? ` ${note}` : ''} {rate.override ? t('cost.yourRate') : t('cost.estimate')}
+        {!rate.override && quote?.sourceUrl && quote.asOf && (
+          <>
+            {' '}
+            <Anchor href={quote.sourceUrl} target="_blank" rel="noopener noreferrer" size="sm">
+              {t('cost.source', { date: formatDate(Date.parse(quote.asOf), i18n.language, 'UTC') })}
+            </Anchor>
+          </>
+        )}
       </Text>
     </Group>
   );

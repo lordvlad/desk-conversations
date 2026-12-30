@@ -3,6 +3,7 @@ import { createMicSource, type AudioSourceHandle } from '@dc/audio';
 import { createAttributor, type Attributor } from '@dc/analysis';
 import { buildVocabulary, getEngine, type SttEngine, type SttEvent, type SttSession } from '@dc/engines';
 import { SessionRecorder, VaultError, getCredential, settingsStore, transcriptStore } from '@dc/store';
+import { BillingMeter, addToLedger, effectiveRate, isPaidEngine } from './billing';
 import { sessionHooks } from './hooks';
 import { sessionStatusStore, resetSessionStatus, type SourceState } from './status';
 import { i18next } from '../i18n';
@@ -47,6 +48,8 @@ type SourceRuntime = {
   onsetAt?: number;
   quietSince?: number;
   unsubLevel: () => void;
+  /** USD per audio minute this source's engine session is billed at (captured when the session opens); `undefined` = unknown */
+  rate?: number;
 };
 
 let active: CaptionSession | undefined;
@@ -72,6 +75,8 @@ export class CaptionSession {
   private stopped = false;
   private latencyEma: number | undefined;
   private gates = new Set<SegmentGate>();
+  /** billed provider time of every engine session (estimate, see `BillingMeter`) */
+  readonly meter = new BillingMeter();
 
   private constructor(
     readonly session: Session,
@@ -217,6 +222,7 @@ export class CaptionSession {
       await rt.engineSession?.close().catch(() => undefined);
       await rt.pump?.catch(() => undefined);
       rt.engineSession = undefined;
+      this.meter.stop(rt.source.id);
     }
   }
 
@@ -238,6 +244,7 @@ export class CaptionSession {
     this.abort.abort();
     for (const c of this.cleanups.splice(0)) await Promise.resolve(c()).catch(() => undefined);
     for (const id of [...this.sources.keys()]) await this.removeSource(id);
+    this.finishBilling();
     this.attributor.dispose?.();
     for (const cb of this.stopCbs.splice(0)) cb();
     const keep = settingsStore.getState().historyEnabled;
@@ -275,6 +282,7 @@ export class CaptionSession {
       this.fail(rt, { code: 'vault-locked', message, fatal: true });
       throw new CaptureError('vault-locked', message);
     }
+    rt.rate = effectiveRate(this.engine.id, this.engineConfig()).perMinuteUsd;
     try {
       rt.engineSession = await this.engine.open({
         source: rt.handle,
@@ -325,7 +333,21 @@ export class CaptionSession {
     }));
   }
 
+  /** Stamps the metered usage of a paid engine on the session and adds it to the monthly ledger. */
+  private finishBilling(): void {
+    this.meter.stopAll();
+    if (!isPaidEngine(this.engine.id)) return;
+    const u = this.meter.snapshot();
+    if (u.seconds <= 0) return;
+    const billing = { seconds: Math.round(u.seconds), ...(u.unpricedSeconds === 0 ? { costUsd: u.costUsd } : {}) };
+    transcriptStore.setState((s) => (s.session?.id === this.session.id ? { session: { ...s.session, billing }, rev: s.rev + 1 } : s));
+    addToLedger(this.engine.id, this.session.startedAt, u);
+  }
+
   private setSourceState(source: Source, state: SourceState): void {
+    // provider time is billed only while the connection is live (not while connecting, reconnecting, paused or closed)
+    if (state === 'live') this.meter.start(source.id, this.sources.get(source.id)?.rate);
+    else this.meter.stop(source.id);
     sessionStatusStore.setState((s) => {
       const sources = { ...s.sources, [source.id]: { id: source.id, label: source.label, kind: source.kind, state } };
       const anyLive = Object.values(sources).some((x) => x.state === 'live');

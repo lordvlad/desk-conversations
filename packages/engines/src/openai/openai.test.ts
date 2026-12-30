@@ -969,9 +969,9 @@ describe('engine description', () => {
   });
 
   test('pricing per model and privacy with the effective host', () => {
-    expect(openaiEngine.pricing?.({})).toEqual({ perMinuteUsd: 0.017, noteKey: 'openai:pricing.note' });
-    expect(openaiEngine.pricing?.({ model: 'gpt-transcribe' })).toEqual({ perMinuteUsd: 0.0045, noteKey: 'openai:pricing.note' });
-    expect(openaiEngine.pricing?.({ model: 'gpt-4o-transcribe' })).toEqual({ perMinuteUsd: 0.006, noteKey: 'openai:pricing.noteLegacy' });
+    expect(openaiEngine.pricing?.({})).toMatchObject({ perMinuteUsd: 0.017, noteKey: 'openai:pricing.note' });
+    expect(openaiEngine.pricing?.({ model: 'gpt-transcribe' })).toMatchObject({ perMinuteUsd: 0.0045, noteKey: 'openai:pricing.note' });
+    expect(openaiEngine.pricing?.({ model: 'gpt-4o-transcribe' })).toMatchObject({ perMinuteUsd: 0.006, noteKey: 'openai:pricing.noteLegacy' });
     expect(openaiEngine.pricing?.({ model: 'gpt-4o-mini-transcribe' })?.perMinuteUsd).toBe(0.003);
     expect(openaiEngine.privacy?.({})).toEqual({ key: 'openai:privacy.default', params: { host: 'api.openai.com' } });
     expect(openaiEngine.privacy?.({ endpoint: 'wss://gw.example.org:8443/v1/realtime' })).toEqual({ key: 'openai:privacy.custom', params: { host: 'gw.example.org:8443' } });

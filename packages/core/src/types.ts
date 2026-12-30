@@ -61,6 +61,8 @@ export type Session = {
   engineConfigRef: string;
   presetId: string;
   participantIds: string[];
+  /** metered provider usage of a paid engine; `costUsd` is an estimate at list/override prices, absent when unpriced */
+  billing?: { seconds: number; costUsd?: number };
 };
 
 export type Participant = {

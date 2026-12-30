@@ -22,7 +22,8 @@ import { SttError, toError } from '../errors';
 import { floatToPcm16, pcm16Bytes } from '../pcm';
 import { createResilientSession, type Link, type LinkHandlers, type ResilientOptions } from '../resilient';
 import { OpenSegments } from '../segments';
-import type { Capability, EnginePricing, EnginePrivacy, OpenOptions, SttEngine, SttSession } from '../types';
+import { lookupPrice } from '../pricing';
+import type { Capability, EnginePrivacy, OpenOptions, SttEngine, SttSession } from '../types';
 import { toAzurePhraseList } from '../vocabulary';
 import {
   createAzureTokenProvider,
@@ -37,7 +38,6 @@ import {
   AZURE_DIARIZATION_MAX_MINUTES,
   AZURE_LANGUAGES,
   azureConfigSchema,
-  azurePricing,
   azureProbeUrl,
   azurePrivacyParams,
   formatAadToken,
@@ -506,7 +506,7 @@ export function createAzureEngine(deps: AzureDeps = {}): SttEngine {
     ],
     usesStoredKey: (config) => parseAzureConfig(config).authMode !== 'entra',
     loopbackTest: true,
-    pricing: (config): EnginePricing => azurePricing(parseAzureConfig(config)),
+    pricing: (config) => lookupPrice('azure', config),
     privacy: (config): EnginePrivacy => ({ key: 'azure:privacy', params: azurePrivacyParams(parseAzureConfig(config)) }),
     capabilities,
     configSchema: azureConfigSchema,

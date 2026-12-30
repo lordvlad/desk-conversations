@@ -15,6 +15,7 @@ import { ConnectionClock, PcmChunker, SAMPLE_RATE } from '../cloud/pcm';
 import { getRelayUrl, relayWsUrl } from '../cloud/relay';
 import { closed as socketClosed, frameText, openSocket, type WebSocketCtor } from '../cloud/ws';
 import { createResilientSession, type Link, type LinkHandlers } from '../resilient';
+import { lookupPrice } from '../pricing';
 import type { Capability, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
 import { getGoogleTokenProvider, type GoogleToken } from './oauth';
 import { GoogleResultMapper, parseProxyFrame, type GoogleResult } from './protocol';
@@ -122,6 +123,7 @@ export function createGoogleEngine(deps: GoogleDeps = {}): SttEngine {
     id: 'google',
     label: 'Google Cloud Speech-to-Text',
     privacyKey: 'google.privacy',
+    pricing: (config) => lookupPrice('google', config),
     capabilities(env): Capability {
       return {
         streaming: true,

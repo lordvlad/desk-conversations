@@ -74,7 +74,7 @@
   "engine": {
     "noTrackInput": "{{engine}} nimmt keine Gäste-Mikrofone an. Gäste können trotzdem beitreten und mitlesen, ihre Stimmen werden aber nicht erkannt. Wähle unter Einstellungen → Engines eine andere Engine.",
     "limit": "{{engine}} schafft höchstens {{max}} parallele Sitzungen. Weitere Gäste können mitlesen, ihre Stimmen werden aber nicht erkannt.",
-    "cost": "{{count}} Quellen × {{price}}/Min. = {{total}}/Min.",
+    "cost": "≈ {{count}} Quellen × {{price}}/Min. = {{total}}/Min. (Schätzung zum Listenpreis)",
     "costUnknown": "{{count}} Quellen, je eine Engine-Sitzung"
   },
   "request": {

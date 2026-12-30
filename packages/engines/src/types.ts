@@ -84,6 +84,12 @@ export type EngineCredentialField = {
 /** Indicative list price (USD per audio minute and source). Shown on the card and multiplied by the source count for guests. */
 export type EnginePricing = {
   perMinuteUsd: number;
+  /** price-table model/variant the number belongs to (informational) */
+  model?: string;
+  /** vendor pricing page the number was read from */
+  sourceUrl?: string;
+  /** ISO date the number was checked against `sourceUrl` */
+  asOf?: string;
   /** namespace-qualified i18n key explaining what the price covers (add-ons, tier) */
   noteKey?: string;
 };

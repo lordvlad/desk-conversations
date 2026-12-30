@@ -1,0 +1,40 @@
+{
+  "title": "Nutzung & Kosten",
+  "description": "Geschätzte Ausgaben bezahlter Engines",
+  "estimateNote": "Alle Beträge sind Schätzungen aus öffentlichen Listenpreisen und der von deinem Anbieter abgerechneten Audiozeit. Freikontingente, Rabatte, Steuern und die eigene Rundung des Anbieters sind nicht berücksichtigt. Maßgeblich ist die Rechnung deines Anbieters.",
+  "live": {
+    "estimate": "≈ {{cost}}",
+    "noEstimate": "keine Schätzung",
+    "label": "Geschätzte Kosten dieses Gesprächs",
+    "title": "Schätzung: {{duration}} Anbieterzeit über {{count}} Audioquelle(n). Listenpreis, Freikontingente und Rabatte nicht berücksichtigt.",
+    "titleNoPrice": "{{duration}} Anbieterzeit. Für diese Engine ist kein Preis bekannt, daher gibt es keine Schätzung. Deinen Tarif kannst du unter Einstellungen → Nutzung & Kosten eintragen."
+  },
+  "history": {
+    "cost": "≈ {{cost}} (Schätzung)",
+    "billed": "{{duration}} abgerechnet",
+    "noEstimate": "keine Kostenschätzung"
+  },
+  "month": {
+    "title": "Dieser Monat",
+    "total": "≈ {{cost}}",
+    "billed": "{{duration}} Audio abgerechnet",
+    "incomplete": "{{duration}} davon haben keinen bekannten Preis und sind nicht enthalten.",
+    "none": "In diesem Monat wurde keine bezahlte Engine genutzt.",
+    "previous": "Frühere Monate",
+    "reset": "Nutzungsprotokoll löschen",
+    "resetHint": "Löscht nur das Protokoll auf diesem Gerät, nichts bei deinem Anbieter."
+  },
+  "rates": {
+    "title": "Preise je Engine",
+    "intro": "Der Preis einer Audioquelle pro Stunde für das Modell und die Optionen, die für die jeweilige Engine gerade gewählt sind. Jedes Gastmikrofon wird als eigene Quelle abgerechnet. Du kannst einen eigenen Tarif eintragen, etwa einen ausgehandelten.",
+    "list": "Listenpreis: {{price}} pro Stunde ({{model}})",
+    "listSource": "Quelle",
+    "asOf": "geprüft am {{date}}",
+    "unknown": "Für dieses Modell ist kein Preis veröffentlicht. Trage deinen Tarif ein, um Schätzungen zu erhalten.",
+    "unknownModel": "Für dieses Modell ist kein Preis veröffentlicht.",
+    "override": "Dein Tarif (USD pro Stunde)",
+    "overrideHint": "Leer lassen, um den Listenpreis zu verwenden.",
+    "useList": "Listenpreis verwenden",
+    "currencyNote": "Preise in US-Dollar."
+  }
+}
