@@ -35,6 +35,8 @@
     "not-found": "Google findet Projekt, Standort oder Recognizer nicht. Prüfe die Engine-Einstellungen.",
     "native-unavailable": "Die Google-Spracherkennung der App ist nicht verfügbar.",
     "network": "Netzwerkproblem – die Verbindung wird neu aufgebaut.",
+    "webspeech-no-text": "Es wurde Sprache gehört, aber die Web-Speech-Erkennung lieferte keinen Text. Probiere Deepgram oder eine andere Engine und prüfe, ob der Spracherkennungsdienst von Chrome verfügbar ist (Android: Google-App und Spracherkennungsdienste).",
+    "webspeech-mic-released": "Web Speech lieferte keinen Text, daher wurde das Mikrofon der Erkennung allein überlassen. Pegelanzeige und Sprechererkennung funktionieren in diesem Modus nicht.",
     "unknown": "Die Spracherkennung wurde beendet: {{message}}",
     "unknownEngine": "Die gewählte Engine ist nicht verfügbar.",
     "tooManySources": "Diese Engine kann keine weitere Tonquelle gleichzeitig verarbeiten.",

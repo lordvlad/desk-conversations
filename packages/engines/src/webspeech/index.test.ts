@@ -576,3 +576,122 @@ describe('webSpeechLocal', () => {
     await expect(webSpeechLocal.install('de-DE')).rejects.toMatchObject({ code: 'on-device-unsupported' });
   });
 });
+
+describe('silent-failure watchdog', () => {
+  function leveled(kind: AudioSourceHandle['kind'] = 'mic') {
+    const listeners = new Set<(l: { rms: number }) => void>();
+    const track = new FakeTrack();
+    const handle = { kind, track, ended: false, onLevel: (cb: (l: { rms: number }) => void) => (listeners.add(cb), () => void listeners.delete(cb)) } as unknown as AudioSourceHandle;
+    /** `ms` of loud audio in 20 ms frames */
+    const speak = (ms: number, rms = 0.1) => {
+      for (let i = 0; i < ms / 20; i++) for (const cb of [...listeners]) cb({ rms });
+    };
+    return { src: { handle, track }, speak, listeners };
+  }
+  const codes = (items: SttEvent[]) => items.filter((e) => e.type === 'error').map((e) => (e as { code?: string }).code);
+
+  test('track input that hears nothing steps down to the default microphone; a result silences the watchdog', async () => {
+    const l = leveled();
+    const { session, out } = await openSession(env({ trackInput: true }), {}, l.src);
+    expect(rec(0).startArgs[0]).toHaveLength(1);
+    rec(0).fire('audiostart');
+    l.speak(4000);
+    expect(FakeSpeechRecognition.instances).toHaveLength(1);
+    l.speak(1000);
+    await flush();
+    expect(rec(0).abortCalls).toBe(1);
+    expect(rec(1).startArgs).toEqual([[]]);
+    expect(l.src.track.clones[0]!.stopped).toBe(true);
+    rec(1).fire('audiostart');
+    rec(1).say(0, 'hello', true);
+    l.speak(20000);
+    await flush();
+    expect(FakeSpeechRecognition.instances).toHaveLength(2);
+    expect(codes(out.items)).toEqual([]);
+    await session.close();
+  });
+
+  test('quiet audio never triggers the watchdog', async () => {
+    const l = leveled();
+    const { session } = await openSession(env({ trackInput: true }), {}, l.src);
+    rec(0).fire('audiostart');
+    l.speak(30000, 0.001);
+    await flush();
+    expect(FakeSpeechRecognition.instances).toHaveLength(1);
+    await session.close();
+  });
+
+  test('default microphone that hears nothing: our capture is released, a notice follows, then restarts keep it', async () => {
+    const l = leveled();
+    let released = 0;
+    const { session, out } = await openSession(env({ trackInput: false }), { releaseSource: async () => void released++ }, l.src);
+    rec(0).fire('audiostart');
+    l.speak(5000);
+    await flush();
+    expect(released).toBe(1);
+    expect(rec(0).abortCalls).toBe(1);
+    expect(rec(1).startArgs).toEqual([[]]);
+    rec(1).fire('audiostart');
+    await flush();
+    expect(codes(out.items)).toEqual(['webspeech-mic-released']);
+    // the notice survives later live transitions
+    rec(1).fire('end');
+    await clock.advance(150);
+    rec(2).fire('audiostart');
+    await flush();
+    expect(codes(out.items)).toEqual(['webspeech-mic-released', 'webspeech-mic-released']);
+    await session.close();
+  });
+
+  test('released and still nothing after repeated no-speech runs: one visible no-text explanation', async () => {
+    const l = leveled();
+    const { session, out } = await openSession(env({ trackInput: false }), { releaseSource: async () => {} }, l.src);
+    rec(0).fire('audiostart');
+    l.speak(5000);
+    await flush();
+    for (let i = 1; i <= 4; i++) {
+      rec(i).error('no-speech');
+      rec(i).fire('end');
+      await clock.advance(2000);
+    }
+    await flush();
+    expect(codes(out.items).filter((c) => c === 'webspeech-no-text')).toHaveLength(1);
+    expect(out.items.every((e) => e.type !== 'error' || !e.fatal)).toBe(true);
+    await session.close();
+  });
+
+  test('a mic without a release hook ends in the no-text explanation instead of silence', async () => {
+    const l = leveled();
+    const { session, out } = await openSession(env({ trackInput: false }), {}, l.src);
+    rec(0).fire('audiostart');
+    l.speak(5000);
+    await flush();
+    await flush();
+    expect(codes(out.items)).toEqual(['webspeech-no-text']);
+    expect(FakeSpeechRecognition.instances).toHaveLength(1);
+    await session.close();
+  });
+
+  test('a guest/tab track is never replaced by the default mic nor released: straight to the explanation', async () => {
+    const l = leveled('guest');
+    let released = 0;
+    const { session, out } = await openSession(env({ trackInput: true }), { releaseSource: async () => void released++ }, l.src);
+    rec(0).fire('audiostart');
+    l.speak(5000);
+    await flush();
+    await flush();
+    expect(codes(out.items)).toEqual(['webspeech-no-text']);
+    expect(released).toBe(0);
+    expect(FakeSpeechRecognition.instances).toHaveLength(1);
+    expect(rec(0).startArgs.every((a) => a.length === 1)).toBe(true);
+    await session.close();
+  });
+
+  test('an already released source starts straight in released mode (resume after release)', async () => {
+    const l = leveled();
+    (l.src.handle as unknown as { ended: boolean }).ended = true;
+    const { session } = await openSession(env({ trackInput: true }), {}, l.src);
+    expect(l.listeners.size).toBe(0);
+    await session.close();
+  });
+});

@@ -283,6 +283,13 @@ export class CaptionSession {
         credentials,
         signal: this.abort.signal,
         config: this.engineConfig(),
+        releaseSource:
+          rt.source.kind === 'mic'
+            ? async () => {
+                rt.unsubLevel();
+                await rt.handle.stop();
+              }
+            : undefined,
       });
     } catch (e) {
       this.fail(rt, { code: (e as { code?: string }).code ?? 'unknown', message: (e as Error).message, fatal: true });

@@ -4,6 +4,12 @@
  * Chrome ends a recognition run after silence or roughly a minute, so each run uses a fresh recognizer that is
  * restarted from the `end` event. `start(track)` (Chrome/Edge ≥135 desktop) is used with a *cloned* track for
  * guest/tab sources and is never called with `undefined`.
+ *
+ * Silent-failure ladder: a recognizer can be accepted and still hear nothing (`start(track)` on some builds; Android
+ * Chrome while our own getUserMedia capture holds the microphone). When our level meter shows speech but no result
+ * arrives, the session steps down: track input → default microphone → default microphone with our capture released
+ * (`OpenOptions.releaseSource`; level gauge and speaker recognition stop). If that also yields nothing it reports a
+ * non-fatal, localized `webspeech-no-text` notice instead of staying silent.
  */
 import { getRuntimeEnv, type RuntimeEnv } from '@dc/core';
 import { AsyncChannel } from '../channel';
@@ -92,6 +98,13 @@ const RESTART_MAX_MS = 2000;
 const QUICK_END_MS = 1000;
 const NETWORK_MIN_MS = 1000;
 const NETWORK_MAX_MS = 15000;
+/** level frames are 20 ms; frames at/above this rms count as speech for the watchdog (same threshold as the latency estimate) */
+const WATCHDOG_RMS = 0.02;
+const WATCHDOG_FRAME_MS = 20;
+/** accumulated speech without any recognition result before stepping down */
+const WATCHDOG_SPEECH_MS = 5000;
+/** consecutive `no-speech` runs without any result before telling the user, once the mic is released (no level data) */
+const NO_SPEECH_RUNS_LIMIT = 3;
 
 export type WebSpeechDeps = {
   /** default `getRuntimeEnv` */
@@ -226,6 +239,14 @@ class WebSpeechSession implements SttSession {
   private restartDelay = RESTART_MIN_MS;
   private networkDelay = NETWORK_MIN_MS;
   private networkError = false;
+  private stage: 'track' | 'default' | 'released';
+  private everResult = false;
+  private speechMs = 0;
+  private noSpeechRuns = 0;
+  private unwatch: (() => void) | undefined;
+  /** non-fatal notice (error code) re-announced whenever the session goes live, so status changes don't wipe it */
+  private notice: string | undefined;
+  private escalating = false;
   private phrasesDisabled = false;
   private timer: unknown;
   /** interim (not yet final) results of the current run by result index */
@@ -245,6 +266,7 @@ class WebSpeechSession implements SttSession {
     this.events = this.channel;
     this.openedAt = cfg.now();
     this.useTrack = cfg.useTrack;
+    this.stage = opts.source.ended ? 'released' : cfg.useTrack ? 'track' : 'default';
   }
 
   start(): void {
@@ -254,6 +276,7 @@ class WebSpeechSession implements SttSession {
       return;
     }
     this.opts.signal.addEventListener('abort', this.onAbort, { once: true });
+    this.watchLevel();
     this.startRun();
   }
 
@@ -270,6 +293,67 @@ class WebSpeechSession implements SttSession {
     if (this.status === state) return;
     this.status = state;
     this.channel.push({ type: 'status', state });
+  }
+
+  // ───────────────────────── silent-failure watchdog ─────────────────────────
+
+  private watchLevel(): void {
+    this.unwatch?.();
+    this.unwatch = undefined;
+    if (this.stage === 'released' || this.everResult) return;
+    this.speechMs = 0;
+    this.unwatch = this.opts.source.onLevel?.((l) => {
+      if (this.closed || this.escalating || this.everResult || this.status !== 'live' || l.rms < WATCHDOG_RMS) return;
+      this.speechMs += WATCHDOG_FRAME_MS;
+      if (this.speechMs >= WATCHDOG_SPEECH_MS) void this.escalate();
+    });
+  }
+
+  private announce(code: string): void {
+    this.notice = code;
+    this.channel.push({ type: 'error', fatal: false, message: code, code });
+  }
+
+  /** One step down the ladder (see file header). */
+  private async escalate(): Promise<void> {
+    this.escalating = true;
+    try {
+      this.unwatch?.();
+      this.unwatch = undefined;
+      const isMic = this.opts.source.kind === 'mic';
+      if (this.stage === 'track' && isMic) {
+        this.stage = 'default';
+        this.useTrack = false;
+      } else if (this.stage !== 'released' && isMic && this.opts.releaseSource) {
+        await this.opts.releaseSource();
+        if (this.closed) return;
+        this.stage = 'released';
+        this.notice = 'webspeech-mic-released';
+      } else {
+        // guest/tab sources can't fall back to the default mic, and nothing else is left to try
+        this.stage = 'released';
+        this.announce('webspeech-no-text');
+        return;
+      }
+      this.restartNow();
+      this.watchLevel();
+    } finally {
+      this.escalating = false;
+    }
+  }
+
+  /** Drops the current recognizer without waiting for its `end` event and starts a fresh run. */
+  private restartNow(): void {
+    const old = this.rec;
+    this.rec = undefined;
+    this.live = false;
+    try {
+      old?.abort();
+    } catch {
+      // already stopped
+    }
+    this.finalizeOpen();
+    this.startRun();
   }
 
   // ───────────────────────── runs ─────────────────────────
@@ -398,6 +482,7 @@ class WebSpeechSession implements SttSession {
         if (!this.live) {
           this.live = true;
           this.setStatus('live');
+          if (this.notice) this.channel.push({ type: 'error', fatal: false, message: this.notice, code: this.notice });
         }
         return;
       case 'result':
@@ -414,6 +499,12 @@ class WebSpeechSession implements SttSession {
 
   private onResult(ev: SpeechResultEvent): void {
     this.gotResult = true;
+    this.everResult = true;
+    this.noSpeechRuns = 0;
+    this.speechMs = 0;
+    this.notice = undefined;
+    this.unwatch?.();
+    this.unwatch = undefined;
     this.restartDelay = RESTART_MIN_MS;
     this.networkDelay = NETWORK_MIN_MS;
     if (!this.live) {
@@ -446,6 +537,10 @@ class WebSpeechSession implements SttSession {
 
   private onError(ev: SpeechErrorEvent): void {
     const code = ev.error;
+    if (code === 'no-speech' && this.stage === 'released' && !this.everResult && ++this.noSpeechRuns === NO_SPEECH_RUNS_LIMIT) {
+      // no level data anymore, so silence can't be told from a deaf recognizer: say so once
+      this.announce('webspeech-no-text');
+    }
     if (code === 'no-speech' || code === 'aborted') return;
     if (code === 'network') {
       this.networkError = true;
@@ -495,6 +590,8 @@ class WebSpeechSession implements SttSession {
     if (this.closed) return;
     this.closed = true;
     this.clearTimer();
+    this.unwatch?.();
+    this.unwatch = undefined;
     this.opts.signal.removeEventListener('abort', this.onAbort);
     const rec = this.rec;
     this.rec = undefined;
