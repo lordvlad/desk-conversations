@@ -24,7 +24,7 @@
   },
   "credentials": {
     "apiKey": "Deepgram API key",
-    "apiKeyHint": "Create a key in the Deepgram console under API Keys. Use a key with limited scope and a spend limit, not your admin key."
+    "apiKeyHint": "Create a key in the Deepgram console under Settings → API Keys. The “Member” permission is enough; don't use your admin key."
   },
   "pricing": {
     "note": "Pay-as-you-go streaming price: Nova-3 transcription plus speaker labels (if on) and custom-term prompting. Deepgram currently runs promotional prices; check deepgram.com/pricing."

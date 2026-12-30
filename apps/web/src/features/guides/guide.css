@@ -1,0 +1,28 @@
+.dc-guide {
+  padding-block: var(--mantine-spacing-md) var(--mantine-spacing-xl);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.dc-guide h2 {
+  font-size: 1.25rem;
+  margin-block: 2em 0.5em;
+}
+.dc-guide h2:first-child {
+  margin-block-start: 0;
+}
+.dc-guide p,
+.dc-guide ul,
+.dc-guide ol {
+  margin-block: 0.6em;
+}
+.dc-guide a {
+  color: var(--mantine-color-anchor);
+}
+.dc-guide img {
+  display: block;
+  max-width: min(100%, 22rem);
+  height: auto;
+  margin-block: 0.8em;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}

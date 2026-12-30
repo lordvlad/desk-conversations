@@ -27,9 +27,10 @@ export function EnginePicker() {
   const env = getRuntimeEnv();
   const language = speechLanguage ?? speechLanguageForLocale(i18n.language === 'de' ? 'de' : 'en');
   const known = engines.some((e) => e.id === selected);
-  // engines that work without an account come first (stable, so nothing moves when the selection changes)
-  const keyless = (e: (typeof engines)[number]) => (e.capabilities(env).auth.includes('none') ? 0 : 1);
-  const ordered = [...engines].sort((a, b) => keyless(a) - keyless(b));
+  // engines that work without an account come first, then Deepgram (it has a guide and free sign-up credit);
+  // the sort is stable, so nothing moves when the selection changes
+  const rank = (e: (typeof engines)[number]) => (e.capabilities(env).auth.includes('none') ? 0 : e.id === 'deepgram' ? 1 : 2);
+  const ordered = [...engines].sort((a, b) => rank(a) - rank(b));
 
   return (
     <Stack gap="md">

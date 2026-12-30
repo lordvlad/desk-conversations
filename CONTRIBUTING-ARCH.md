@@ -6,6 +6,7 @@ Read `DESIGN.md` for the product. This file is the contract for adding features 
 apps/web/src/
   features/<id>/index.ts(x)     auto-imported side-effect modules; they call register*()
   locales/{en,de}/<ns>.json     auto-bundled i18n namespaces (de must mirror en)
+  guides/{en,de}/<id>.md        setup guides, rendered to HTML at build time, shown at #/guide/<id> (images in public/guides/<id>/)
   ext/                          the registries (import everything from '../../ext')
   session/                      CaptionSession (capture → engine → attribution → transcript)
   state/                        zustand hooks (useTranscript, useSettings, useSessionStatus, useRoster)

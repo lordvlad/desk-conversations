@@ -24,7 +24,7 @@
   },
   "credentials": {
     "apiKey": "Deepgram-API-Schlüssel",
-    "apiKeyHint": "Erstelle in der Deepgram-Konsole unter API Keys einen Schlüssel. Nimm einen Schlüssel mit eingeschränkten Rechten und Ausgabenlimit, nicht deinen Admin-Schlüssel."
+    "apiKeyHint": "Erstelle in der Deepgram-Konsole unter Settings → API Keys einen Schlüssel. Die Berechtigung „Member“ reicht; nimm nicht deinen Admin-Schlüssel."
   },
   "pricing": {
     "note": "Pay-as-you-go-Preis für Streaming: Nova-3-Transkription plus Sprecherlabels (falls an) und eigene Begriffe. Deepgram hat gerade Aktionspreise; prüfe deepgram.com/pricing."

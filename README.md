@@ -42,6 +42,10 @@ Open the live app in a current browser and start a session. The microphone permi
 | Safari (macOS, iOS) | Web Speech API (`webkitSpeechRecognition`) | Works; recognition quality and stop/restart behaviour vary by OS version. |
 | Firefox | none | Firefox does not implement speech recognition, so P1 cannot caption there. Cloud and local engines (P2, P7) will lift this. |
 
+Deepgram gave the best results in testing and gives new accounts $200 of free credit. To set it up, open
+Settings → Engines & keys → Deepgram → **Step-by-step guide: get a key** (English and German;
+[source](apps/web/src/guides/en/deepgram.md)).
+
 The first visit reloads the page once; that is the service worker taking over (see [Deploy](#deploy)). It happens once
 per tab and is expected.
 
