@@ -1,0 +1,163 @@
+name: Release to Google Play
+
+# Tag vMAJOR.MINOR.PATCH         -> production  (environment "play-production": required reviewer approves the upload)
+# Tag vMAJOR.MINOR.PATCH-<any>   -> testing track (environment "play-testing"; -rc.1, -beta.2, ...; internal unless the
+#                                   repository variable PLAY_TEST_TRACK is alpha = closed or beta = open testing)
+# Manual run (workflow_dispatch)  -> builds the signed bundle and, by default, only DRY-RUNS the upload: Play validates the
+#                                   edit and it is discarded. Untick "dry_run" to upload for real (testing tracks only).
+# The tag must point at a commit that is on main. The GitHub Release APK is built by android.yml; this workflow only
+# talks to Play. versionCode = 100 + run number: it only ever grows across every track (android.yml's semver-derived
+# code is for the sideload APK, which Play never sees).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Track for a manual run
+        type: choice
+        options: [internal, alpha, beta]
+        default: internal
+      dry_run:
+        description: Validate the edit with Play and discard it (nothing is released)
+        type: boolean
+        default: true
+
+concurrency:
+  group: play-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      track: ${{ steps.plan.outputs.track }}
+      environment: ${{ steps.plan.outputs.environment }}
+      version_name: ${{ steps.plan.outputs.version_name }}
+      version_code: ${{ steps.plan.outputs.version_code }}
+      dry_run: ${{ steps.plan.outputs.dry_run }}
+    steps:
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.ref_name }}
+          INPUT_TRACK: ${{ inputs.track }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          TEST_TRACK: ${{ vars.PLAY_TEST_TRACK || 'internal' }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then
+            track=$INPUT_TRACK; environment=play-testing; dry_run=$INPUT_DRY_RUN
+            version_name="0.0.0-manual.$GITHUB_RUN_NUMBER"
+          else
+            if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(.*)$ ]]; then
+              echo "::error::tag '$TAG' is not vMAJOR.MINOR.PATCH[-suffix]"; exit 1
+            fi
+            dry_run=false; version_name=${TAG#v}
+            if [ -z "${BASH_REMATCH[2]}" ]; then
+              track=production; environment=play-production
+            else
+              case "$TEST_TRACK" in internal|alpha|beta) ;; *) echo "::error::PLAY_TEST_TRACK must be internal, alpha or beta, got '$TEST_TRACK'"; exit 1;; esac
+              track=$TEST_TRACK; environment=play-testing
+            fi
+          fi
+          {
+            echo "track=$track"
+            echo "environment=$environment"
+            echo "dry_run=$dry_run"
+            echo "version_name=$version_name"
+            echo "version_code=$((100 + GITHUB_RUN_NUMBER))"
+          } >> "$GITHUB_OUTPUT"
+          echo "$EVENT $TAG -> track $track, dry_run $dry_run, versionName $version_name, versionCode $((100 + GITHUB_RUN_NUMBER))"
+
+  release:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ${{ needs.plan.outputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag must be on main
+        if: github.event_name == 'push'
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: apps/android/android
+          cache-read-only: true
+
+      - run: bun install --frozen-lockfile
+
+      - name: Web bundle for the app (BASE_PATH=/) and Capacitor sync
+        run: bun scripts/android.ts sync
+
+      - name: Restore upload key
+        env:
+          KS_B64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_B64 }}
+        run: |
+          [ -n "$KS_B64" ] || { echo "::error::secret PLAY_UPLOAD_KEYSTORE_B64 is not set"; exit 1; }
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+
+      - name: Signed App Bundle (arm64-v8a)
+        working-directory: apps/android/android
+        env:
+          DC_KEYSTORE_PATH: ${{ runner.temp }}/upload.keystore
+          DC_KEYSTORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+          DC_KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+          DC_KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+        run: >
+          ./gradlew --no-daemon bundleRelease
+          -PdcVersionName=${{ needs.plan.outputs.version_name }} -PdcVersionCode=${{ needs.plan.outputs.version_code }}
+
+      - name: Verify bundle signature and manifest
+        run: |
+          aab=apps/android/android/app/build/outputs/bundle/release/app-release.aab
+          keytool -printcert -jarfile "$aab" | head -8
+          jarsigner -verify "$aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deskconversations-${{ needs.plan.outputs.version_name }}.aab
+          path: apps/android/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload to Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TRACK: ${{ needs.plan.outputs.track }}
+          DRY_RUN: ${{ needs.plan.outputs.dry_run }}
+          # Optional repository variable PLAY_ROLLOUT_FRACTION (e.g. 0.2): production goes out as a staged rollout.
+          ROLLOUT: ${{ vars.PLAY_ROLLOUT_FRACTION }}
+        run: |
+          [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ] || { echo "::error::secret PLAY_SERVICE_ACCOUNT_JSON is not set"; exit 1; }
+          args=(--track "$TRACK" --status completed)
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            # actions/checkout turns the tag into a plain ref to the commit: fetch the real tag object so that an
+            # annotated tag's message becomes the Play release notes (<= 500 chars, en-US).
+            git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+            RELEASE_NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+            export RELEASE_NOTES
+          fi
+          if [ "$TRACK" = production ] && [ -n "$ROLLOUT" ]; then args+=(--fraction "$ROLLOUT"); fi
+          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+          bun apps/android/play/play-upload.ts "${args[@]}"

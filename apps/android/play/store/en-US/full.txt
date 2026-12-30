@@ -1,0 +1,26 @@
+Desk Conversations turns the speech around you into live, easy-to-read captions, so you can follow conversations at a desk, in a small group, in a lecture or in a remote call.
+
+READABLE BY DESIGN
+• Speaker-attributed chat bubbles with colour, name and side, or a flowing script view
+• Large type, high-contrast and dyslexia-friendly fonts, saved presets
+• Name alerts: the app flashes when someone says your name
+
+CHOOSE YOUR SPEECH ENGINE
+• Android speech recognizer and on-device engines (Whisper, Moonshine, sherpa-onnx) that work offline
+• Bring your own key for Deepgram, OpenAI, Microsoft Azure, Google Cloud, AssemblyAI, Speechmatics or Gladia when quality matters
+• Every engine card says where your audio goes
+
+WHO IS SPEAKING
+• Speaker separation on the device, optional voice enrollment for the people you talk to often
+• Guests can join with a QR code and have their own phone microphone captioned
+• Caption sound from other apps and calls (device audio capture)
+
+PRIVATE BY DEFAULT
+• No account, no ads, no analytics, no tracking: the developer receives none of your data
+• Transcript history is off unless you turn it on, and stays on your device
+• API keys and voiceprints are encrypted on the device
+
+Open source (0BSD): github.com/lordvlad/desk-conversations
+Privacy policy: lordvlad.github.io/desk-conversations/privacy.html
+
+The app uses the microphone, and a notification while captioning keeps running with the screen off. Please check local rules on recording consent before captioning other people.
