@@ -1,6 +1,6 @@
 import type { AudioSourceHandle } from '@dc/audio';
 
-/** One 30 ms analysis frame. `t` = ms since the source started; `p` = speech probability 0..1; `rms` linear 0..1. */
+/** One 30 ms analysis frame. `t` = ms since the source started (sample clock of the handle); `p` = speech probability 0..1; `rms` linear 0..1. */
 export type VadFrame = { t: number; speech: boolean; p: number; rms: number };
 
 /**
@@ -87,8 +87,14 @@ export class EnergyVadCore {
 export function createEnergyVad(handle: AudioSourceHandle, options?: EnergyVadOptions): VoiceActivity {
   const core = new EnergyVadCore(options);
   const subs = new Set<(f: VadFrame) => void>();
-  const off = handle.subscribe((frame) => {
-    for (const f of core.push(frame)) for (const cb of [...subs]) cb(f);
+  let baseMs: number | undefined;
+  const off = handle.subscribe((frame, startSample) => {
+    // frame times are ms since the *source* started (like Silero's), not since this detector was created
+    baseMs ??= startSample / 16;
+    for (const f of core.push(frame)) {
+      const out = baseMs === 0 ? f : { ...f, t: f.t + baseMs };
+      for (const cb of [...subs]) cb(out);
+    }
   });
   return {
     subscribe(cb) {

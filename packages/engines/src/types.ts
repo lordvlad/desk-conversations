@@ -8,6 +8,8 @@ export type Capability = {
   diarization: 'none' | 'streaming' | 'chunked';
   wordTimestamps: boolean;
   trackInput: boolean;
+  /** what `t0`/`t1` of events count from: the source's first sample (default) or the moment the session opened */
+  timeBase?: 'source' | 'open';
   maxConcurrentSessions: number;
   maxSessionMinutes?: number;
   auth: ('none' | 'apiKey' | 'oauth')[];

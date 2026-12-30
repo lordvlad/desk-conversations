@@ -4,19 +4,23 @@ import { createTrackSource } from '@dc/audio';
 import { createVad } from '@dc/analysis';
 import { settingsStore, transcriptStore } from '@dc/store';
 import {
-  CrossTalkGate,
+  DedupFilter,
   HostRoom,
   RelayHostTransport,
   TrysteroHostTransport,
+  gateSource,
   iceServers,
+  sourceOriginMs,
   type HostRoomDeps,
   type HostRoomState,
+  type DedupStrength,
   type HostTransport,
   type SharingMode,
 } from '@dc/rtc';
 import type { CaptionSession } from '../../session';
-import { getActiveSession, sessionStatusStore } from '../../session';
-import { readPublicSignaling, readRelayUrl, readSharing, readTurn, writeSharing } from './settingsKeys';
+import { getActiveSession, sessionStatusStore, setEngineInputWrapper } from '../../session';
+import { dedupLog } from './dedupLog';
+import { readPublicSignaling, readRelayUrl, readSharing, readTurn, writeCrosstalk, writeSharing } from './settingsKeys';
 
 export type ManagerState = {
   phase: 'idle' | 'starting' | 'open' | 'error';
@@ -104,11 +108,23 @@ export async function ensureRoom(): Promise<HostRoom | undefined> {
   // transports need the generated credentials, so they are attached right after construction
   deps.transports.push(...buildTransports(room.credentials.roomId, room.credentials.secret, turn));
 
-  // cross-talk: dominance gating + duplicate drop across every source of this session
-  const crossTalk = new CrossTalkGate({ tracker: room.tracker });
+  // cross-talk: shared-clock envelopes + fuzzy text alignment across every source of this session, with late retraction
   const startedAt = session.session.startedAt;
+  const kindOf = (id: string) => sessionStatusStore.getState().sources[id]?.kind;
+  const dedup = new DedupFilter({
+    bank: room.bank,
+    strength: dedupLog.getState().strength,
+    // when the acoustics cannot tell: a guest's own phone wins over the host mic, which wins over tab audio
+    priority: (id) => (kindOf(id) === 'guest' ? 2 : kindOf(id) === 'mic' ? 1 : 0),
+    onRetract: (ids) => session.retractSegments(ids),
+    onDecision: (d) => dedupLog.getState().push(d),
+  });
+  const offStrength = dedupLog.subscribe((s, prev) => {
+    if (s.strength !== prev.strength) dedup.setStrength(s.strength);
+  });
+  const tickTimer = setInterval(() => dedup.tick(), 100);
   const removeGate = session.addSegmentGate((e) =>
-    crossTalk.admit({ sourceId: e.sourceId, segId: e.segId, text: e.text, final: e.final, t0: startedAt + e.t0, t1: startedAt + e.t1 }),
+    dedup.admit({ sourceId: e.sourceId, segId: e.segId, text: e.text, final: e.final, t0: startedAt + e.t0, t1: startedAt + e.t1 }),
   );
   const observeAll = () => {
     for (const s of session.listSources()) {
@@ -118,7 +134,11 @@ export async function ensureRoom(): Promise<HostRoom | undefined> {
   };
   observeAll();
   const offStatus = sessionStatusStore.subscribe(observeAll);
-  bound.cleanups.push(removeGate, offStatus);
+  const stopTimers = () => {
+    clearInterval(tickTimer);
+    offStrength();
+  };
+  bound.cleanups.push(removeGate, offStatus, stopTimers);
 
   try {
     await room.start();
@@ -127,6 +147,7 @@ export async function ensureRoom(): Promise<HostRoom | undefined> {
     void room.close();
     removeGate();
     offStatus();
+    stopTimers();
     return undefined;
   }
   guestsManager.setState({ phase: 'open', room });
@@ -143,3 +164,18 @@ export function setSharing(mode: SharingMode): void {
   guestsManager.getState().room?.setSharing(mode);
   writeSharing(mode);
 }
+
+/** Cross-talk filter strength (off / normal / strict); applies to running and future sessions. */
+export function setCrosstalk(strength: DedupStrength): void {
+  writeCrosstalk(strength);
+  dedupLog.setState({ strength });
+}
+
+// every engine input passes the bleed gate; it stays open until a room with a second source exists
+setEngineInputWrapper((handle) =>
+  gateSource(handle, {
+    bank: () => guestsManager.getState().room?.bank,
+    strength: () => dedupLog.getState().strength,
+    originMs: sourceOriginMs(handle),
+  }).handle,
+);

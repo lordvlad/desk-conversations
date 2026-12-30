@@ -114,6 +114,7 @@ export function createLocalEngine(deps: LocalEngineDeps = {}): SttEngine {
       diarization: 'none',
       wordTimestamps: settings().tier !== 'lite',
       trackInput: true,
+      timeBase: 'open',
       // models are shared between sessions, but every guest adds decode load
       maxConcurrentSessions: profile.webgpu ? 3 : cores >= 8 ? 2 : 1,
       auth: ['none'],

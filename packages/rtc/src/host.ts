@@ -3,7 +3,8 @@ import type { Participant, Source } from '@dc/core';
 import type { AudioSourceHandle } from '@dc/audio';
 import type { TranscriptStore } from '@dc/store';
 import { createRoomCredentials, type RoomCredentials } from './crypto';
-import { DominanceTracker } from './dominance';
+import { sourceOriginMs } from './clock';
+import { EnvelopeBank } from './envelope';
 import { buildJoinUrl } from './join';
 import type { RtcLink, TransportKind, TransportStatus, HostTransport } from './transport';
 import { GuestTranscriptSync } from './sync';
@@ -87,7 +88,7 @@ type GuestRuntime = {
 export class HostRoom {
   readonly credentials: RoomCredentials;
   readonly store: StoreApi<HostRoomState>;
-  readonly tracker = new DominanceTracker();
+  readonly bank = new EnvelopeBank();
   private guests = new Map<string, GuestRuntime>();
   private approved = new Set<string>();
   private admittedParticipants = new Map<string, Participant>();
@@ -394,15 +395,17 @@ export class HostRoom {
   /** Feeds a source's voice activity into the dominance tracker (host mic, tab audio and every guest). */
   observe(sourceId: string, handle: AudioSourceHandle): void {
     if (this.vads.has(sourceId) || this.closed) return;
+    // VAD frame times are ms on the source's sample clock; map them to the capture clock
+    const origin = sourceOriginMs(handle);
     const vad = (this.deps.createVad ?? createEnergyVad)(handle);
-    vad.subscribe((f) => this.tracker.push(sourceId, Date.now(), f.speech, f.rms));
+    vad.subscribe((f) => this.bank.push(sourceId, origin + f.t, f.speech ? f.rms : 0));
     this.vads.set(sourceId, vad);
   }
 
   unobserve(sourceId: string): void {
     this.vads.get(sourceId)?.close();
     this.vads.delete(sourceId);
-    this.tracker.removeSource(sourceId);
+    this.bank.removeSource(sourceId);
   }
 
   // ─────────────────────────── plumbing ───────────────────────────

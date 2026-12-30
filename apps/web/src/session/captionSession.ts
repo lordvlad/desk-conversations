@@ -28,7 +28,7 @@ export type StartSessionOptions = {
 
 export type AddSourceOptions = { participantId?: string; label?: string };
 
-/** A transcription event about to enter the transcript (times: ms since session start). */
+/** A transcription event about to enter the transcript (times: ms since session start, on the source's capture clock). */
 export type SegmentGateEvent = { sourceId: string; segId: string; text: string; final: boolean; t0: number; t1: number };
 /**
  * Veto hook for text events, run in arrival order per source before attribution. Resolve `false` to drop the event
@@ -44,9 +44,22 @@ type SourceRuntime = {
   /** serialises async attributors so segment order is preserved */
   chain: Promise<void>;
   seen: Set<string>;
+  /** epoch ms of sample 0 of the audio handle (when the source's first audio was captured) */
+  originMs: number;
+  /** epoch ms that engine event times (`ev.t0`) are relative to */
+  engineOriginMs: number;
   onsetAt?: number;
   quietSince?: number;
   unsubLevel: () => void;
+};
+
+/** Lets a feature put a filter in front of the audio an engine hears (cross-talk gating). */
+export type EngineInputWrapper = (handle: AudioSourceHandle) => AudioSourceHandle;
+
+let engineInput: EngineInputWrapper | undefined;
+/** Installs the filter that sits between every source and its engine session (one owner: the guests feature). */
+export const setEngineInputWrapper = (wrap: EngineInputWrapper | undefined): void => {
+  engineInput = wrap;
 };
 
 let active: CaptionSession | undefined;
@@ -72,6 +85,8 @@ export class CaptionSession {
   private stopped = false;
   private latencyEma: number | undefined;
   private gates = new Set<SegmentGate>();
+  /** segments retracted while their append was still in flight */
+  private retracted = new Set<string>();
 
   private constructor(
     readonly session: Session,
@@ -156,6 +171,12 @@ export class CaptionSession {
     return () => void this.gates.delete(gate);
   }
 
+  /** Removes already shown segments from the transcript (late cross-talk retraction). */
+  retractSegments(ids: string[]): void {
+    for (const id of ids) this.retracted.add(id);
+    transcriptStore.getState().remove(ids);
+  }
+
   getHandle(sourceId: string): AudioSourceHandle | undefined {
     return this.sources.get(sourceId)?.handle;
   }
@@ -184,6 +205,8 @@ export class CaptionSession {
       handle,
       chain: Promise.resolve(),
       seen: new Set(),
+      originMs: Date.now() - (handle.ring?.writeCursor() ?? 0) / 16,
+      engineOriginMs: Date.now(),
       unsubLevel: handle.onLevel((l) => this.trackSpeechOnset(rt, l.rms)),
     };
     this.sources.set(source.id, rt);
@@ -275,9 +298,12 @@ export class CaptionSession {
       this.fail(rt, { code: 'vault-locked', message, fatal: true });
       throw new CaptureError('vault-locked', message);
     }
+    // engines report times relative to the source's first sample ('source', cloud engines) or to the moment their
+    // session opened ('open': on-device engines); either way they must land on the session clock
+    rt.engineOriginMs = this.engine.capabilities(getRuntimeEnv(), this.engineConfig()).timeBase === 'open' ? Date.now() : rt.originMs;
     try {
       rt.engineSession = await this.engine.open({
-        source: rt.handle,
+        source: engineInput?.(rt.handle) ?? rt.handle,
         language: this.session.language,
         vocabulary,
         credentials,
@@ -346,12 +372,13 @@ export class CaptionSession {
     }
     rt.seen.add(id);
     const now = Date.now() - this.session.startedAt;
+    const skew = rt.engineOriginMs - this.session.startedAt;
     const base = {
       id,
       sourceId: rt.source.id,
       text: ev.text,
-      t0: ev.t0 ?? now,
-      t1: ev.t1 ?? now,
+      t0: ev.t0 === undefined ? now : Math.max(0, ev.t0 + skew),
+      t1: ev.t1 === undefined ? now : Math.max(0, ev.t1 + skew),
       final: ev.type === 'final',
       providerSpeaker: ev.providerSpeaker,
     };
@@ -363,6 +390,7 @@ export class CaptionSession {
         ).catch(() => true);
         if (!keep) return;
       }
+      this.retracted.delete(id);
       const res = await this.attributor.attribute({
         segment: base,
         source: rt.source,
@@ -380,6 +408,7 @@ export class CaptionSession {
         margin: res.attribution.margin,
         ...(ev.type === 'final' ? { words: ev.words, confidence: ev.confidence } : {}),
       };
+      if (this.retracted.has(id)) return;
       if (!transcriptStore.getState().segments[id]) {
         const seg: Segment = {
           id,

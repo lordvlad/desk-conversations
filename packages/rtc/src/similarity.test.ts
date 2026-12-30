@@ -1,23 +1,35 @@
 import { describe, expect, test } from 'bun:test';
-import { DUPLICATE_JACCARD, jaccard, textSimilarity, tokenize } from './similarity';
+import { containment, tokenize, wordsMatch } from './similarity';
 
-describe('token Jaccard', () => {
+describe('tokenize', () => {
   test('normalises case and punctuation, keeps umlauts', () => {
     expect(tokenize('Schön, dass Du da bist!')).toEqual(['schön', 'dass', 'du', 'da', 'bist']);
-    expect(textSimilarity('Hallo, Welt!', 'hallo welt')).toBe(1);
   });
+});
 
-  test('is set based: repeats do not count twice', () => {
-    expect(jaccard(['a', 'a', 'b'], ['a', 'b'])).toBe(1);
-    expect(jaccard([], ['a'])).toBe(0);
+describe('wordsMatch', () => {
+  test('tolerates ASR spelling noise and umlaut transliteration, not different words', () => {
+    expect(wordsMatch('thursday', 'thursdays')).toBe(true);
+    expect(wordsMatch('straße', 'strasse')).toBe(true);
+    expect(wordsMatch('für', 'fuer')).toBe(true);
+    expect(wordsMatch('meeting', 'meetings')).toBe(true);
+    expect(wordsMatch('friday', 'thursday')).toBe(false);
+    expect(wordsMatch('the', 'she')).toBe(false);
   });
+});
 
-  test('the duplicate threshold separates one-word ASR differences from different sentences', () => {
-    expect(DUPLICATE_JACCARD).toBe(0.6);
-    expect(textSimilarity('we should move the meeting to thursday afternoon', 'we should move the meeting to thursday afternoon please')).toBeGreaterThan(0.6);
-    expect(textSimilarity('we should move the meeting to thursday', 'we should move the meeting to friday')).toBeGreaterThan(0.6);
-    expect(textSimilarity('could you pass the salt', 'i think the train is late today')).toBeLessThan(0.6);
-    // exactly at the boundary is not a duplicate (strict >)
-    expect(jaccard(['a', 'b', 'c'], ['a', 'b', 'c', 'd', 'e'])).toBeCloseTo(0.6);
+describe('containment', () => {
+  test('a substring and a split segment are contained in the full sentence', () => {
+    const full = tokenize('we should move the meeting to thursday afternoon');
+    expect(containment(tokenize('move the meeting to thursday'), full)).toBe(1);
+    expect(containment(tokenize('we should move the'), full)).toBe(1);
+  });
+  test('one wrong word out of seven still passes, a different sentence does not', () => {
+    const a = tokenize('we should move the meeting to thursday');
+    expect(containment(tokenize('we should move the meeting to friday'), a)).toBeGreaterThan(0.8);
+    expect(containment(tokenize('could you pass the salt'), a)).toBeLessThan(0.4);
+  });
+  test('German variants', () => {
+    expect(containment(tokenize('Wir müssen das Treffen auf Donnerstag verschieben'), tokenize('wir muessen das treffen auf donnerstag verschieben'))).toBe(1);
   });
 });
