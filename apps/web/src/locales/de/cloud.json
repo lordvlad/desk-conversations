@@ -62,6 +62,9 @@
   "cost": {
     "label": "Preis",
     "single": "Etwa {{price}} pro Minute ({{hour}} pro Stunde).",
+    "estimate": "Schätzung: Freikontingente und Rabatte sind nicht berücksichtigt.",
+    "yourRate": "Mit deinem eigenen Tarif.",
+    "source": "Preisquelle, geprüft am {{date}}",
     "multi_one": "{{count}} Quelle × {{price}}/min = {{total}}/min ({{hour}} pro Stunde).",
     "multi_other": "{{count}} Quellen × {{price}}/min = {{total}}/min ({{hour}} pro Stunde)."
   },

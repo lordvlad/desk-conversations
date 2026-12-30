@@ -14,6 +14,7 @@ import { TranscriptStoreProvider, TranscriptView } from '../../components/transc
 import { navigate } from '../../ext';
 import { ConfirmDialog } from '../../lib/ConfirmDialog';
 import { ExportMenu } from '../../lib/ExportMenu';
+import { useSessionCostLabel } from '../../lib/sessionCost';
 import { formatDateTime, formatDuration, sessionDurationMs } from '../../lib/format';
 import { speechLanguageLabel } from '../../lib/languages';
 import { ScreenShell } from '../../lib/ScreenShell';
@@ -106,6 +107,7 @@ export function HistoryDetail({ id }: { id: string }) {
   );
 
   const session = bundle?.session;
+  const cost = useSessionCostLabel(session ?? {});
   const duration = session ? sessionDurationMs(session) : undefined;
   const meta = session
     ? [
@@ -119,7 +121,8 @@ export function HistoryDetail({ id }: { id: string }) {
         speechLanguageLabel(session.language),
         t('item.participants', { count: bundle.participants.length }),
         t('item.segments', { count: bundle.segments.filter((s) => s.text.trim()).length }),
-      ]
+        cost,
+      ].filter(Boolean)
     : [];
 
   return (

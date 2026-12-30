@@ -201,6 +201,10 @@ Engine `whisper-local` (`packages/engines/src/local/`, UI in `apps/web/src/featu
 - **Pipeline** (`session.ts`): energy gate (or an injected `VoiceActivityLike`, e.g. P3's Silero) → `UtteranceSegmenter` (interim every 500 ms of speech, final after 650 ms of silence, long utterances split) → worker decodes → `TranscriptMerger` (interim→final replacement, overlap de-duplication, hallucination/loop cleanup).
 - The WASM backend uses several threads only when the page is cross-origin isolated (the service worker provides that on the deployed site); otherwise it runs on one thread.
 
+## Cost estimates
+
+Paid engines (Deepgram, OpenAI, Azure, AssemblyAI, Speechmatics, Google; Gladia only with your own rate) show an estimate: the app meters the audio time each engine session is live (every guest microphone counts, pause and reconnect gaps do not) and multiplies it by a list price per engine/model/option. Prices live in `packages/engines/src/pricing.ts` with the vendor page and the date they were checked; a model without a published price shows no estimate. You can enter your own rate in Settings → Usage & costs, which also shows this month's total. Free tiers, discounts and taxes are not included. No provider usage/balance API is called (none is both browser-callable with the key this app stores and verifiable without a key).
+
 ## Privacy
 
 - Local-first: no account, no telemetry, no backend. Transcript history is opt-in and stored in IndexedDB on the device; with history off, a crash-recovery buffer is wiped on clean exit.

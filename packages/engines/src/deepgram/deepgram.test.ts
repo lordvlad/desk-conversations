@@ -567,9 +567,9 @@ describe('capabilities, pricing, privacy', () => {
   });
 
   test('pricing adds diarization and keyterm add-ons', () => {
-    expect(deepgramEngine.pricing?.({})).toEqual({ perMinuteUsd: 0.0081, noteKey: 'deepgram:pricing.note' });
+    expect(deepgramEngine.pricing?.({})).toMatchObject({ perMinuteUsd: 0.0081, noteKey: 'deepgram:pricing.note', sourceUrl: 'https://deepgram.com/pricing' });
     expect(deepgramEngine.pricing?.({ diarize: false, multilingual: true })?.perMinuteUsd).toBe(0.0071);
-    expect(deepgramEngine.pricing?.({ diarize: false, model: 'nova-2' })?.perMinuteUsd).toBe(0.0058);
+    expect(deepgramEngine.pricing?.({ diarize: false, model: 'nova-2' })?.perMinuteUsd).toBeCloseTo(0.35 / 60, 6);
   });
 
   test('privacy reports the effective host', () => {

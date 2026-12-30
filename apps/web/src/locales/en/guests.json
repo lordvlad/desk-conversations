@@ -74,7 +74,7 @@
   "engine": {
     "noTrackInput": "{{engine}} can't take guest microphones. Guests can still join and read, but their voices won't be transcribed. Pick another engine in Settings → Engines.",
     "limit": "{{engine}} runs at most {{max}} parallel sessions. Further guests can read, but their voices won't be transcribed.",
-    "cost": "{{count}} sources × {{price}}/min = {{total}}/min",
+    "cost": "≈ {{count}} sources × {{price}}/min = {{total}}/min (estimate at list price)",
     "costUnknown": "{{count}} sources, one engine session each"
   },
   "request": {

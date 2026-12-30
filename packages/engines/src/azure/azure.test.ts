@@ -19,7 +19,6 @@ import {
   type AzureAccessToken,
 } from './auth';
 import {
-  azurePricing,
   azurePrivacyParams,
   azureRegionEndpoint,
   formatAadToken,
@@ -29,6 +28,7 @@ import {
   resolveAzureTarget,
 } from './config';
 import { classifyCancellation, createAzureEngine, type AzureDeps } from './index';
+import { lookupPrice } from '../pricing';
 import type {
   SdkAudioConfig,
   SdkCancellationEvent,
@@ -92,9 +92,9 @@ describe('azure config helpers', () => {
     expect(azurePrivacyParams(parseAzureConfig({ region: 'westeurope' }))).toEqual({ host: 'westeurope.stt.speech.microsoft.com', region: 'westeurope' });
     expect(azurePrivacyParams(parseAzureConfig({ authMode: 'entra', endpoint: 'https://my.cognitiveservices.azure.com/' }))).toEqual({ host: 'my.cognitiveservices.azure.com', region: '—' });
     expect(azurePrivacyParams(parseAzureConfig({}))).toEqual({ host: 'speech.microsoft.com', region: '—' });
-    expect(azurePricing(parseAzureConfig({ diarize: false })).perMinuteUsd).toBeCloseTo(1 / 60, 8);
-    expect(azurePricing(parseAzureConfig({})).perMinuteUsd).toBeCloseTo(1.3 / 60, 8);
-    expect(azurePricing(parseAzureConfig({})).noteKey).toBe('azure:pricing.note');
+    expect(lookupPrice('azure', { diarize: false })!.perMinuteUsd).toBeCloseTo(1 / 60, 8);
+    expect(lookupPrice('azure', {})!.perMinuteUsd).toBeCloseTo(1.3 / 60, 8);
+    expect(lookupPrice('azure', {})!.noteKey).toBe('azure:pricing.note');
   });
 });
 

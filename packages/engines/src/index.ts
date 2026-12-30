@@ -2,6 +2,7 @@ export * from './types';
 export * from './channel';
 export * from './errors';
 export * from './registry';
+export * from './pricing';
 export * from './badges';
 export * from './replay';
 export * from './resilient';

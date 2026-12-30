@@ -1,0 +1,40 @@
+{
+  "title": "Usage & costs",
+  "description": "Estimated spend of paid engines",
+  "estimateNote": "All amounts are estimates from public list prices and the audio time billed by your provider. Free tiers, discounts, taxes and the provider's own rounding are not included. Your provider's invoice is what counts.",
+  "live": {
+    "estimate": "≈ {{cost}}",
+    "noEstimate": "no estimate",
+    "label": "Estimated cost of this conversation",
+    "title": "Estimate: {{duration}} of provider time across {{count}} audio source(s). List price, free tiers and discounts ignored.",
+    "titleNoPrice": "{{duration}} of provider time. No price is known for this engine, so there is no estimate. You can enter your rate in Settings → Usage & costs."
+  },
+  "history": {
+    "cost": "≈ {{cost}} (estimate)",
+    "billed": "{{duration}} billed",
+    "noEstimate": "no cost estimate"
+  },
+  "month": {
+    "title": "This month",
+    "total": "≈ {{cost}}",
+    "billed": "{{duration}} of audio billed",
+    "incomplete": "{{duration}} of it has no known price and is not included.",
+    "none": "No paid engine used this month.",
+    "previous": "Previous months",
+    "reset": "Clear usage record",
+    "resetHint": "Only deletes this device's record, not anything at your provider."
+  },
+  "rates": {
+    "title": "Prices per engine",
+    "intro": "The price of one audio source per hour, for the model and options currently selected for each engine. Every guest microphone is billed as its own source. You can enter your own rate, for example a negotiated one.",
+    "list": "List price: {{price}} per hour ({{model}})",
+    "listSource": "Source",
+    "asOf": "checked {{date}}",
+    "unknown": "No published price for this model. Enter your rate to get estimates.",
+    "unknownModel": "No published price for this model.",
+    "override": "Your rate (USD per hour)",
+    "overrideHint": "Leave empty to use the list price.",
+    "useList": "Use list price",
+    "currencyNote": "Prices are in US dollars."
+  }
+}

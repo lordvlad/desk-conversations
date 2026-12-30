@@ -18,7 +18,8 @@ import { SttError } from '../errors';
 import { ReplayBuffer } from '../replay';
 import { createResilientSession, type Link, type LinkHandlers, type ResilientOptions } from '../resilient';
 import { OpenSegments } from '../segments';
-import type { Capability, EnginePricing, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
+import { lookupPrice } from '../pricing';
+import type { Capability, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
 import { classifyHandshakeFailure, connectWebSocket, type WebSocketCtor } from '../wsConnect';
 import {
   buildQuery,
@@ -131,22 +132,6 @@ const configSchema: JSONSchema = {
   },
 };
 
-/**
- * List prices, USD per audio minute, pay-as-you-go streaming (https://deepgram.com/pricing, checked 2026-12).
- * Nova-3 is currently on promotional pricing (regular: 0.0077 monolingual / 0.0092 multilingual); Nova-2 is
- * $0.35/hour on the same page. Add-ons: speaker diarization 0.0020, keyterm prompting 0.0013 (Nova-3 only).
- */
-const PRICE = { nova3: 0.0048, nova3Multi: 0.0058, nova2: 0.0058, diarization: 0.002, keyterm: 0.0013 } as const;
-
-function pricing(config?: Record<string, unknown>): EnginePricing {
-  const c = readConfig(config);
-  let perMinute = c.model === 'nova-2' ? PRICE.nova2 : c.multilingual ? PRICE.nova3Multi : PRICE.nova3;
-  if (c.diarize) perMinute += PRICE.diarization;
-  // the vocabulary is only known when a session opens: price it in as an upper bound
-  if (c.model === 'nova-3') perMinute += PRICE.keyterm;
-  return { perMinuteUsd: Math.round(perMinute * 1e4) / 1e4, noteKey: 'deepgram:pricing.note' };
-}
-
 export function createDeepgramEngine(deps: DeepgramDeps = {}): SttEngine {
   return {
     id: 'deepgram',
@@ -161,7 +146,7 @@ export function createDeepgramEngine(deps: DeepgramDeps = {}): SttEngine {
       },
     ],
     loopbackTest: true,
-    pricing,
+    pricing: (config) => lookupPrice('deepgram', config),
     privacy(config) {
       const endpoint = resolveEndpoint(readConfig(config));
       return { key: `deepgram:privacy.${endpoint.kind}`, params: { host: endpoint.host, region: endpoint.kind } };

@@ -62,6 +62,9 @@
   "cost": {
     "label": "Price",
     "single": "About {{price}} per minute ({{hour}} per hour).",
+    "estimate": "Estimate: free tiers and discounts are not included.",
+    "yourRate": "Using your own rate.",
+    "source": "Price source, checked {{date}}",
     "multi_one": "{{count}} source × {{price}}/min = {{total}}/min ({{hour}} per hour).",
     "multi_other": "{{count}} sources × {{price}}/min = {{total}}/min ({{hour}} per hour)."
   },

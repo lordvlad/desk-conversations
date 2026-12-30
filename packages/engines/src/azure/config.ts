@@ -3,7 +3,7 @@
  * Pure functions only — everything here is unit-tested without the Speech SDK.
  */
 import { SttError } from '../errors';
-import type { EnginePricing, JSONSchema } from '../types';
+import type { JSONSchema } from '../types';
 
 export type AzureAuthMode = 'key' | 'entra';
 
@@ -163,20 +163,6 @@ export const AZURE_LANGUAGES: string[] = [
 
 /** Documented hard limit of one real-time diarization (ConversationTranscriber) session: 240 minutes. */
 export const AZURE_DIARIZATION_MAX_MINUTES = 240;
-
-/**
- * Indicative list price, USD per audio hour (US regions, pay-as-you-go): standard real-time speech-to-text $1.00,
- * plus the "enhanced add-on" real-time diarization $0.30 per hour. Figures are third-party quotes of the Azure pricing
- * page, whose numbers are rendered client-side (https://azure.microsoft.com/pricing/details/speech/); the page does
- * list "Enhanced add-on features: … Diarization — Real-time: per hour per feature" under pay-as-you-go.
- */
-const STANDARD_PER_HOUR_USD = 1.0;
-const DIARIZATION_ADDON_PER_HOUR_USD = 0.3;
-
-export function azurePricing(cfg: AzureConfig): EnginePricing {
-  const perHour = STANDARD_PER_HOUR_USD + (cfg.diarize ? DIARIZATION_ADDON_PER_HOUR_USD : 0);
-  return { perMinuteUsd: perHour / 60, noteKey: 'azure:pricing.note' };
-}
 
 // ───────────────────────── schema ─────────────────────────
 

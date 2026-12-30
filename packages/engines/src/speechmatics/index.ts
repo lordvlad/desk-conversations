@@ -11,6 +11,7 @@ import { classifyStatus, mintToken, MintHttpError, type DirectMinter, type HttpF
 import { ConnectionClock, floatToPcm16, SAMPLE_RATE } from '../cloud/pcm';
 import { closed as socketClosed, frameText, openSocket, type WebSocketCtor } from '../cloud/ws';
 import { createResilientSession } from '../resilient';
+import { lookupPrice } from '../pricing';
 import type { Capability, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
 import { toSpeechmaticsAdditionalVocab } from '../vocabulary';
 import { SpeechmaticsMapper } from './protocol';
@@ -139,6 +140,7 @@ export function createSpeechmaticsEngine(deps: SpeechmaticsDeps = {}): SttEngine
     id: 'speechmatics',
     label: 'Speechmatics',
     privacyKey: 'speechmatics.privacy',
+    pricing: (config) => lookupPrice('speechmatics', config),
     capabilities(_env, config): Capability {
       const n = typeof config?.concurrentSessions === 'number' ? Math.max(1, Math.floor(config.concurrentSessions)) : 2;
       return {

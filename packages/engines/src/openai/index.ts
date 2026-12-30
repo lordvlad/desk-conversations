@@ -19,7 +19,8 @@
  * Resilience (reconnect + ≤10 s replay, rollover before the 60 min session limit, segKey namespacing) comes from
  * `createResilientSession`. A link's `close()` commits an open turn and waits (bounded) for the pending transcripts.
  */
-import type { Capability, EnginePricing, EnginePrivacy, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
+import { lookupPrice } from '../pricing';
+import type { Capability, EnginePrivacy, JSONSchema, OpenOptions, SttEngine, SttSession } from '../types';
 import { platform } from '@dc/platform';
 import { SttError } from '../errors';
 import { bytesToBase64, floatToPcm16, LinearResampler, pcm16Bytes } from '../pcm';
@@ -44,7 +45,6 @@ import {
   OPENAI_SAMPLE_RATE,
   parseConfig,
   parseServerEvent,
-  PRICE_PER_MINUTE,
   probeKey,
   realtimeUrl,
   SILENCE_MS,
@@ -165,13 +165,7 @@ export function createOpenAiEngine(deps: OpenAiDeps = {}): SttEngine {
       },
     ],
     loopbackTest: true,
-    pricing(config): EnginePricing {
-      const cfg = lenientConfig(config);
-      return {
-        perMinuteUsd: PRICE_PER_MINUTE[cfg.model],
-        noteKey: commitMode(cfg.model) === 'client' ? 'openai:pricing.note' : 'openai:pricing.noteLegacy',
-      };
-    },
+    pricing: (config) => lookupPrice('openai', config),
     privacy(config): EnginePrivacy {
       const host = endpointHost(lenientConfig(config).endpoint);
       return { key: host === 'api.openai.com' ? 'openai:privacy.default' : 'openai:privacy.custom', params: { host } };

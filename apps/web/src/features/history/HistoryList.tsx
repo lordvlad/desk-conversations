@@ -8,6 +8,7 @@ import { RecoveryBanner } from '../../components/recovery/RecoveryBanner';
 import { ConfirmDialog } from '../../lib/ConfirmDialog';
 import { ExportMenu } from '../../lib/ExportMenu';
 import { formatDateTime, formatDuration } from '../../lib/format';
+import { useSessionCostLabel } from '../../lib/sessionCost';
 import { countSegments } from '../../lib/historyData';
 import { ScreenShell } from '../../lib/ScreenShell';
 import { useSettings } from '../../state/hooks';
@@ -33,11 +34,13 @@ function SessionItem({ row, onRename, onDelete, onError }: SessionItemProps) {
   const { t, i18n } = useTranslation('history');
   const [editing, setEditing] = useState(false);
   const { session } = row;
+  const cost = useSessionCostLabel(session);
   const meta = [
     formatDateTime(session.startedAt, i18n.language),
     row.durationMs !== undefined ? formatDuration(row.durationMs, i18n.language) : undefined,
     t('item.participants', { count: row.participantCount }),
     row.segmentCount !== undefined ? t('item.segments', { count: row.segmentCount }) : undefined,
+    cost,
   ].filter(Boolean);
 
   return (
