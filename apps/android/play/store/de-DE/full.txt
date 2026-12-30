@@ -1,0 +1,26 @@
+Desk Conversations verwandelt Sprache in deiner Umgebung in Live-Untertitel, die sich gut lesen lassen. So kannst du Gesprächen am Tisch, in kleinen Gruppen, in Vorlesungen und in Telefon- oder Videoanrufen folgen.
+
+GUT LESBAR
+• Sprechblasen mit Farbe, Name und Seite für jeden Sprecher, oder eine fließende Skriptansicht
+• Große Schrift, hoher Kontrast, legasthenie-freundliche Schriften, speicherbare Vorlagen
+• Namens-Alarm: Die App blinkt, wenn jemand deinen Namen sagt
+
+DEINE SPRACHERKENNUNG
+• Android-Spracherkennung und Engines auf dem Gerät (Whisper, Moonshine, sherpa-onnx), auch offline nutzbar
+• Mit eigenem Schlüssel: Deepgram, OpenAI, Microsoft Azure, Google Cloud, AssemblyAI, Speechmatics oder Gladia, wenn es auf Qualität ankommt
+• Jede Engine-Karte zeigt, wohin dein Ton geht
+
+WER SPRICHT
+• Sprechertrennung auf dem Gerät, optional mit Stimmprofilen für Menschen, mit denen du oft sprichst
+• Gäste treten per QR-Code bei, ihr Handy-Mikrofon wird mit untertitelt
+• Ton anderer Apps und Anrufe untertiteln (Geräteton-Erfassung)
+
+STANDARDMÄSSIG PRIVAT
+• Kein Konto, keine Werbung, keine Analyse, kein Tracking: Der Entwickler erhält keine Daten von dir
+• Der Gesprächsverlauf ist aus, bis du ihn einschaltest, und bleibt auf deinem Gerät
+• API-Schlüssel und Stimmprofile werden auf dem Gerät verschlüsselt
+
+Open Source (0BSD): github.com/lordvlad/desk-conversations
+Datenschutzerklärung: lordvlad.github.io/desk-conversations/privacy.html
+
+Die App nutzt das Mikrofon; eine Benachrichtigung hält die Untertitelung auch bei ausgeschaltetem Bildschirm am Laufen. Bitte beachte vor dem Untertiteln anderer Personen die Regeln zur Einwilligung in deinem Land.

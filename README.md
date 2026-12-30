@@ -174,6 +174,28 @@ Keep `release.jks` and its passwords backed up: an update must be signed with th
 `ANDROID_KEYSTORE_B64` the tag build still succeeds but ships the **debug-signed** APK under a file name that says
 `DEBUG-SIGNED-not-for-distribution`. Version name and code come from the tag (`v1.2.3` → `1.2.3`, `1002003`).
 
+### Google Play (CI)
+
+`.github/workflows/release.yml` builds a signed App Bundle (`bundleRelease`, arm64-v8a) and uploads it with
+`apps/android/play/play-upload.ts` (Publishing API; service-account auth, no extra dependencies). The package name
+`io.github.lordvlad.deskconversations` is permanent once the app exists in Play.
+
+| Trigger | Result |
+|---|---|
+| tag `vX.Y.Z-<suffix>` (e.g. `v1.0.0-rc.1`) | internal testing track (repo variable `PLAY_TEST_TRACK` = `alpha`/`beta` for closed/open testing), environment `play-testing` |
+| tag `vX.Y.Z` | production, environment `play-production` (required reviewer approves; optional variable `PLAY_ROLLOUT_FRACTION`, e.g. `0.2`, for a staged rollout) |
+| Actions → *Release to Google Play* → Run workflow | builds the bundle and by default only **dry-runs** the upload (Play validates, nothing is released) |
+
+The tag must be on `main`; an annotated tag's message (≤ 500 characters, en-US) becomes the release notes. `versionName` is the
+tag without `v`; `versionCode` is `100 + run number`, so it only grows across all tracks. Secrets: `PLAY_UPLOAD_KEYSTORE_B64`,
+`PLAY_UPLOAD_KEY_PASSWORD`, `PLAY_UPLOAD_KEY_ALIAS`, `PLAY_SERVICE_ACCOUNT_JSON`. Local check (needs the secrets' key files):
+`PLAY_SERVICE_ACCOUNT_FILE=… bun apps/android/play/play-upload.ts --track internal --dry-run`. The store listing (texts in
+`apps/android/play/store/{en-US,de-DE}`) is pushed with `bun apps/android/play/play-listing.ts --lang en-US --email <contact>`
+(and `--lang de-DE`). The privacy policy is `apps/web/public/privacy.html`, published at
+<https://lordvlad.github.io/desk-conversations/privacy.html>. Play Console declarations that have no API (data safety, content
+rating, foreground-service types `microphone` and `mediaProjection` with a demo video, …) are listed in
+[apps/android/play/CONSOLE.md](apps/android/play/CONSOLE.md).
+
 ## Architecture
 
 ```
