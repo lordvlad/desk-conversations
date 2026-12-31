@@ -1,4 +1,4 @@
-import { Alert, Button, Divider, Group, List, Progress, Stack, Switch, Text, Title } from '@mantine/core';
+import { Alert, Anchor, Button, Divider, Group, List, Progress, Stack, Switch, Text, Title } from '@mantine/core';
 import { IconShieldLock } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -122,6 +122,16 @@ export function PrivacySection() {
             <List.Item>{t('privacy.audio.voiceprints')}</List.Item>
             <List.Item>{t('privacy.audio.keys')}</List.Item>
           </List>
+          {/* Absolute URL: Play requires the policy inside the app, and the Android app opens it in the system browser. */}
+          <Anchor
+            href={`https://lordvlad.github.io/desk-conversations/privacy.html#${lang.startsWith('de') ? 'de' : 'en'}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="sm"
+            py={8}
+          >
+            {t('privacy.audio.policy')}
+          </Anchor>
         </Stack>
       </Alert>
 

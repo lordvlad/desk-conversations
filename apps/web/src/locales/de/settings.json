@@ -68,7 +68,8 @@
       "local": "Audio geht nur an die gewählte Engine und sonst nirgendwohin.",
       "noTelemetry": "Die App sammelt keine Telemetrie und keine Nutzungsdaten.",
       "voiceprints": "Stimmprofile liegen verschlüsselt auf diesem Gerät und werden nie hochgeladen.",
-      "keys": "API-Schlüssel liegen verschlüsselt auf diesem Gerät und gehen nur an den jeweiligen Anbieter."
+      "keys": "API-Schlüssel liegen verschlüsselt auf diesem Gerät und gehen nur an den jeweiligen Anbieter.",
+      "policy": "Datenschutzerklärung"
     }
   },
   "advanced": {

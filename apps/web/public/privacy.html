@@ -17,9 +17,9 @@
 <body>
 <main>
 <h1>Desk Conversations</h1>
-<p class="small">Last updated / Stand: 2026-12-30 · Controller / Verantwortlich: lordvlad (private, non-commercial open-source project / privates, nicht kommerzielles Open-Source-Projekt) · <a href="https://github.com/lordvlad/desk-conversations">github.com/lordvlad/desk-conversations</a></p>
+<p class="small">Last updated / Stand: 2026-12-31 · Controller / Verantwortlich: Waldemar Reusch (private, non-commercial open-source project / privates, nicht kommerzielles Open-Source-Projekt) · <a href="https://github.com/lordvlad/desk-conversations">github.com/lordvlad/desk-conversations</a></p>
 
-<section lang="en">
+<section lang="en" id="en">
 <h2>Privacy policy (English)</h2>
 <p><strong>In short: the developer runs no server for this app, has no accounts, no analytics and no ads, and receives none of your data.</strong> Audio and transcripts stay on your device unless you choose a cloud speech engine or invite guests, as described below.</p>
 
@@ -28,7 +28,7 @@
 
 <h2>Where audio goes: only to the speech engine you select</h2>
 <ul>
-  <li><strong>On-device engines</strong> (local Whisper / Moonshine, sherpa-onnx, voice activity detection, speaker separation, sound-event detection): audio is processed on your device and never leaves it. The first use downloads model files from Hugging Face (<code>huggingface.co</code>) and, in the web app, the ONNX runtime from jsDelivr (<code>cdn.jsdelivr.net</code>); those servers see a normal download request (IP address), not your audio.</li>
+  <li><strong>On-device engines</strong> (local Whisper / Moonshine, sherpa-onnx, voice activity detection, speaker separation, sound-event detection): audio is processed on your device and never leaves it. The first use downloads model files from Hugging Face (<code>huggingface.co</code>) (speaker and sound models in the Android app also from GitHub, <code>github.com</code>) and, in the web app, the ONNX runtime from jsDelivr (<code>cdn.jsdelivr.net</code>); those servers see a normal download request (IP address), not your audio.</li>
   <li><strong>Android speech recognizer / browser Web Speech</strong>: the audio is handled by the speech service of your device or browser vendor (usually Google); their privacy policy applies. The app does not control this.</li>
   <li><strong>Cloud engines</strong> (Deepgram, OpenAI, Microsoft Azure, Google Cloud Speech-to-Text, AssemblyAI, Speechmatics, Gladia): only if you enter your own API key or sign in, and select that engine. Your audio is then sent directly from your device to that provider and subject to the provider's policy. Each engine card in the app states where audio goes.</li>
   <li><strong>Optional relay</strong>: if you enter the address of a relay server in Settings, token requests, guest connection messages and the Google proxy go through <em>that</em> server, which you or someone you trust operates. There is no default relay.</li>
@@ -36,18 +36,19 @@
 
 <h2>Guests (QR join)</h2>
 <p>If you invite guests, their phones stream their microphone to your device over an encrypted WebRTC connection (the data is end-to-end encrypted with a key in the QR link). To connect them, the app contacts public signaling services (Trystero strategies) and STUN servers (<code>stun.l.google.com</code>, <code>stun.cloudflare.com</code>), or your relay / TURN server if configured. These see connection metadata such as IP addresses, not audio or text. Guests can only join with your approval, and you should tell them that they are being captioned.</p>
+<p><strong>Guests see the transcript.</strong> By default, the captions and speaker names of the whole session are sent to the guests' phones over the same encrypted connection. As the host you can limit or switch off this sharing at any time. The name a guest enters is sent to the host.</p>
 
 <h2>What is stored on your device</h2>
 <ul>
   <li>Settings and appearance presets (local storage).</li>
   <li><strong>Transcript history is off by default.</strong> If you turn it on it is stored in the app's local database (IndexedDB) on your device only. With history off, a short crash-recovery buffer is wiped on clean exit.</li>
-  <li>Cloud engine API keys, encrypted at rest. On Android the encryption key is held by the Android Keystore; in the browser you can protect it with a passkey or passphrase. You can delete the keys at any time.</li>
+  <li>Cloud engine API keys, encrypted at rest. On Android the encryption key is held by the Android Keystore; in the browser you can protect it with a passkey or passphrase. You can delete the keys and sign-ins at any time.</li>
   <li><strong>Voiceprints</strong> (optional speaker enrollment) are biometric data. They are created only after your explicit consent, stored encrypted on the device, never synced or uploaded, and can be deleted in the app ("delete all").</li>
 </ul>
 <p>Uninstalling the app or clearing its data removes everything above. The app does not back up its data (<code>allowBackup=false</code>) and has no advertising ID, analytics, crash-reporting or tracking SDKs.</p>
 
 <h2>Web version</h2>
-<p>The web app at <a href="https://lordvlad.github.io/desk-conversations/">lordvlad.github.io/desk-conversations</a> is served by GitHub Pages, which may process technical connection data such as your IP address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The site sets no cookies and loads no third-party scripts apart from the model/runtime downloads named above.</p>
+<p>The web app at <a href="https://lordvlad.github.io/desk-conversations/">lordvlad.github.io/desk-conversations</a> is served by GitHub Pages, which may process technical connection data such as your IP address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The app sets no cookies of its own. Besides the model and runtime downloads named above, it loads from third parties only when you ask for it (this also applies to the Android app): a font from Google Fonts if you enter a custom Google font in the appearance settings, and the sign-in of Google or Microsoft if you sign in to use their speech service. Those companies may set their own cookies, and their privacy policies apply.</p>
 
 <h2>Recording others</h2>
 <p>Captioning other people can be subject to recording-consent rules where you live. You are responsible for informing the people you caption.</p>
@@ -59,7 +60,7 @@
 <p>Questions: <a href="https://github.com/lordvlad/desk-conversations/issues">github.com/lordvlad/desk-conversations/issues</a>. The developer holds no data about you, so there is nothing to delete on the developer's side; use the in-app delete functions or uninstall.</p>
 </section>
 
-<section lang="de">
+<section lang="de" id="de">
 <h2>Datenschutzerklärung (Deutsch)</h2>
 <p><strong>Kurz gesagt: Der Entwickler betreibt für diese App keinen Server, es gibt keine Konten, keine Analyse und keine Werbung, und er erhält keine Daten von dir.</strong> Audio und Transkripte bleiben auf deinem Gerät, außer du wählst eine Cloud-Spracherkennung oder lädst Gäste ein (siehe unten).</p>
 
@@ -68,7 +69,7 @@
 
 <h2>Wohin der Ton geht: nur zur gewählten Spracherkennung</h2>
 <ul>
-  <li><strong>Engines auf dem Gerät</strong> (lokales Whisper / Moonshine, sherpa-onnx, Spracherkennung der Sprechaktivität, Sprechertrennung, Geräuscherkennung): Der Ton wird auf deinem Gerät verarbeitet und verlässt es nicht. Beim ersten Einsatz werden Modelldateien von Hugging Face (<code>huggingface.co</code>) und in der Web-App die ONNX-Laufzeit von jsDelivr (<code>cdn.jsdelivr.net</code>) geladen; diese Server sehen eine normale Download-Anfrage (IP-Adresse), nicht deinen Ton.</li>
+  <li><strong>Engines auf dem Gerät</strong> (lokales Whisper / Moonshine, sherpa-onnx, Spracherkennung der Sprechaktivität, Sprechertrennung, Geräuscherkennung): Der Ton wird auf deinem Gerät verarbeitet und verlässt es nicht. Beim ersten Einsatz werden Modelldateien von Hugging Face (<code>huggingface.co</code>) (Sprecher- und Geräuschmodelle in der Android-App auch von GitHub, <code>github.com</code>) und in der Web-App die ONNX-Laufzeit von jsDelivr (<code>cdn.jsdelivr.net</code>) geladen; diese Server sehen eine normale Download-Anfrage (IP-Adresse), nicht deinen Ton.</li>
   <li><strong>Android-Spracherkennung / Web Speech im Browser</strong>: Der Ton wird vom Sprachdienst deines Geräte- bzw. Browserherstellers verarbeitet (meist Google); dessen Datenschutzerklärung gilt. Die App hat darauf keinen Einfluss.</li>
   <li><strong>Cloud-Engines</strong> (Deepgram, OpenAI, Microsoft Azure, Google Cloud Speech-to-Text, AssemblyAI, Speechmatics, Gladia): nur wenn du einen eigenen API-Schlüssel eingibst oder dich anmeldest und diese Engine auswählst. Der Ton geht dann direkt von deinem Gerät an den Anbieter; dessen Bedingungen gelten. Jede Engine-Karte in der App nennt, wohin der Ton geht.</li>
   <li><strong>Optionales Relay</strong>: Gibst du in den Einstellungen die Adresse eines Relay-Servers ein, laufen Token-Anfragen, Verbindungsnachrichten für Gäste und der Google-Proxy über <em>diesen</em> Server, den du oder eine Person deines Vertrauens betreibt. Es gibt kein voreingestelltes Relay.</li>
@@ -76,18 +77,19 @@
 
 <h2>Gäste (QR-Beitritt)</h2>
 <p>Lädst du Gäste ein, streamen deren Handys ihr Mikrofon über eine verschlüsselte WebRTC-Verbindung an dein Gerät (Ende-zu-Ende-verschlüsselt mit einem Schlüssel im QR-Link). Zum Verbinden kontaktiert die App öffentliche Signalisierungsdienste (Trystero) und STUN-Server (<code>stun.l.google.com</code>, <code>stun.cloudflare.com</code>) bzw. dein Relay / TURN-Server, falls eingerichtet. Diese sehen Verbindungsdaten wie IP-Adressen, aber weder Ton noch Text. Gäste können nur mit deiner Zustimmung beitreten; sag ihnen, dass sie untertitelt werden.</p>
+<p><strong>Gäste sehen das Transkript.</strong> Standardmäßig werden die Untertitel und Sprechernamen der gesamten Sitzung über dieselbe verschlüsselte Verbindung an die Handys der Gäste gesendet. Als Gastgeber kannst du dieses Teilen jederzeit einschränken oder abschalten. Der Name, den ein Gast eingibt, wird an den Gastgeber gesendet.</p>
 
 <h2>Was auf deinem Gerät gespeichert wird</h2>
 <ul>
   <li>Einstellungen und Darstellungs-Vorlagen (lokaler Speicher).</li>
   <li><strong>Der Gesprächsverlauf ist standardmäßig aus.</strong> Wenn du ihn einschaltest, liegt er nur in der lokalen Datenbank der App (IndexedDB) auf deinem Gerät. Bei ausgeschaltetem Verlauf wird ein kurzer Wiederherstellungspuffer beim normalen Beenden gelöscht.</li>
-  <li>API-Schlüssel von Cloud-Engines, verschlüsselt gespeichert. Unter Android verwahrt der Android Keystore den Schlüssel; im Browser kannst du ihn mit Passkey oder Passphrase schützen. Die Schlüssel lassen sich jederzeit löschen.</li>
+  <li>API-Schlüssel von Cloud-Engines, verschlüsselt gespeichert. Unter Android verwahrt der Android Keystore den Schlüssel; im Browser kannst du ihn mit Passkey oder Passphrase schützen. Schlüssel und Anmeldungen lassen sich jederzeit löschen.</li>
   <li><strong>Stimmprofile</strong> (optionale Sprecher-Registrierung) sind biometrische Daten. Sie entstehen nur nach deiner ausdrücklichen Einwilligung, werden verschlüsselt auf dem Gerät gespeichert, nie synchronisiert oder hochgeladen und lassen sich in der App löschen („Alle löschen“).</li>
 </ul>
 <p>Deinstallieren oder Löschen der App-Daten entfernt alles Genannte. Die App sichert ihre Daten nicht in Backups (<code>allowBackup=false</code>) und enthält keine Werbe-ID, Analyse-, Absturzberichts- oder Tracking-SDKs.</p>
 
 <h2>Webversion</h2>
-<p>Die Web-App unter <a href="https://lordvlad.github.io/desk-conversations/">lordvlad.github.io/desk-conversations</a> wird über GitHub Pages ausgeliefert; GitHub kann dabei technische Verbindungsdaten wie die IP-Adresse verarbeiten (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>). Die Seite setzt keine Cookies und lädt keine Skripte Dritter, abgesehen von den oben genannten Modell-/Laufzeit-Downloads.</p>
+<p>Die Web-App unter <a href="https://lordvlad.github.io/desk-conversations/">lordvlad.github.io/desk-conversations</a> wird über GitHub Pages ausgeliefert; GitHub kann dabei technische Verbindungsdaten wie die IP-Adresse verarbeiten (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>). Die App setzt keine eigenen Cookies. Außer den oben genannten Modell- und Laufzeit-Downloads lädt sie nur dann etwas von Dritten, wenn du es verlangst (das gilt auch für die Android-App): eine Schrift von Google Fonts, wenn du in der Darstellung eine eigene Google-Schrift einträgst, und die Anmeldung von Google oder Microsoft, wenn du dich für deren Spracherkennung anmeldest. Diese Firmen können eigene Cookies setzen; es gelten ihre Datenschutzerklärungen.</p>
 
 <h2>Aufnahme anderer Personen</h2>
 <p>Das Untertiteln anderer Personen kann an deinem Ort Einwilligungsregeln unterliegen. Du bist dafür verantwortlich, die Betroffenen zu informieren.</p>

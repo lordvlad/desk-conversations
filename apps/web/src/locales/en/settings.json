@@ -68,7 +68,8 @@
       "local": "Audio is sent only to the engine you selected, never anywhere else.",
       "noTelemetry": "The app collects no telemetry or analytics.",
       "voiceprints": "Voiceprints are stored encrypted on this device and are never uploaded.",
-      "keys": "API keys are stored encrypted on this device and sent only to their own provider."
+      "keys": "API keys are stored encrypted on this device and sent only to their own provider.",
+      "policy": "Privacy policy"
     }
   },
   "advanced": {
