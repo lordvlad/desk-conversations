@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HF_HOST, downloadTodo, sumBytes, type InstalledState, type TierOverview } from '@dc/engines';
 import { formatBytes } from '../../components/appearance/files';
-import type { DownloadState } from './useLocalModels';
+import type { DownloadState } from './downloadStore';
 
 type Tr = (key: string, opts?: Record<string, unknown>) => string;
 

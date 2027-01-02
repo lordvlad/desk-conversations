@@ -1,13 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useStore } from 'zustand';
 import { getRuntimeEnv } from '@dc/core';
 import {
-  DownloadError,
   deleteAllLocalModels,
   deletePack,
   deviceProfile,
-  downloadTodo,
-  downloadResources,
   overviewTiers,
   PACKS,
   packVariants,
@@ -17,7 +15,6 @@ import {
   variantResources,
   verifyResources,
   type DeviceProfile,
-  type DownloadProgress,
   type InstalledState,
   type PackId,
   type TierOverview,
@@ -26,12 +23,7 @@ import {
 import { speechLanguageForLocale } from '../../i18n';
 import { useSettings } from '../../state/hooks';
 import { readStorageInfo, type StorageInfo } from '../settings/storage';
-
-export type DownloadState =
-  | { phase: 'idle' }
-  | { phase: 'running'; tier: string; progress: DownloadProgress }
-  | { phase: 'error'; tier: string; code: DownloadError['code'] | 'unknown' }
-  | { phase: 'done'; tier: string };
+import { cancelDownload, dismissDownload, downloadStore, startDownload } from './downloadStore';
 
 const EMPTY: InstalledState = { runtime: false, variants: new Set(), keys: new Map() };
 
@@ -65,8 +57,7 @@ export function useLocalModels() {
   const [installed, setInstalled] = useState<InstalledState>(EMPTY);
   const [ready, setReady] = useState(false);
   const [storage, setStorage] = useState<StorageInfo | undefined>();
-  const [download, setDownload] = useState<DownloadState>({ phase: 'idle' });
-  const abort = useRef<AbortController | null>(null);
+  const download = useStore(downloadStore);
 
   const refresh = useCallback(async () => {
     const [inst, info] = await Promise.all([readInstalled().catch(() => EMPTY), readStorageInfo()]);
@@ -81,35 +72,17 @@ export function useLocalModels() {
     void (env.webgpu ? probeWebGpu() : Promise.resolve(false)).then((gpu) => setDevice(deviceProfile(env, gpu)));
   }, [refresh]);
 
-  useEffect(() => () => abort.current?.abort(), []);
+  // re-read what is on disk when a download ends, whether or not this component started it
+  useEffect(() => downloadStore.subscribe((now, before) => {
+    if (before.phase === 'running' && now.phase !== 'running') void refresh();
+  }), [refresh]);
 
   const tiers: TierOverview[] = useMemo(() => overviewTiers(language, device, installed), [language, device, installed]);
 
-  const startDownload = useCallback(
-    async (tier: string, variants: readonly VariantRef[]) => {
-      if (abort.current) return;
-      const ctrl = new AbortController();
-      abort.current = ctrl;
-      const todo = downloadTodo(variants, installed);
-      try {
-        setDownload({ phase: 'running', tier, progress: { loadedBytes: 0, totalBytes: todo.reduce((n, r) => n + r.bytes, 0), file: '', fileIndex: 0, fileCount: todo.length } });
-        await downloadResources(todo, {
-          signal: ctrl.signal,
-          onProgress: (progress) => setDownload({ phase: 'running', tier, progress }),
-        });
-        setDownload({ phase: 'done', tier });
-      } catch (e) {
-        if (e instanceof DownloadError && e.code === 'aborted') setDownload({ phase: 'idle' });
-        else setDownload({ phase: 'error', tier, code: e instanceof DownloadError ? e.code : 'unknown' });
-      } finally {
-        abort.current = null;
-        await refresh();
-      }
-    },
-    [installed, refresh],
+  const start = useCallback(
+    (tier: string, variants: readonly VariantRef[]) => startDownload(tier, variants, installed),
+    [installed],
   );
-
-  const cancelDownload = useCallback(() => abort.current?.abort(), []);
 
   const removePack = useCallback(
     async (pack: PackId) => {
@@ -120,8 +93,9 @@ export function useLocalModels() {
   );
 
   const removeAll = useCallback(async () => {
+    cancelDownload();
     await deleteAllLocalModels();
-    setDownload({ phase: 'idle' });
+    dismissDownload();
     await refresh();
   }, [refresh]);
 
@@ -139,5 +113,5 @@ export function useLocalModels() {
     [installed, refresh],
   );
 
-  return { language, device, installed, ready, storage, tiers, download, startDownload, cancelDownload, removePack, removeAll, verify, refresh, setDownload };
+  return { language, device, installed, ready, storage, tiers, download, startDownload: start, cancelDownload, removePack, removeAll, verify, refresh };
 }

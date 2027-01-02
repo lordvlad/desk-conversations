@@ -36,5 +36,14 @@
     "export": "Export",
     "keep": "Save to history",
     "discard": "Discard"
+  },
+  "downloadNotice": {
+    "running": "Downloading {{name}}: {{percent}} %",
+    "done": "{{name}} is downloaded and ready.",
+    "failed": "Downloading {{name}} failed.",
+    "view": "View",
+    "cancel": "Cancel download",
+    "close": "Close",
+    "progress": "Download progress"
   }
 }

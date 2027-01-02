@@ -36,5 +36,14 @@
     "export": "Exportieren",
     "keep": "Im Verlauf speichern",
     "discard": "Verwerfen"
+  },
+  "downloadNotice": {
+    "running": "{{name}} wird heruntergeladen: {{percent}} %",
+    "done": "{{name}} ist heruntergeladen und bereit.",
+    "failed": "Herunterladen von {{name}} fehlgeschlagen.",
+    "view": "Anzeigen",
+    "cancel": "Download abbrechen",
+    "close": "Schließen",
+    "progress": "Download-Fortschritt"
   }
 }
