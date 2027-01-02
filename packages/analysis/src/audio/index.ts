@@ -10,4 +10,4 @@ export * from './pipeline';
 export * from './models';
 export * from './chunker';
 export * from './client';
-export { shutdownAnalysis, type AnalysisOptions, type WorkerLike } from './workerClient';
+export { ensureVad, shutdownAnalysis, type AnalysisOptions, type WorkerLike } from './workerClient';

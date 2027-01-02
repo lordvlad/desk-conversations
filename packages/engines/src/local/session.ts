@@ -18,19 +18,25 @@ import { primaryLanguage } from './tiers';
 import { chunksToWords, type PackRunner } from './recognizer';
 import { UtteranceSegmenter, type SegmenterEvent, type SegmenterOptions, type UtteranceInfo } from './segmenter';
 
-/** Structural copy of P3's `VoiceActivity` (`@dc/analysis`) so a Silero VAD can be injected without a dependency. */
-export type VoiceActivityLike = {
-  subscribe(cb: (f: { t: number; speech: boolean; p: number; rms: number }) => void): () => void;
+/** A model-based speech classifier (Silero, `@dc/analysis` `createSpeechDetector`), injected without a dependency. */
+export type SpeechDetector = {
+  /** resolves once the model is loaded */
+  readonly ready: Promise<unknown>;
+  /** is there speech at this frame? Called with consecutive frames, one at a time. */
+  detect(frame: Float32Array, startSample: number): Promise<boolean>;
   close(): void;
 };
+
+/** frames waiting for the detector (20 ms each, 30 s); newer audio is dropped beyond this */
+const MAX_DETECT_BACKLOG = 1500;
 
 export type LocalSessionOptions = {
   source: Pick<AudioSourceHandle, 'subscribe'>;
   language: string;
   interim: PackRunner;
   final: PackRunner;
-  /** per-frame speech classifier, e.g. Silero; defaults to the adaptive energy gate */
-  vad?: VoiceActivityLike;
+  /** decides what is speech; without one (or when it fails) the adaptive energy gate does, which noise can fool */
+  detector?: SpeechDetector;
   wordTimestamps: boolean;
   signal: AbortSignal;
   segmenter?: SegmenterOptions;
@@ -55,8 +61,11 @@ export class LocalSession implements SttSession {
   private readonly inflight = new Set<Promise<void>>();
   private readonly begun = new Set<number>();
   private unsubscribeAudio: (() => void) | undefined;
-  private unsubscribeVad: (() => void) | undefined;
-  private vadSpeech = false;
+  private detector: SpeechDetector | undefined;
+  /** frames pass through the detector in order */
+  private classified: Promise<void> = Promise.resolve();
+  private backlog = 0;
+  private stopped = false;
   private baseSample: number | undefined;
   private live = false;
   private closed = false;
@@ -80,17 +89,15 @@ export class LocalSession implements SttSession {
       return;
     }
     this.o.signal.addEventListener('abort', this.onAbort, { once: true });
-    if (this.o.vad) {
-      this.unsubscribeVad = this.o.vad.subscribe((f) => {
-        this.vadSpeech = f.speech;
-      });
-    }
+    this.detector = this.o.detector;
     this.unsubscribeAudio = this.o.source.subscribe((frame, startSample) => {
       this.baseSample ??= startSample;
-      const speech = this.o.vad ? this.vadSpeech : this.gate(frame, (frame.length * 1000) / 16000);
-      this.segmenter.push(frame, startSample, speech);
+      if (!this.o.detector) this.segmenter.push(frame, startSample, this.loud(frame));
+      else this.detectThenPush(frame.slice(), startSample);
     });
-    Promise.all([this.o.interim.ready, this.o.final.ready]).then(
+    // a detector that fails to load is replaced by the energy gate at the first frame
+    const detectorLoaded = this.detector?.ready.catch(() => undefined);
+    Promise.all([this.o.interim.ready, this.o.final.ready, detectorLoaded]).then(
       () => {
         if (this.closed) return;
         this.live = true;
@@ -103,6 +110,33 @@ export class LocalSession implements SttSession {
   close(immediate = false): Promise<void> {
     this.closing ??= this.shutdown(immediate);
     return this.closing;
+  }
+
+  // ───────────────────────── speech detection ─────────────────────────
+
+  private loud(frame: Float32Array): boolean {
+    return this.gate(frame, (frame.length * 1000) / 16000);
+  }
+
+  private detectThenPush(frame: Float32Array, startSample: number): void {
+    if (this.backlog >= MAX_DETECT_BACKLOG) return;
+    this.backlog++;
+    this.classified = this.classified.then(async () => {
+      this.backlog--;
+      if (this.stopped) return;
+      let speech: boolean | undefined;
+      if (this.detector) {
+        try {
+          speech = await this.detector.detect(frame, startSample);
+        } catch (e) {
+          if (this.stopped) return;
+          console.warn('[whisper-local] speech detector failed, using the loudness gate:', e);
+          this.detector.close();
+          this.detector = undefined;
+        }
+      }
+      if (!this.stopped) this.segmenter.push(frame, startSample, speech ?? this.loud(frame));
+    });
   }
 
   // ───────────────────────── segmenter events → decodes ─────────────────────────
@@ -208,13 +242,16 @@ export class LocalSession implements SttSession {
   private async shutdown(immediate: boolean): Promise<void> {
     this.o.signal.removeEventListener('abort', this.onAbort);
     this.unsubscribeAudio?.();
-    this.unsubscribeVad?.();
-    this.o.vad?.close();
     if (!immediate && this.live) {
+      const { promise: drain, resolve } = Promise.withResolvers<void>();
+      setTimeout(resolve, this.o.drainMs ?? 6000);
+      await Promise.race([this.classified, drain]);
+      this.stopped = true;
       this.segmenter.flush();
-      const drain = new Promise<void>((resolve) => setTimeout(resolve, this.o.drainMs ?? 6000));
       await Promise.race([Promise.allSettled([...this.inflight]), drain]);
     }
+    this.stopped = true;
+    this.detector?.close();
     this.closed = true;
     for (const out of this.merger.flush()) this.channel.push(out);
     this.channel.push({ type: 'status', state: 'closed' });

@@ -3,7 +3,8 @@ import { collect, flush } from '../testing';
 import type { SttEvent } from '../types';
 import { SttError } from '../errors';
 import type { DecodeResult, PackRunner } from './recognizer';
-import { LocalSession } from './session';
+import { createEnergyGate } from './energyGate';
+import { LocalSession, type SpeechDetector } from './session';
 
 const FRAME = 320;
 
@@ -59,7 +60,53 @@ class FakeRunner implements PackRunner {
 
 const types = (events: SttEvent[]) => events.map((e) => (e.type === 'status' ? `status:${e.state}` : e.type === 'error' ? `error:${e.fatal}` : `${e.type}:${e.segKey}:${e.text}`));
 
-function setup(over: { interim?: FakeRunner; final?: FakeRunner; maxFinalBacklog?: number } = {}) {
+const detector = (detect: SpeechDetector['detect'], ready: Promise<unknown> = Promise.resolve()): SpeechDetector => ({ ready, detect, close() {} });
+
+describe('speech detection', () => {
+  test('loud audio the detector rejects is never decoded', async () => {
+    const { source, interim, session } = setup({ detector: detector(async () => false) });
+    await flush();
+    source.feed(3000, true);
+    await session.close();
+    expect(interim.jobs).toHaveLength(0);
+  });
+
+  test('speech fed while the detector still loads is decoded afterwards', async () => {
+    const { promise: ready, resolve } = Promise.withResolvers<void>();
+    const { source, interim, session } = setup({ detector: detector(async (f) => (await ready, f.some((x) => x !== 0)), ready) });
+    source.feed(1000, true);
+    source.feed(1000, false);
+    await flush();
+    expect(interim.jobs).toHaveLength(0);
+    resolve();
+    await flush();
+    expect(interim.jobs.length).toBeGreaterThan(0);
+    await session.close(true);
+  });
+
+  test('a failing detector falls back to the loudness gate', async () => {
+    const broken = Promise.reject(new Error('no model'));
+    broken.catch(() => undefined);
+    const { source, interim, session } = setup({ detector: detector(async () => broken as Promise<boolean>, broken) });
+    await flush();
+    source.feed(1000, true);
+    await flush();
+    expect(interim.jobs.length).toBeGreaterThan(0);
+    await session.close(true);
+  });
+
+  test('the loudness gate lets go of steady noise', () => {
+    const gate = createEnergyGate();
+    let seed = 1;
+    const noise = () => Float32Array.from({ length: FRAME }, () => (((seed = (seed * 48271) % 2147483647) / 2147483647) * 2 - 1) * 0.05);
+    for (let i = 0; i < 300; i++) gate(noise(), 20);
+    let speech = 0;
+    for (let i = 0; i < 1000; i++) if (gate(noise(), 20)) speech++;
+    expect(speech).toBe(0);
+  });
+});
+
+function setup(over: { interim?: FakeRunner; final?: FakeRunner; maxFinalBacklog?: number; detector?: SpeechDetector } = {}) {
   const source = new FakeSource();
   const interim = over.interim ?? new FakeRunner();
   const final = over.final ?? interim;
@@ -73,6 +120,7 @@ function setup(over: { interim?: FakeRunner; final?: FakeRunner; maxFinalBacklog
     signal: abort.signal,
     maxFinalBacklog: over.maxFinalBacklog,
     drainMs: 50,
+    detector: over.detector,
   });
   const out = collect(session.events);
   session.start();

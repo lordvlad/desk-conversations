@@ -3,7 +3,8 @@
  * embedder worker plus the process-wide runtime that loads the models once and shares both workers between all
  * audio sources.
  */
-import { loadAnalysisModels, type LoadAnalysisModelsOptions, type LoadedAnalysisModels } from './models';
+import { fetchModel } from '@dc/core';
+import { VAD_MODEL, loadAnalysisModels, type LoadAnalysisModelsOptions, type LoadedAnalysisModels } from './models';
 import type { AnalysisProgress, Embedder, EmbedderChoice, EmbedderVariant, VadStream } from './types';
 import type { EmbedderRequest, EmbedderResponse, VadRequest, VadResponse } from './workerProtocol';
 
@@ -27,6 +28,8 @@ export type AnalysisOptions = {
   createWorker?: (file: 'dc-vad.worker.js' | 'dc-embedder.worker.js', baseUri: string) => WorkerLike;
   /** model loader (default {@link loadAnalysisModels}; a seam for tests) */
   loadModels?: (opts: LoadAnalysisModelsOptions) => Promise<LoadedAnalysisModels>;
+  /** loader of the VAD model alone (default: Cache API / download; a seam for tests) */
+  loadVad?: () => Promise<Uint8Array>;
 };
 
 const defaultCreateWorker: NonNullable<AnalysisOptions['createWorker']> = (file, baseUri) =>
@@ -192,6 +195,33 @@ export class EmbedderHost extends Rpc<EmbedderResponse & { seq?: number }> imple
 export type AnalysisRuntime = { vad: VadHost; embedder: EmbedderHost; variant: EmbedderVariant; provider: string };
 
 let runtime: Promise<AnalysisRuntime> | undefined;
+let vadHost: Promise<VadHost> | undefined;
+
+function startVad(opts: AnalysisOptions | undefined, model: () => Promise<Uint8Array>): Promise<VadHost> {
+  if (vadHost) return vadHost;
+  const baseUri = resolveBaseUri(opts);
+  const started = (async (): Promise<VadHost> => {
+    const bytes = await model();
+    const worker = (opts?.createWorker ?? defaultCreateWorker)('dc-vad.worker.js', baseUri);
+    try {
+      return await VadHost.start(worker, baseUri, bytes);
+    } catch (e) {
+      worker.terminate();
+      throw e;
+    }
+  })();
+  vadHost = started;
+  // a failed start must not stick: the next call retries
+  started.catch(() => {
+    if (vadHost === started) vadHost = undefined;
+  });
+  return started;
+}
+
+/** The VAD alone (2 MB), for callers that don't need speaker embeddings; shared with the analysis runtime. */
+export function ensureVad(opts?: AnalysisOptions): Promise<VadHost> {
+  return startVad(opts, opts?.loadVad ?? (() => fetchModel(VAD_MODEL)));
+}
 
 /** Loads the models (Cache API, verified) and starts both workers — once per page; later calls share the result. */
 export function ensureAnalysisRuntime(opts?: AnalysisOptions): Promise<AnalysisRuntime> {
@@ -200,16 +230,14 @@ export function ensureAnalysisRuntime(opts?: AnalysisOptions): Promise<AnalysisR
   const createWorker = opts?.createWorker ?? defaultCreateWorker;
   const started = (async (): Promise<AnalysisRuntime> => {
     const models = await (opts?.loadModels ?? loadAnalysisModels)({ embedder: opts?.embedder, onProgress: opts?.onProgress, signal: opts?.signal });
-    const vadWorker = createWorker('dc-vad.worker.js', baseUri);
     const embedderWorker = createWorker('dc-embedder.worker.js', baseUri);
     try {
       const [vad, embedder] = await Promise.all([
-        VadHost.start(vadWorker, baseUri, models.vad),
+        startVad(opts, async () => models.vad),
         EmbedderHost.start(embedderWorker, baseUri, models.embedder, models.variant),
       ]);
       return { vad, embedder, variant: models.variant, provider: embedder.provider };
     } catch (e) {
-      vadWorker.terminate();
       embedderWorker.terminate();
       throw e;
     }
@@ -225,8 +253,10 @@ export function ensureAnalysisRuntime(opts?: AnalysisOptions): Promise<AnalysisR
 /** Stops both workers and forgets the loaded models (e.g. when the embedder choice changes). */
 export async function shutdownAnalysis(): Promise<void> {
   const current = runtime;
+  const currentVad = vadHost;
   runtime = undefined;
+  vadHost = undefined;
   const r = await current?.catch(() => undefined);
-  r?.vad.terminate();
   r?.embedder.terminate();
+  (await currentVad?.catch(() => undefined))?.terminate();
 }

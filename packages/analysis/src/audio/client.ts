@@ -9,7 +9,7 @@ import { createSpeakerPipelineCore, type SpeakerPipelineCoreOptions } from './pi
 import { SpeechGate } from './regions';
 import { VAD_FRAME_SAMPLES } from './silero';
 import type { Embedder, EmbedderVariant, PcmReader, VadStream } from './types';
-import { ensureAnalysisRuntime, type AnalysisOptions } from './workerClient';
+import { ensureAnalysisRuntime, ensureVad, type AnalysisOptions } from './workerClient';
 
 /** frames queued while the models are still loading (32 ms each); beyond this new frames are dropped */
 const MAX_BACKLOG_FRAMES = 1000;
@@ -82,6 +82,35 @@ export function createVad(handle: Pick<AudioSourceHandle, 'subscribe'>, opts?: A
       off();
       subscribers.clear();
       void streamPromise.then((s) => s.close(), () => undefined);
+    },
+  };
+}
+
+/**
+ * Silero speech detection for a caller that drives the frames itself and needs the answer for each one before it
+ * continues (`createVad` reports asynchronously). Loads the VAD model only. Call `detect` with consecutive frames,
+ * one at a time.
+ */
+export function createSpeechDetector(opts?: AnalysisOptions): {
+  ready: Promise<unknown>;
+  detect(frame: Float32Array, startSample: number): Promise<boolean>;
+  close(): void;
+} {
+  const gate = new SpeechGate();
+  const chunker = new FrameChunker(VAD_FRAME_SAMPLES);
+  const stream = ensureVad(opts).then((vad) => vad.openStream());
+  stream.catch(() => undefined); // reported by `ready` and `detect`
+  return {
+    ready: stream,
+    async detect(frame, startSample) {
+      const chunks: Float32Array[] = [];
+      chunker.push(frame, startSample, (chunk) => chunks.push(chunk));
+      const s = await stream;
+      for (const chunk of chunks) gate.update(await s.process(chunk));
+      return gate.speech;
+    },
+    close() {
+      void stream.then((s) => s.close(), () => undefined);
     },
   };
 }

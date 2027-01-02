@@ -9,10 +9,9 @@ import { WHISPER_LANGUAGES } from './languages';
 import { variantId, type VariantRef } from './manifest';
 import { primaryLanguage, planTier, planVariants, recommendedTier, tierSupport, TIERS_BEST_FIRST, TIER_IDS, type DeviceProfile, type TierId, type TierPlan } from './tiers';
 import { acquireRunner, type PackRunner, type WorkerFactory } from './recognizer';
-import { LocalSession, type LocalSessionOptions, type VoiceActivityLike } from './session';
+import { LocalSession, type LocalSessionOptions, type SpeechDetector } from './session';
 import { getPack } from './packs';
 import { readInstalled, type InstalledState, type StoreDeps } from './store';
-import type { AudioSourceHandle } from '@dc/audio';
 
 export const LOCAL_ENGINE_ID = 'whisper-local';
 
@@ -30,8 +29,8 @@ export type LocalEngineDeps = {
   installed?: () => Promise<InstalledState>;
   store?: StoreDeps;
   workerFactory?: WorkerFactory;
-  /** injected voice activity detector for a source (P3's Silero); default: built-in energy gate */
-  vad?: (source: AudioSourceHandle) => VoiceActivityLike | undefined;
+  /** a new speech detector per session (Silero); default: built-in energy gate */
+  detector?: () => SpeechDetector;
   /** diagnostics: the tier plan chosen for a session */
   onPlan?: (plan: TierPlan) => void;
   /** diagnostics: every finished decode */
@@ -174,7 +173,7 @@ export function createLocalEngine(deps: LocalEngineDeps = {}): SttEngine {
         language: opts.language,
         interim,
         final,
-        vad: deps.vad?.(opts.source),
+        detector: deps.detector?.(),
         wordTimestamps: s.wordTimestamps && finalSpec?.wordTimestamps === true,
         signal: opts.signal,
         onDecode: deps.onDecode,

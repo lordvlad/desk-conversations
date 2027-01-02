@@ -1,4 +1,5 @@
 import { createStore } from 'zustand/vanilla';
+import { ensureVad } from '@dc/analysis';
 import { DownloadError, downloadResources, downloadTodo, type DownloadProgress, type InstalledState, type VariantRef } from '@dc/engines';
 
 export type DownloadState =
@@ -22,6 +23,8 @@ export async function startDownload(tier: string, variants: readonly VariantRef[
   set({ phase: 'running', tier, progress: { loadedBytes: 0, totalBytes: todo.reduce((n, r) => n + r.bytes, 0), file: '', fileIndex: 0, fileCount: todo.length } });
   try {
     await downloadResources(todo, { signal: ctrl.signal, onProgress: (progress) => set({ phase: 'running', tier, progress }) });
+    // the speech detector must be cached too, or it is missing offline; sessions retry if this fails
+    await ensureVad().catch((e) => console.warn('[whisper-local] speech detector not cached:', e));
     running = undefined;
     set({ phase: 'done', tier });
   } catch (e) {
