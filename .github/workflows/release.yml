@@ -1,5 +1,6 @@
 name: Release to Google Play
 
+# Push to main                    -> testing track (as for a -suffix tag), versionName 0.0.0-<sha>
 # Tag vMAJOR.MINOR.PATCH         -> production  (environment "play-production": required reviewer approves the upload)
 # Tag vMAJOR.MINOR.PATCH-<any>   -> testing track (environment "play-testing"; -rc.1, -beta.2, ...; internal unless the
 #                                   repository variable PLAY_TEST_TRACK is alpha = closed or beta = open testing)
@@ -10,6 +11,7 @@ name: Release to Google Play
 # code is for the sideload APK, which Play never sees).
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -43,15 +45,20 @@ jobs:
       - id: plan
         env:
           EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
           TAG: ${{ github.ref_name }}
           INPUT_TRACK: ${{ inputs.track }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           TEST_TRACK: ${{ vars.PLAY_TEST_TRACK || 'internal' }}
         run: |
           set -euo pipefail
+          case "$TEST_TRACK" in internal|alpha|beta) ;; *) echo "::error::PLAY_TEST_TRACK must be internal, alpha or beta, got '$TEST_TRACK'"; exit 1;; esac
           if [ "$EVENT" = workflow_dispatch ]; then
             track=$INPUT_TRACK; environment=play-testing; dry_run=$INPUT_DRY_RUN
             version_name="0.0.0-manual.$GITHUB_RUN_NUMBER"
+          elif [ "$REF_TYPE" = branch ]; then
+            track=$TEST_TRACK; environment=play-testing; dry_run=false
+            version_name="0.0.0-${GITHUB_SHA::7}"
           else
             if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(.*)$ ]]; then
               echo "::error::tag '$TAG' is not vMAJOR.MINOR.PATCH[-suffix]"; exit 1
@@ -60,7 +67,6 @@ jobs:
             if [ -z "${BASH_REMATCH[2]}" ]; then
               track=production; environment=play-production
             else
-              case "$TEST_TRACK" in internal|alpha|beta) ;; *) echo "::error::PLAY_TEST_TRACK must be internal, alpha or beta, got '$TEST_TRACK'"; exit 1;; esac
               track=$TEST_TRACK; environment=play-testing
             fi
           fi
@@ -84,7 +90,7 @@ jobs:
           fetch-depth: 0
 
       - name: Tag must be on main
-        if: github.event_name == 'push'
+        if: github.ref_type == 'tag'
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
 
       - uses: oven-sh/setup-bun@v2
@@ -151,11 +157,14 @@ jobs:
         run: |
           [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ] || { echo "::error::secret PLAY_SERVICE_ACCOUNT_JSON is not set"; exit 1; }
           args=(--track "$TRACK" --status completed)
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
             # actions/checkout turns the tag into a plain ref to the commit: fetch the real tag object so that an
             # annotated tag's message becomes the Play release notes (<= 500 chars, en-US).
             git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
             RELEASE_NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+            export RELEASE_NOTES
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            RELEASE_NOTES="$(git log -1 --format=%s)"
             export RELEASE_NOTES
           fi
           if [ "$TRACK" = production ] && [ -n "$ROLLOUT" ]; then args+=(--fraction "$ROLLOUT"); fi

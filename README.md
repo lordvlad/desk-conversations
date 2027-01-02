@@ -196,6 +196,7 @@ Keep `release.jks` and its passwords backed up: an update must be signed with th
 
 | Trigger | Result |
 |---|---|
+| push to `main` | internal testing track (or `PLAY_TEST_TRACK`), `versionName` `0.0.0-<sha>`, commit subject as release notes |
 | tag `vX.Y.Z-<suffix>` (e.g. `v1.0.0-rc.1`) | internal testing track (repo variable `PLAY_TEST_TRACK` = `alpha`/`beta` for closed/open testing), environment `play-testing` |
 | tag `vX.Y.Z` | production, environment `play-production` (required reviewer approves; optional variable `PLAY_ROLLOUT_FRACTION`, e.g. `0.2`, for a staged rollout) |
 | Actions → *Release to Google Play* → Run workflow | builds the bundle and by default only **dry-runs** the upload (Play validates, nothing is released) |
