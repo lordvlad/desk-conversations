@@ -2,7 +2,7 @@
 
 Do these once, by hand, in Play Console (desktop view). Order matters only for 1 and 2.
 
-1. **Create the app** with package `io.github.lordvlad.deskconversations` (permanent), default language English (United States), app, free. Opt in to Play App Signing; the upload key is `/data/dc-keys/deskconversations-upload.keystore` (alias `upload`, password in `upload-key.txt` next to it; back both up).
+1. **Create the app** with package `com.github.lordvlad.deskconversations` (permanent), default language English (United States), app, free. Opt in to Play App Signing; the upload key is `/data/dc-keys/deskconversations-upload.keystore` (alias `upload`, password in `upload-key.txt` next to it; back both up).
 2. **Users and permissions → invite** `googleplaypublisher@gen-lang-client-0195080817.iam.gserviceaccount.com` with release and store-listing rights for this app; enable the *Google Play Android Developer API* in Cloud project `gen-lang-client-0195080817`. Until then every API call returns 404 "Package not found".
 3. **Store listing**: `bun apps/android/play/play-listing.ts --lang en-US --email <contact email>` and `--lang de-DE` (add the German translation in the console first, or the API creates it). Needs a contact email; category e.g. *Tools* or *Communication*.
 4. **App content → Privacy policy**: `https://lordvlad.github.io/desk-conversations/privacy.html` (deploy Pages from `main` first).

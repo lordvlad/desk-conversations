@@ -139,7 +139,7 @@ One codebase, two targets:
 ## Android app
 
 `apps/android` wraps the same bundle in a [Capacitor](https://capacitorjs.com) 9 shell (package
-`io.github.lordvlad.deskconversations`, app name "Desk Conversations" / "Tischgespräche" in
+`com.github.lordvlad.deskconversations`, app name "Desk Conversations" / "Tischgespräche" in
 `res/values{,-de}/strings.xml`, minSdk 26, Kotlin plugins in `app/src/main/java/…`). The web side lives in
 `apps/web/src/features/native-android` (bindings, `setPlatform`, engines, key provider) and
 `native-android-ui` (permissions, model manager, playback capture button, background settings); both do nothing unless
@@ -192,7 +192,7 @@ Keep `release.jks` and its passwords backed up: an update must be signed with th
 
 `.github/workflows/release.yml` builds a signed App Bundle (`bundleRelease`, arm64-v8a) and uploads it with
 `apps/android/play/play-upload.ts` (Publishing API; service-account auth, no extra dependencies). The package name
-`io.github.lordvlad.deskconversations` is permanent once the app exists in Play.
+`com.github.lordvlad.deskconversations` is permanent once the app exists in Play.
 
 | Trigger | Result |
 |---|---|

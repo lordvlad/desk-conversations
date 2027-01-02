@@ -13,10 +13,10 @@ def grpcVersion = rootProject.ext.grpcVersion
 def dcKeystore = System.getenv('DC_KEYSTORE_PATH')
 
 android {
-    namespace = "io.github.lordvlad.deskconversations"
+    namespace = "com.github.lordvlad.deskconversations"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.lordvlad.deskconversations"
+        applicationId "com.github.lordvlad.deskconversations"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = (project.findProperty('dcVersionCode') ?: '1').toInteger()

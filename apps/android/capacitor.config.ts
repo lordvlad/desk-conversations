@@ -5,7 +5,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  * project by `cap sync`. `DC_WEBVIEW_DEBUG=1` (smoke tests) turns on chrome://inspect for the WebView.
  */
 const config: CapacitorConfig = {
-  appId: 'io.github.lordvlad.deskconversations',
+  appId: 'com.github.lordvlad.deskconversations',
   appName: 'Desk Conversations',
   webDir: '../../dist-android',
   server: { androidScheme: 'https' },

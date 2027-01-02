@@ -6,7 +6,7 @@
 import { createSign } from "node:crypto";
 import { homedir } from "node:os";
 
-export const pkg = "io.github.lordvlad.deskconversations";
+export const pkg = "com.github.lordvlad.deskconversations";
 export const json = { "content-type": "application/json" };
 
 interface ServiceAccount { client_email: string; private_key: string; token_uri: string }

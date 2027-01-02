@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Desk Conversations</string>
     <string name="title_activity_main">Desk Conversations</string>
-    <string name="package_name">io.github.lordvlad.deskconversations</string>
-    <string name="custom_url_scheme">io.github.lordvlad.deskconversations</string>
+    <string name="package_name">com.github.lordvlad.deskconversations</string>
+    <string name="custom_url_scheme">com.github.lordvlad.deskconversations</string>
 
     <string name="fgs_channel_name">Live captioning</string>
     <string name="fgs_channel_description">Shown while captions keep running with the screen off.</string>
